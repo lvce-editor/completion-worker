@@ -10,6 +10,18 @@ export default defineConfig([
   ...tsconfig.default,
   ...config.recommendedRegex,
   {
+    files: ['packages/e2e/src/**/*.ts'],
+    rules: {
+      '@typescript-eslint/prefer-readonly-parameter-types': [
+        'error',
+        {
+          // The Playwright test context includes the test worker's filesystem handle.
+          allow: [{ from: 'package', name: 'OriginPrivateFileSystem', package: '@lvce-editor/test-worker' }],
+        },
+      ],
+    },
+  },
+  {
     files: ['**/test/**/*.ts'],
     rules: {
       'virtual-dom/prefer-constants': 'off',
