@@ -88,7 +88,11 @@ export const getEdits = async (
   applicationId: string | undefined,
 ): Promise<CompletionEdit> => {
   const word = completionItem.label
-  const resolvedItem = await resolveCompletion(editorUid, word, completionItem, applicationId)
+  const [resolvedItem, lines, selections] = await Promise.all([
+    resolveCompletion(editorUid, word, completionItem, applicationId),
+    GetLines.getLines(editorUid),
+    GetSelections.getSelections(editorUid),
+  ])
   let inserted = word
   if (typeof completionItem.snippet === 'string') {
     inserted = completionItem.snippet
@@ -96,8 +100,6 @@ export const getEdits = async (
   if (typeof resolvedItem?.snippet === 'string') {
     inserted = resolvedItem.snippet
   }
-  const lines = await GetLines.getLines(editorUid)
-  const selections = await GetSelections.getSelections(editorUid)
   const [startRowIndex, startColumnIndex] = selections
   const range = getReplacementRange(lines, completionItem, startRowIndex, startColumnIndex, leadingWord)
   const nextCharacter = lines[range.end.rowIndex]?.[range.end.columnIndex]
