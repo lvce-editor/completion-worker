@@ -17,7 +17,12 @@ test('getListHeight returns maxHeight when total height exceeds maxHeight', () =
 })
 
 test('getListHeight throws error for invalid inputs', () => {
-  expect(() => getListHeight('invalid' as any, 20, 100)).toThrow()
-  expect(() => getListHeight(5, 'invalid' as any, 100)).toThrow()
-  expect(() => getListHeight(5, 20, 'invalid' as any)).toThrow()
+  for (const [count, itemHeight, maxHeight] of [
+    ['invalid', 20, 100],
+    [5, 'invalid', 100],
+    [5, 20, 'invalid'],
+  ]) {
+    // @ts-expect-error Verify callers without TypeScript receive an error for nonnumeric dimensions.
+    expect(() => getListHeight(count, itemHeight, maxHeight)).toThrow()
+  }
 })

@@ -36,10 +36,10 @@ test('focusIndex scrolls down to reveal the focused item', () => {
     ...createDefaultState('test-application'),
     finalDeltaY: 140,
     height: 60,
-    items: Array.from({ length: 10 }, () => ({})),
+    items: Array.from({ length: 10 }, () => ({ flags: 0, kind: 1, label: '', matches: [] })),
     maxLineY: 3,
   }
-  const result = focusIndex(state as any, 9)
+  const result = focusIndex(state, 9)
   expect(result).toMatchObject({
     deltaY: 140,
     focused: true,
@@ -55,11 +55,11 @@ test('focusIndex scrolls up to reveal the focused item', () => {
     deltaY: 140,
     finalDeltaY: 140,
     height: 60,
-    items: Array.from({ length: 10 }, () => ({})),
+    items: Array.from({ length: 10 }, () => ({ flags: 0, kind: 1, label: '', matches: [] })),
     maxLineY: 10,
     minLineY: 7,
   }
-  const result = focusIndex(state as any, 0)
+  const result = focusIndex(state, 0)
   expect(result).toMatchObject({
     deltaY: 0,
     focused: true,

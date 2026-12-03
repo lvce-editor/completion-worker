@@ -12,8 +12,16 @@ export const handleEditorType = async (state: CompletionState): Promise<Completi
     return LoadContent.loadContent(state)
   }
   const { editorLanguageId, editorUid, itemHeight, maxHeight, unfilteredItems } = state
-  const context = await GetCompletionContext.getCompletionContext(editorUid, editorLanguageId === 'json' || editorLanguageId === 'jsonc')
-  const { columnIndex, editorWidth, editorX, line, rowIndex, wordBefore, x: cursorX, y } = context
+  const {
+    columnIndex,
+    editorWidth,
+    editorX,
+    line,
+    rowIndex,
+    wordBefore,
+    x: cursorX,
+    y,
+  } = await GetCompletionContext.getCompletionContext(editorUid, editorLanguageId === 'json' || editorLanguageId === 'jsonc')
   const wordAtOffset = await GetCompletionWord.getCompletionWord(
     editorUid,
     editorLanguageId,

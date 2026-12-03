@@ -1,8 +1,8 @@
 import type { CompletionState } from '../CompletionState/CompletionState.ts'
 import * as CompletionStates from '../CompletionStates/CompletionStates.ts'
 
-export const wrapCompletionRequest = (fn: (state: CompletionState, ...args: readonly any[]) => Promise<CompletionState>) => {
-  return async (uid: number, ...args: readonly any[]): Promise<void> => {
+export const wrapCompletionRequest = <Args extends readonly unknown[]>(fn: (state: CompletionState, ...args: Args) => Promise<CompletionState>) => {
+  return async (uid: number, ...args: Args): Promise<void> => {
     const instance = CompletionStates.get(uid)
     if (!instance) {
       return

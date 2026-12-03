@@ -1,74 +1,16 @@
 import { expect, test } from '@jest/globals'
 import { getIndexFromPosition } from '../src/parts/GetIndexFromPosition/GetIndexFromPosition.js'
 
-test('getIndexFromPosition - basic functionality', () => {
-  const y = 100
-  const clientY = 150
-  const itemHeight = 20
-  const result = getIndexFromPosition(y, clientY, itemHeight)
-  expect(result).toBe(2)
-})
-
-test('getIndexFromPosition - click on first item', () => {
-  const y = 100
-  const clientY = 110
-  const itemHeight = 20
-  const result = getIndexFromPosition(y, clientY, itemHeight)
-  expect(result).toBe(0)
-})
-
-test('getIndexFromPosition - click on second item', () => {
-  const y = 100
-  const clientY = 130
-  const itemHeight = 20
-  const result = getIndexFromPosition(y, clientY, itemHeight)
-  expect(result).toBe(1)
-})
-
-test('getIndexFromPosition - click on third item', () => {
-  const y = 100
-  const clientY = 150
-  const itemHeight = 20
-  const result = getIndexFromPosition(y, clientY, itemHeight)
-  expect(result).toBe(2)
-})
-
-test('getIndexFromPosition - click before first item', () => {
-  const y = 100
-  const clientY = 90
-  const itemHeight = 20
-  const result = getIndexFromPosition(y, clientY, itemHeight)
-  expect(result).toBe(-1)
-})
-
-test('getIndexFromPosition - click exactly on boundary', () => {
-  const y = 100
-  const clientY = 100
-  const itemHeight = 20
-  const result = getIndexFromPosition(y, clientY, itemHeight)
-  expect(result).toBe(0)
-})
-
-test('getIndexFromPosition - click near end of item', () => {
-  const y = 100
-  const clientY = 119
-  const itemHeight = 20
-  const result = getIndexFromPosition(y, clientY, itemHeight)
-  expect(result).toBe(0)
-})
-
-test('getIndexFromPosition - different item heights', () => {
-  const y = 50
-  const clientY = 100
-  const itemHeight = 10
-  const result = getIndexFromPosition(y, clientY, itemHeight)
-  expect(result).toBe(5)
-})
-
-test('getIndexFromPosition - fractional result should floor', () => {
-  const y = 100
-  const clientY = 125
-  const itemHeight = 20
-  const result = getIndexFromPosition(y, clientY, itemHeight)
-  expect(result).toBe(1)
+test.each([
+  ['basic functionality', 100, 150, 20, 2],
+  ['click on first item', 100, 110, 20, 0],
+  ['click on second item', 100, 130, 20, 1],
+  ['click on third item', 100, 150, 20, 2],
+  ['click before first item', 100, 90, 20, -1],
+  ['click exactly on boundary', 100, 100, 20, 0],
+  ['click near end of item', 100, 119, 20, 0],
+  ['different item heights', 50, 100, 10, 5],
+  ['fractional result should floor', 100, 125, 20, 1],
+])('getIndexFromPosition - %s', (_description, y, clientY, itemHeight, index) => {
+  expect(getIndexFromPosition(y, clientY, itemHeight)).toBe(index)
 })

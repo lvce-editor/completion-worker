@@ -15,5 +15,5 @@ export const test: Test = async ({ Editor, Extension, FileSystem, Main, Workspac
   // act
   await Editor.openCompletion()
 
-  // TODO check that error message is displayed
+  await Editor.shouldHaveText('content 1')
 }

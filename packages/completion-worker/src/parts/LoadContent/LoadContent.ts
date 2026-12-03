@@ -26,7 +26,6 @@ export const loadContent = async (state: CompletionState, automatic?: boolean): 
   return {
     ...state,
     automatic: automatic ?? previousAutomatic,
-    // @ts-ignore
     columnIndex,
     finalDeltaY,
     focusedIndex: newFocusedIndex,

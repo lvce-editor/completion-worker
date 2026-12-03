@@ -41,12 +41,13 @@ test('getCompletions returns completions successfully', async () => {
     ['Editor.getLines2', 1],
     ['Editor.getUri', 1],
   ])
-  expect(mockExtensionManagementRpc.invocations).toEqual([['Extensions.invokeForApplication', 'test-application', 'Extensions.executeCompletionProvider', textDocument, 0]])
+  expect(mockExtensionManagementRpc.invocations).toEqual([
+    ['Extensions.invokeForApplication', 'test-application', 'Extensions.executeCompletionProvider', textDocument, 0],
+  ])
   expect(mockExtensionHostRpc.invocations).toEqual([])
 })
 
 test('getCompletions returns empty array on error', async () => {
-  // @ts-ignore
   const consoleErrorSpy = jest.spyOn(console, 'error').mockImplementation(() => {})
   const mockExtensionHostRpc = ExtensionHost.registerMockRpc({
     'ExtensionHostCompletion.execute': () => {
@@ -75,7 +76,9 @@ test('getCompletions returns empty array on error', async () => {
     ['Editor.getLines2', 1],
     ['Editor.getUri', 1],
   ])
-  expect(mockExtensionManagementRpc.invocations).toEqual([['Extensions.invokeForApplication', 'test-application', 'Extensions.executeCompletionProvider', textDocument, 0]])
+  expect(mockExtensionManagementRpc.invocations).toEqual([
+    ['Extensions.invokeForApplication', 'test-application', 'Extensions.executeCompletionProvider', textDocument, 0],
+  ])
   expect(mockExtensionHostRpc.invocations).toEqual([])
 
   consoleErrorSpy.mockRestore()

@@ -32,7 +32,7 @@ export const executeResolveCompletionItem = async (
   name: string,
   completionItem: CompletionItem,
   applicationId: string | undefined,
-): Promise<any> => {
+): Promise<unknown> => {
   const editorLanguageId = await EditorWorker.getLanguageId(editorUid)
   const textDocument = await getTextDocument(editorUid, editorLanguageId)
   return ExtensionManagementWorker.executeResolveCompletionItemProvider(textDocument, offset, name, completionItem, applicationId)

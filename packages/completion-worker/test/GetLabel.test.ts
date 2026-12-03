@@ -13,6 +13,7 @@ test('getLabel returns empty string when label is empty', () => {
 })
 
 test('getLabel returns empty string when label is missing', () => {
-  const item = { flags: 0, kind: 1, matches: [] } as any
+  const item = { flags: 0, kind: 1, matches: [] }
+  // @ts-expect-error A provider may omit the mandatory label at runtime.
   expect(getLabel(item)).toBe('')
 })

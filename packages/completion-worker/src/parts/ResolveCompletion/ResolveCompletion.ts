@@ -22,7 +22,7 @@ export const resolveCompletion = async (
       completionItem,
       applicationId,
     )
-    return resolvedCompletionItem
+    return resolvedCompletionItem as ResolvedCompletionItem | undefined
   } catch {
     return undefined
   }

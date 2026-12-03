@@ -3,10 +3,10 @@ import { EditorWorker, ExtensionHost, ExtensionManagementWorker } from '@lvce-ed
 import type { CompletionItem } from '../src/parts/CompletionItem/CompletionItem.ts'
 import { resolveCompletion } from '../src/parts/ResolveCompletion/ResolveCompletion.ts'
 
-const createCompletionItem = (label: string): CompletionItem => ({
+const createCompletionItem = (): CompletionItem => ({
   flags: 0,
   kind: 1,
-  label,
+  label: 'test',
   matches: [],
 })
 
@@ -33,7 +33,7 @@ test('resolveCompletion returns resolved completion item', async () => {
     'Extensions.invokeForApplication': () => ({ resolved: true }),
   })
 
-  const result = await resolveCompletion(1, 'test', createCompletionItem('test'), 'test-application')
+  const result = await resolveCompletion(1, 'test', createCompletionItem(), 'test-application')
   expect(result).toEqual({ resolved: true })
 
   expect(mockEditorRpc.invocations).toEqual([
@@ -43,7 +43,15 @@ test('resolveCompletion returns resolved completion item', async () => {
     ['Editor.getUri', 1],
   ])
   expect(mockExtensionManagementRpc.invocations).toEqual([
-    ['Extensions.invokeForApplication', 'test-application', 'Extensions.executeResolveCompletionItemProvider', textDocument, 10, 'test', createCompletionItem('test')],
+    [
+      'Extensions.invokeForApplication',
+      'test-application',
+      'Extensions.executeResolveCompletionItemProvider',
+      textDocument,
+      10,
+      'test',
+      createCompletionItem(),
+    ],
   ])
   expect(mockExtensionHostRpc.invocations).toEqual([])
 })
@@ -66,7 +74,7 @@ test('resolveCompletion returns undefined when extension management worker fails
     },
   })
 
-  const result = await resolveCompletion(1, 'test', createCompletionItem('test'), 'test-application')
+  const result = await resolveCompletion(1, 'test', createCompletionItem(), 'test-application')
   expect(result).toBeUndefined()
 
   expect(mockEditorRpc.invocations).toEqual([
@@ -76,7 +84,15 @@ test('resolveCompletion returns undefined when extension management worker fails
     ['Editor.getUri', 1],
   ])
   expect(mockExtensionManagementRpc.invocations).toEqual([
-    ['Extensions.invokeForApplication', 'test-application', 'Extensions.executeResolveCompletionItemProvider', textDocument, 10, 'test', createCompletionItem('test')],
+    [
+      'Extensions.invokeForApplication',
+      'test-application',
+      'Extensions.executeResolveCompletionItemProvider',
+      textDocument,
+      10,
+      'test',
+      createCompletionItem(),
+    ],
   ])
   expect(mockExtensionHostRpc.invocations).toEqual([])
 })
@@ -88,7 +104,7 @@ test('resolveCompletion returns undefined when getOffsetAtCursor fails', async (
     },
   })
 
-  const result = await resolveCompletion(1, 'test', createCompletionItem('test'), 'test-application')
+  const result = await resolveCompletion(1, 'test', createCompletionItem(), 'test-application')
   expect(result).toBeUndefined()
 
   expect(mockEditorRpc.invocations).toEqual([['Editor.getOffsetAtCursor', 1]])
@@ -97,7 +113,8 @@ test('resolveCompletion returns undefined when getOffsetAtCursor fails', async (
 test('resolveCompletion returns undefined when name is not a string', async () => {
   const mockEditorRpc = EditorWorker.registerMockRpc({})
 
-  const result = await resolveCompletion(1, 123 as any, createCompletionItem('test'), 'test-application')
+  // @ts-expect-error Verify callers without TypeScript receive undefined for a non-string name.
+  const result = await resolveCompletion(1, 123, createCompletionItem(), 'test-application')
   expect(result).toBeUndefined()
 
   expect(mockEditorRpc.invocations).toEqual([])
@@ -106,7 +123,8 @@ test('resolveCompletion returns undefined when name is not a string', async () =
 test('resolveCompletion returns undefined when completionItem is not an object', async () => {
   const mockEditorRpc = EditorWorker.registerMockRpc({})
 
-  const result = await resolveCompletion(1, 'test', 'not an object' as any, 'test-application')
+  // @ts-expect-error Verify callers without TypeScript receive undefined for a non-object item.
+  const result = await resolveCompletion(1, 'test', 'not an object', 'test-application')
   expect(result).toBeUndefined()
 
   expect(mockEditorRpc.invocations).toEqual([])
