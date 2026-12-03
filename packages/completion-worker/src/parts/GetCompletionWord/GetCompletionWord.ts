@@ -11,7 +11,7 @@ const getJsonCompletionWord = async (editorUid: number, rowIndex: number, column
     line = lines[rowIndex] || ''
   }
   line ||= ''
-  const match = line.slice(0, columnIndex).match(RE_JSON_COMPLETION_WORD)
+  const match = RE_JSON_COMPLETION_WORD.exec(line.slice(0, columnIndex))
   return match?.[0] || ''
 }
 

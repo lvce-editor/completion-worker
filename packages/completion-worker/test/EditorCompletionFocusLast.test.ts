@@ -7,10 +7,10 @@ test('focusLast', () => {
     ...createDefaultState('test-application'),
     finalDeltaY: 140,
     height: 60,
-    items: Array.from({ length: 10 }, () => ({})),
+    items: Array.from({ length: 10 }, () => ({ flags: 0, kind: 1, label: '', matches: [] })),
     maxLineY: 3,
   }
-  const result = focusLast(state as any)
+  const result = focusLast(state)
   expect(result).toMatchObject({
     deltaY: 140,
     focused: true,

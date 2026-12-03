@@ -70,7 +70,9 @@ test('loadContent clamps completion width to a narrow editor pane', async () => 
     ['Editor.getUri', 0],
     ['Editor.getWordAtOffset2', 0],
   ])
-  expect(mockExtensionManagementRpc.invocations).toEqual([['Extensions.invokeForApplication', 'test-application', 'Extensions.executeCompletionProvider', textDocument, 0]])
+  expect(mockExtensionManagementRpc.invocations).toEqual([
+    ['Extensions.invokeForApplication', 'test-application', 'Extensions.executeCompletionProvider', textDocument, 0],
+  ])
   expect(mockExtensionHostRpc.invocations).toEqual([])
 })
 
@@ -131,7 +133,9 @@ test('loadContent with completions', async () => {
     ['Editor.getUri', 0],
     ['Editor.getWordAtOffset2', 0],
   ])
-  expect(mockExtensionManagementRpc.invocations).toEqual([['Extensions.invokeForApplication', 'test-application', 'Extensions.executeCompletionProvider', textDocument, 0]])
+  expect(mockExtensionManagementRpc.invocations).toEqual([
+    ['Extensions.invokeForApplication', 'test-application', 'Extensions.executeCompletionProvider', textDocument, 0],
+  ])
   expect(mockExtensionHostRpc.invocations).toEqual([])
 })
 
@@ -176,7 +180,6 @@ test('loadContent reads the cursor position while completion providers are runni
 })
 
 test('loadContent with no completions', async () => {
-  // @ts-ignore
   const consoleErrorSpy = jest.spyOn(console, 'error').mockImplementation(() => {})
 
   const mockEditorRpc = EditorWorker.registerMockRpc({
@@ -218,14 +221,15 @@ test('loadContent with no completions', async () => {
     ['Editor.getUri', 0],
     ['Editor.getWordAtOffset2', 0],
   ])
-  expect(mockExtensionManagementRpc.invocations).toEqual([['Extensions.invokeForApplication', 'test-application', 'Extensions.executeCompletionProvider', textDocument, 0]])
+  expect(mockExtensionManagementRpc.invocations).toEqual([
+    ['Extensions.invokeForApplication', 'test-application', 'Extensions.executeCompletionProvider', textDocument, 0],
+  ])
   expect(mockExtensionHostRpc.invocations).toEqual([])
 
   consoleErrorSpy.mockRestore()
 })
 
 test('loadContent with error in getPositionAtCursor', async () => {
-  // @ts-ignore
   const consoleErrorSpy = jest.spyOn(console, 'error').mockImplementation(() => {})
 
   const mockEditorRpc = EditorWorker.registerMockRpc({

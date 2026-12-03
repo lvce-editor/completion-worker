@@ -20,7 +20,7 @@ test('completion discovery and resolution stay in the owning application', async
   const extensionRpc = ExtensionManagementWorker.registerMockRpc({
     'Extensions.invokeForApplication': (applicationId: string, command: string): unknown => {
       if (command === 'Extensions.executeCompletionProvider') {
-        return applicationId === 'preview' ? [{ label: 'green' }] : [{ label: 'grass' }]
+        return [{ label: applicationId === 'preview' ? 'green' : 'grass' }]
       }
       expect(command).toBe('Extensions.executeResolveCompletionItemProvider')
       return { snippet: applicationId === 'preview' ? 'green-resolved' : 'blue-resolved' }

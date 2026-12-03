@@ -1,11 +1,12 @@
 import type { CompletionState } from '../CompletionState/CompletionState.ts'
+import type { RenderCommand } from '../RenderCommand/RenderCommand.ts'
 import * as GetCompletionVirtualDom from '../GetCompletionVirtualDom/GetCompletionVirtualDom.ts'
 import * as GetScrollBarSize from '../GetScrollBarSize/GetScrollBarSize.ts'
 import { getScrollBarTop } from '../GetScrollBarTop/GetScrollBarTop.ts'
 import * as GetVisibleCompletionItems from '../GetVisibleCompletionItems/GetVisibleCompletionItems.ts'
 import * as RenderMethod from '../RenderMethod/RenderMethod.ts'
 
-export const renderItems = (oldState: CompletionState, newState: CompletionState): readonly any[] => {
+export const renderItems = (oldState: CompletionState, newState: CompletionState): RenderCommand => {
   const { deltaY, focusedIndex, height, itemHeight, items, leadingWord, maxLineY, minLineY, uid } = newState
   const visibleItems = GetVisibleCompletionItems.getVisibleItems(items, itemHeight, leadingWord, minLineY, maxLineY, focusedIndex, deltaY)
   const contentHeight = newState.items.length * newState.itemHeight

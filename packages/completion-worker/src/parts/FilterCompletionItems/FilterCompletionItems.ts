@@ -17,14 +17,10 @@ export const filterCompletionItems = (completionItems: readonly CompletionItem[]
     const result = FuzzySearch.fuzzySearch(word, label)
     if (result.length > 0) {
       if (flags & CompletionItemFlags.Deprecated) {
-        // TODO avoid mutation
-        // @ts-ignore
-        completionItem.matches = EmptyMatches.EmptyMatches
+        Object.assign(completionItem, { matches: EmptyMatches.EmptyMatches })
         deprecated.push(completionItem)
       } else {
-        // TODO avoid mutation
-        // @ts-ignore
-        completionItem.matches = result
+        Object.assign(completionItem, { matches: result })
         if (label.toLowerCase().startsWith(word.toLowerCase())) {
           prefixMatches.push(completionItem)
         } else {

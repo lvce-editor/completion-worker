@@ -27,7 +27,10 @@ test('selectIndex - selects item at given index', async () => {
   const state: CompletionState = {
     ...createDefaultState('test-application'),
     editorUid: 1,
-    items: [{ label: 'item1' }, { label: 'item2' }] as any,
+    items: [
+      { flags: 0, kind: 1, label: 'item1', matches: [] },
+      { flags: 0, kind: 1, label: 'item2', matches: [] },
+    ],
     leadingWord: '',
   }
   const result = await selectIndex(state, 1)
