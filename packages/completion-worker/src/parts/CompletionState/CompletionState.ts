@@ -1,5 +1,6 @@
 import type { CompletionItem } from '../CompletionItem/CompletionItem.ts'
 import type { VirtualListState } from '../VirtualListState/VirtualListState.ts'
+import type { VisibleCompletionItem } from '../VisibleCompletionItem/VisibleCompletionItem.ts'
 
 export interface CompletionState extends VirtualListState<CompletionItem> {
   readonly applicationId: string | undefined
@@ -17,4 +18,5 @@ export interface CompletionState extends VirtualListState<CompletionItem> {
   readonly uid: number
   readonly unfilteredItems: readonly CompletionItem[]
   readonly version: number
+  readonly visibleItems: readonly VisibleCompletionItem[]
 }
