@@ -1,6 +1,7 @@
 import type { Range } from '../Change/Change.ts'
 import type { CompletionEdit } from '../CompletionEdit/CompletionEdit.ts'
 import type { CompletionItem } from '../CompletionItem/CompletionItem.ts'
+import type { CompletionState } from '../CompletionState/CompletionState.ts'
 import * as GetLines from '../GetLines/GetLines.ts'
 import * as GetSelectionChanges from '../GetSelectionChanges/GetSelectionChanges.ts'
 import * as GetSelections from '../GetSelections/GetSelections.ts'
@@ -86,6 +87,7 @@ export const getEdits = async (
   leadingWord: string,
   completionItem: CompletionItem,
   applicationId: string | undefined,
+  autoClosingCompletionPairs: CompletionState['autoClosingCompletionPairs'],
 ): Promise<CompletionEdit> => {
   const word = completionItem.label
   const [resolvedItem, lines, selections] = await Promise.all([
@@ -102,9 +104,15 @@ export const getEdits = async (
   }
   const [startRowIndex, startColumnIndex] = selections
   const range = getReplacementRange(lines, completionItem, startRowIndex, startColumnIndex, leadingWord)
-  const nextCharacter = lines[range.end.rowIndex]?.[range.end.columnIndex]
-  if (nextCharacter === '(' && inserted.endsWith('()')) {
-    inserted = inserted.slice(0, -2)
+  const nextCharacter = lines[range.end.rowIndex]?.charAt(range.end.columnIndex)
+  if (nextCharacter) {
+    const closingCharacter = autoClosingCompletionPairs[nextCharacter]
+    if (closingCharacter !== undefined) {
+      const pair = nextCharacter + closingCharacter
+      if (inserted.endsWith(pair)) {
+        inserted = inserted.slice(0, -pair.length)
+      }
+    }
   }
   const replaceRange = new Uint32Array([range.start.rowIndex, range.start.columnIndex, range.end.rowIndex, range.end.columnIndex])
   const changes = ReplaceRange.replaceRange(lines, replaceRange, inserted.split(newLineRegex), '')

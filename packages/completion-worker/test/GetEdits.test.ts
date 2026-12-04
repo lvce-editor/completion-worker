@@ -1,7 +1,10 @@
 import { expect, test } from '@jest/globals'
 import { EditorWorker, ExtensionManagementWorker } from '@lvce-editor/rpc-registry'
 import type { CompletionItem } from '../src/parts/CompletionItem/CompletionItem.ts'
+import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import { getEdits } from '../src/parts/GetEdits/GetEdits.ts'
+
+const { autoClosingCompletionPairs } = createDefaultState('test-application')
 
 const createCompletionItem = (label: string, snippet?: string): CompletionItem => ({
   flags: 0,
@@ -34,7 +37,7 @@ test('getEdits - starts all edit lookups together and returns changes for a simp
     'Extensions.invokeForApplication': () => undefined,
   })
 
-  const editsPromise = getEdits(1, 'hel', mockCompletion, 'test-application')
+  const editsPromise = getEdits(1, 'hel', mockCompletion, 'test-application', autoClosingCompletionPairs)
   const initialInvocations = [...mockEditorRpc.invocations]
   const result = await editsPromise
   expect(initialInvocations).toEqual([
@@ -93,7 +96,7 @@ test('getEdits - replaces the identifier suffix after the cursor', async () => {
     'Extensions.invokeForApplication': () => undefined,
   })
 
-  await expect(getEdits(1, 'closeAllEditors', completionItem, 'test-application')).resolves.toEqual({
+  await expect(getEdits(1, 'closeAllEditors', completionItem, 'test-application', autoClosingCompletionPairs)).resolves.toEqual({
     changes: [
       {
         deleted: [`${identifier}${identifier.slice(10)}`],
@@ -125,7 +128,7 @@ test('getEdits - replaces the identifier at its end and preserves existing call 
     'Extensions.invokeForApplication': () => ({ snippet: 'closeAllEditors()' }),
   })
 
-  await expect(getEdits(1, 'closeAllEditor', completionItem, 'test-application')).resolves.toEqual({
+  await expect(getEdits(1, 'closeAllEditor', completionItem, 'test-application', autoClosingCompletionPairs)).resolves.toEqual({
     changes: [
       {
         deleted: ['closeAllEditor'],
@@ -163,7 +166,7 @@ test('getEdits - uses a provider replacement range when supplied', async () => {
     'Extensions.invokeForApplication': () => undefined,
   })
 
-  await expect(getEdits(1, 'close', completionItem, 'test-application')).resolves.toEqual({
+  await expect(getEdits(1, 'close', completionItem, 'test-application', autoClosingCompletionPairs)).resolves.toEqual({
     changes: [
       {
         deleted: ['closeAllEditors'],
@@ -198,7 +201,7 @@ test('getEdits - converts a provider replacement range across lines', async () =
     'Extensions.invokeForApplication': () => undefined,
   })
 
-  await expect(getEdits(1, 'Editors', completionItem, 'test-application')).resolves.toEqual({
+  await expect(getEdits(1, 'Editors', completionItem, 'test-application', autoClosingCompletionPairs)).resolves.toEqual({
     changes: [
       {
         deleted: ['closeAll', 'Editors'],
@@ -234,7 +237,7 @@ test('getEdits - ignores an invalid provider range and replaces the identifier s
     'Extensions.invokeForApplication': () => undefined,
   })
 
-  await expect(getEdits(1, 'closeAllEditors', completionItem, 'test-application')).resolves.toMatchObject({
+  await expect(getEdits(1, 'closeAllEditors', completionItem, 'test-application', autoClosingCompletionPairs)).resolves.toMatchObject({
     changes: [
       {
         deleted: [`${identifier}${identifier.slice(10)}`],
@@ -266,7 +269,7 @@ test('getEdits - replaces astral Unicode identifier continuations', async () => 
     'Extensions.invokeForApplication': () => undefined,
   })
 
-  await expect(getEdits(1, completionLabel, completionItem, 'test-application')).resolves.toMatchObject({
+  await expect(getEdits(1, completionLabel, completionItem, 'test-application', autoClosingCompletionPairs)).resolves.toMatchObject({
     changes: [
       {
         deleted: [`${letter}closeAllEditors${letter}`],
@@ -298,7 +301,7 @@ test('getEdits - falls back when a provider range extends beyond the document', 
     'Extensions.invokeForApplication': () => undefined,
   })
 
-  await expect(getEdits(1, 'hello', completionItem, 'test-application')).resolves.toMatchObject({
+  await expect(getEdits(1, 'hello', completionItem, 'test-application', autoClosingCompletionPairs)).resolves.toMatchObject({
     changes: [
       {
         deleted: ['hello'],
@@ -331,7 +334,7 @@ test('getEdits - returns changes and selection from a resolved completion', asyn
     }),
   })
 
-  await expect(getEdits(1, 'ena', mockCompletion, 'test-application')).resolves.toEqual({
+  await expect(getEdits(1, 'ena', mockCompletion, 'test-application', autoClosingCompletionPairs)).resolves.toEqual({
     changes: [
       {
         deleted: ['ena'],
@@ -361,7 +364,13 @@ test('getEdits - replaces a complete dotted JSON property prefix', async () => {
     }),
   })
 
-  const result = await getEdits(1, 'simpleBrowser.wo', createCompletionItem('simpleBrowser.workflows'), 'test-application')
+  const result = await getEdits(
+    1,
+    'simpleBrowser.wo',
+    createCompletionItem('simpleBrowser.workflows'),
+    'test-application',
+    autoClosingCompletionPairs,
+  )
 
   expect(result.changes).toEqual([
     {
@@ -393,7 +402,7 @@ test('getEdits - splits multiline snippets and maps multiline selections', async
     }),
   })
 
-  await expect(getEdits(1, 'blo', mockCompletion, 'test-application')).resolves.toEqual({
+  await expect(getEdits(1, 'blo', mockCompletion, 'test-application', autoClosingCompletionPairs)).resolves.toEqual({
     changes: [
       {
         deleted: ['blo'],
@@ -425,7 +434,7 @@ test('getEdits - returns changes when resolved item is undefined', async () => {
     'Extensions.invokeForApplication': () => undefined,
   })
 
-  const result = await getEdits(1, 'hel', mockCompletion, 'test-application')
+  const result = await getEdits(1, 'hel', mockCompletion, 'test-application', autoClosingCompletionPairs)
   expect(result).toEqual({
     changes: [
       {
@@ -474,7 +483,7 @@ test('getEdits - returns changes with original snippet when unresolved', async (
     'Extensions.invokeForApplication': () => undefined,
   })
 
-  await expect(getEdits(1, 'display', mockCompletion, 'test-application')).resolves.toEqual({
+  await expect(getEdits(1, 'display', mockCompletion, 'test-application', autoClosingCompletionPairs)).resolves.toEqual({
     changes: [
       {
         deleted: ['display'],
