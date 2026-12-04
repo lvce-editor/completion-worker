@@ -5,9 +5,9 @@ import type { VisibleCompletionItem } from '../VisibleCompletionItem/VisibleComp
 export interface CompletionState extends VirtualListState<CompletionItem> {
   readonly applicationId: string | undefined
   readonly autoClosingCompletionPairs: Readonly<Partial<Record<string, string>>>
-  readonly automatic?: boolean
-  readonly columnIndex?: number
-  readonly disposed?: boolean
+  readonly automatic: boolean
+  readonly columnIndex: number | undefined
+  readonly disposed: boolean
   readonly editorLanguageId: string
   readonly editorUid: number
   readonly focused: boolean
@@ -15,7 +15,7 @@ export interface CompletionState extends VirtualListState<CompletionItem> {
   readonly leadingWord: string
   readonly maxHeight: number
   readonly maxItems: number
-  readonly rowIndex?: number
+  readonly rowIndex: number | undefined
   readonly uid: number
   readonly unfilteredItems: readonly CompletionItem[]
   readonly version: number

@@ -4,7 +4,10 @@ export const createDefaultState = (applicationId: string | undefined): Completio
   return {
     applicationId,
     autoClosingCompletionPairs: { '(': ')' },
+    automatic: false,
+    columnIndex: undefined,
     deltaY: 0,
+    disposed: false,
     editorLanguageId: '',
     editorUid: 0,
     finalDeltaY: 0,
@@ -19,6 +22,7 @@ export const createDefaultState = (applicationId: string | undefined): Completio
     maxItems: 8,
     maxLineY: 0,
     minLineY: 0,
+    rowIndex: undefined,
     uid: 0,
     unfilteredItems: [],
     version: 0,
