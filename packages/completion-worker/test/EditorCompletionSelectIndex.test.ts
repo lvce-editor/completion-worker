@@ -10,9 +10,15 @@ test('selectIndex - returns same state when index is -1', async () => {
   expect(result).toBe(state)
 })
 
-test('selectIndex - throws error when index is too large', async () => {
-  const state = createDefaultState('test-application')
-  await expect(selectIndex(state, 100)).rejects.toThrow('index too large')
+test.each([1, 2])('selectIndex - ignores stale index %i after the list shrinks', async (index) => {
+  using mockRpc = EditorWorker.registerMockRpc({})
+  const state: CompletionState = {
+    ...createDefaultState('test-application'),
+    items: [{ flags: 0, kind: 1, label: 'remaining', matches: [] }],
+  }
+
+  await expect(selectIndex(state, index)).resolves.toBe(state)
+  expect(mockRpc.invocations).toEqual([])
 })
 
 test('selectIndex - selects item at given index', async () => {
