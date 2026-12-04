@@ -3,6 +3,7 @@ import type { CompletionState } from '../CompletionState/CompletionState.ts'
 export const createDefaultState = (applicationId: string | undefined): CompletionState => {
   return {
     applicationId,
+    autoClosingCompletionPairs: { '(': ')' },
     deltaY: 0,
     editorLanguageId: '',
     editorUid: 0,

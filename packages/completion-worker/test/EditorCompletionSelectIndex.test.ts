@@ -99,3 +99,45 @@ test('selectIndex - applies a resolved post-completion selection', async () => {
   ])
   expect(mockExtensionManagementRpc.invocations).toHaveLength(1)
 })
+
+test.each([
+  { autoClosingCompletionPairs: { '[': ']' }, inserted: 'items' },
+  { autoClosingCompletionPairs: {}, inserted: 'items[]' },
+])('selectIndex - applies configured completion pairs $autoClosingCompletionPairs', async ({ autoClosingCompletionPairs, inserted }) => {
+  using mockEditorRpc = EditorWorker.registerMockRpc({
+    'Editor.applyEdit2': () => undefined,
+    'Editor.closeWidget2': () => undefined,
+    'Editor.getLanguageId': () => 'typescript',
+    'Editor.getLines2': () => ['item[0]'],
+    'Editor.getOffsetAtCursor': () => 3,
+    'Editor.getSelections2': () => [0, 3],
+    'Editor.getUri': () => 'file:///test.ts',
+  })
+  using mockExtensionManagementRpc = ExtensionManagementWorker.registerMockRpc({
+    'Extensions.invokeForApplication': () => ({ snippet: 'items[]' }),
+  })
+  const state: CompletionState = {
+    ...createDefaultState('test-application'),
+    autoClosingCompletionPairs,
+    editorUid: 1,
+    items: [{ flags: 0, kind: 1, label: 'items', matches: [] }],
+    leadingWord: 'ite',
+  }
+
+  await selectIndex(state, 0)
+
+  expect(mockEditorRpc.invocations).toContainEqual([
+    'Editor.applyEdit2',
+    1,
+    [
+      {
+        deleted: ['item'],
+        end: { columnIndex: 4, rowIndex: 0 },
+        inserted: [inserted],
+        origin: '',
+        start: { columnIndex: 0, rowIndex: 0 },
+      },
+    ],
+  ])
+  expect(mockExtensionManagementRpc.invocations).toHaveLength(1)
+})
