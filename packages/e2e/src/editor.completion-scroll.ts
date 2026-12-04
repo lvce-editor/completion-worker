@@ -18,6 +18,7 @@ export const test: Test = async ({ Command, Editor, expect, Extension, FileSyste
   // assert
   const items = Locator('.EditorCompletionItem')
   const firstItem = items.nth(0)
+  const secondItem = items.nth(1)
   await expect(firstItem).toHaveText('test 0')
 
   // act
@@ -25,7 +26,7 @@ export const test: Test = async ({ Command, Editor, expect, Extension, FileSyste
 
   await expect(firstItem).toHaveText('test 0')
   await expect(firstItem).toHaveCSS('translate', '0px -5px')
-  await expect(items.nth(1)).toHaveCSS('translate', '0px 15px')
+  await expect(secondItem).toHaveCSS('translate', '0px 15px')
 
   await Command.execute('EditorCompletion.handleWheel', 0, 15)
 
