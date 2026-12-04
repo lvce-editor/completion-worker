@@ -4,8 +4,8 @@ import type { VisibleCompletionItem } from '../VisibleCompletionItem/VisibleComp
 
 export interface CompletionState extends VirtualListState<CompletionItem> {
   readonly applicationId: string | undefined
-  readonly automatic?: boolean
   readonly autoClosingCompletionPairs: Readonly<Partial<Record<string, string>>>
+  readonly automatic?: boolean
   readonly columnIndex?: number
   readonly disposed?: boolean
   readonly editorLanguageId: string

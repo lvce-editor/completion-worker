@@ -104,8 +104,8 @@ export const getEdits = async (
   }
   const [startRowIndex, startColumnIndex] = selections
   const range = getReplacementRange(lines, completionItem, startRowIndex, startColumnIndex, leadingWord)
-  const nextCharacter = lines[range.end.rowIndex]?.[range.end.columnIndex]
-  if (nextCharacter !== undefined) {
+  const nextCharacter = lines[range.end.rowIndex]?.charAt(range.end.columnIndex)
+  if (nextCharacter) {
     const closingCharacter = autoClosingCompletionPairs[nextCharacter]
     if (closingCharacter !== undefined) {
       const pair = nextCharacter + closingCharacter

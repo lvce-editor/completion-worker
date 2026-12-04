@@ -103,7 +103,7 @@ test('selectIndex - applies a resolved post-completion selection', async () => {
 test.each([
   { autoClosingCompletionPairs: { '[': ']' }, inserted: 'items' },
   { autoClosingCompletionPairs: {}, inserted: 'items[]' },
-])('selectIndex - applies configured completion pairs $autoClosingCompletionPairs', async ({ autoClosingCompletionPairs, inserted }) => {
+] as const)('selectIndex - applies configured completion pairs $autoClosingCompletionPairs', async ({ autoClosingCompletionPairs, inserted }) => {
   using mockEditorRpc = EditorWorker.registerMockRpc({
     'Editor.applyEdit2': () => undefined,
     'Editor.closeWidget2': () => undefined,
