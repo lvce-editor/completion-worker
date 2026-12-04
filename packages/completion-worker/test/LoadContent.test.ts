@@ -64,8 +64,8 @@ test('loadContent clamps completion width to a narrow editor pane', async () => 
   expect(newState.width).toBe(180)
 
   expect(mockEditorRpc.invocations).toEqual([
-    ['Editor.getOffsetAtCursor', 0],
     ['Editor.getPositionAtCursor', 0],
+    ['Editor.getOffsetAtCursor', 0],
     ['Editor.getLines2', 0],
     ['Editor.getUri', 0],
     ['Editor.getWordAtOffset2', 0],
@@ -127,8 +127,8 @@ test('loadContent with completions', async () => {
   expect(newState.width).toBe(200)
 
   expect(mockEditorRpc.invocations).toEqual([
-    ['Editor.getOffsetAtCursor', 0],
     ['Editor.getPositionAtCursor', 0],
+    ['Editor.getOffsetAtCursor', 0],
     ['Editor.getLines2', 0],
     ['Editor.getUri', 0],
     ['Editor.getWordAtOffset2', 0],
@@ -139,44 +139,38 @@ test('loadContent with completions', async () => {
   expect(mockExtensionHostRpc.invocations).toEqual([])
 })
 
-test('loadContent reads the cursor position while completion providers are running', async () => {
-  const { promise: providerPromise, resolve: resolveCompletions } = Promise.withResolvers<readonly unknown[]>()
-  let providerStarted = false
+test('loadContent waits for the cursor position and offset before requesting completions', async () => {
+  const position = {
+    columnIndex: 2,
+    rowIndex: 1,
+    x: 100,
+    y: 200,
+  }
+  const { promise: positionPromise, resolve: resolvePosition } = Promise.withResolvers<typeof position>()
   const mockEditorRpc = EditorWorker.registerMockRpc({
     'Editor.getLines2': () => ['line1', 'line2'],
-    'Editor.getOffsetAtCursor': () => 0,
-    'Editor.getPositionAtCursor': () => ({
-      columnIndex: 2,
-      rowIndex: 1,
-      x: 100,
-      y: 200,
-    }),
+    'Editor.getOffsetAtCursor': () => 8,
+    'Editor.getPositionAtCursor': () => positionPromise,
     'Editor.getUri': () => 'file:///test.txt',
-    'Editor.getWordAtOffset': () => 'test',
     'Editor.getWordAtOffset2': () => 'test',
   })
-  const mockExtensionHostRpc = ExtensionHost.registerMockRpc({
-    'ExtensionHostCompletion.execute': () => {
-      throw new Error('should not use extension host worker')
-    },
-  })
   const mockExtensionManagementRpc = ExtensionManagementWorker.registerMockRpc({
-    'Extensions.invokeForApplication': () => {
-      providerStarted = true
-      return providerPromise
-    },
+    'Extensions.invokeForApplication': () => [],
   })
   EditorWorker.set(mockEditorRpc)
 
   const loading = loadContent(createDefaultState('test-application'))
   await new Promise<void>((resolve) => setImmediate(resolve))
-  const positionRequestedWhileProviderRan = providerStarted && mockEditorRpc.invocations.some(([command]) => command === 'Editor.getPositionAtCursor')
-  resolveCompletions([])
-  await loading
+  const providerCallsBeforePosition = mockExtensionManagementRpc.invocations.length
+  resolvePosition(position)
+  const { columnIndex, rowIndex } = await loading
 
-  expect(positionRequestedWhileProviderRan).toBe(true)
-  expect(mockExtensionManagementRpc.invocations).toHaveLength(1)
-  expect(mockExtensionHostRpc.invocations).toEqual([])
+  expect(providerCallsBeforePosition).toBe(0)
+  expect(mockExtensionManagementRpc.invocations).toEqual([
+    ['Extensions.invokeForApplication', 'test-application', 'Extensions.executeCompletionProvider', textDocument, 8],
+  ])
+  expect(rowIndex).toBe(position.rowIndex)
+  expect(columnIndex).toBe(position.columnIndex)
 })
 
 test('loadContent with no completions', async () => {
@@ -215,8 +209,8 @@ test('loadContent with no completions', async () => {
   expect(newState.maxLineY).toBe(0)
 
   expect(mockEditorRpc.invocations).toEqual([
-    ['Editor.getOffsetAtCursor', 0],
     ['Editor.getPositionAtCursor', 0],
+    ['Editor.getOffsetAtCursor', 0],
     ['Editor.getLines2', 0],
     ['Editor.getUri', 0],
     ['Editor.getWordAtOffset2', 0],
@@ -249,12 +243,7 @@ test('loadContent with error in getPositionAtCursor', async () => {
   const state = createDefaultState('test-application')
   await expect(loadContent(state)).rejects.toThrow('Failed to get position')
 
-  expect(mockEditorRpc.invocations).toEqual([
-    ['Editor.getOffsetAtCursor', 0],
-    ['Editor.getPositionAtCursor', 0],
-    ['Editor.getLines2', 0],
-    ['Editor.getUri', 0],
-  ])
+  expect(mockEditorRpc.invocations).toEqual([['Editor.getPositionAtCursor', 0]])
   expect(mockExtensionManagementRpc.invocations).toEqual([])
 
   consoleErrorSpy.mockRestore()
