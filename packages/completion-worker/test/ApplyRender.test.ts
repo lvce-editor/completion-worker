@@ -15,12 +15,12 @@ test('applyRender should return empty array for empty diffResult', () => {
 test('applyRender should apply each diff type', () => {
   const oldState = createDefaultState('test-application')
   const newState = createDefaultState('test-application')
-  const diffResult: readonly number[] = [DiffType.RenderContent, DiffType.RenderBounds]
+  const diffResult: readonly number[] = [DiffType.RenderBounds, DiffType.RenderUid]
   const result = applyRender(oldState, newState, diffResult)
 
   expect(result).toEqual([
-    [RenderMethod.SetDom2, 0, []],
     [RenderMethod.SetBounds, 0, 0, 0, 0, 0],
+    [RenderMethod.SetUid, 0, 0],
   ])
 })
 
