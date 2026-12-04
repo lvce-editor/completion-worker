@@ -5,7 +5,6 @@ import * as GetVisibleCompletionItem from '../GetVisibleCompletionItem/GetVisibl
 export const getVisibleItems = (
   filteredItems: readonly CompletionItem[],
   itemHeight: number,
-  leadingWord: string,
   minLineY: number,
   maxLineY: number,
   focusedIndex: number,
@@ -15,7 +14,8 @@ export const getVisibleItems = (
   const relative = deltaY % itemHeight
   for (let i = minLineY; i < maxLineY; i++) {
     const filteredItem = filteredItems[i]
-    visibleItems.push(GetVisibleCompletionItem.getVisibleIem(filteredItem, itemHeight, leadingWord, i, minLineY, focusedIndex, relative))
+    const offsetY = (i - minLineY) * itemHeight - relative
+    visibleItems.push(GetVisibleCompletionItem.getVisibleItem(filteredItem, i === focusedIndex, offsetY))
   }
   return visibleItems
 }

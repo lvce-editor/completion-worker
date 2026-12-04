@@ -25,8 +25,8 @@ test('getCompletionItemsVirtualDom', () => {
       focused: true,
       highlights: [],
       label: 'test',
+      offsetY: 0,
       symbolName: 'test',
-      top: 0,
     },
   ]
   expect(GetCompletionItemsVirtualDom.getCompletionItemsVirtualDom(visibleItems)).toEqual([
@@ -38,7 +38,7 @@ test('getCompletionItemsVirtualDom', () => {
       childCount: 2,
       className: 'EditorCompletionItem EditorCompletionItemFocused EditorCompletionItemDeprecated',
       role: 'option',
-      top: 0,
+      translate: '0px 0px',
       type: 4,
     },
     {

@@ -4,6 +4,6 @@ export interface VisibleCompletionItem {
   readonly focused: boolean
   readonly highlights: readonly number[]
   readonly label: string
+  readonly offsetY: number
   readonly symbolName: string
-  readonly top: number
 }

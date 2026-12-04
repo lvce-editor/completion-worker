@@ -22,12 +22,11 @@ test('getVisibleItems transforms completion items correctly', () => {
   ]
 
   const itemHeight = 20
-  const leadingWord = 'test'
   const minLineY = 0
   const maxLineY = 2
   const focusedIndex = 0
 
-  const result = getVisibleItems(filteredItems, itemHeight, leadingWord, minLineY, maxLineY, focusedIndex, 0)
+  const result = getVisibleItems(filteredItems, itemHeight, minLineY, maxLineY, focusedIndex, 0)
 
   expect(result).toEqual([
     {
@@ -36,8 +35,8 @@ test('getVisibleItems transforms completion items correctly', () => {
       focused: true,
       highlights: GetCompletionItemHighlights.getHighlights(filteredItems[0]),
       label: 'test1',
+      offsetY: 0,
       symbolName: EditorCompletionMap.getSymbolName(1),
-      top: 0,
     },
     {
       deprecated: 0,
@@ -45,14 +44,14 @@ test('getVisibleItems transforms completion items correctly', () => {
       focused: false,
       highlights: GetCompletionItemHighlights.getHighlights(filteredItems[1]),
       label: 'test2',
+      offsetY: 20,
       symbolName: EditorCompletionMap.getSymbolName(1),
-      top: 20,
     },
   ])
 })
 
 test('getVisibleItems handles empty array', () => {
-  const result = getVisibleItems([], 20, 'test', 0, 0, 0, 0)
+  const result = getVisibleItems([], 20, 0, 0, 0, 0)
 
   expect(result).toHaveLength(0)
 })
@@ -73,7 +72,7 @@ test('getVisibleItems handles different focused index', () => {
     },
   ]
 
-  const result = getVisibleItems(filteredItems, 20, 'test', 0, 2, 1, 0)
+  const result = getVisibleItems(filteredItems, 20, 0, 2, 1, 0)
 
   expect(result).toEqual([
     {
@@ -82,8 +81,8 @@ test('getVisibleItems handles different focused index', () => {
       focused: false,
       highlights: GetCompletionItemHighlights.getHighlights(filteredItems[0]),
       label: 'test1',
+      offsetY: 0,
       symbolName: EditorCompletionMap.getSymbolName(1),
-      top: 0,
     },
     {
       deprecated: 0,
@@ -91,8 +90,8 @@ test('getVisibleItems handles different focused index', () => {
       focused: true,
       highlights: GetCompletionItemHighlights.getHighlights(filteredItems[1]),
       label: 'test2',
+      offsetY: 20,
       symbolName: EditorCompletionMap.getSymbolName(1),
-      top: 20,
     },
   ])
 })
