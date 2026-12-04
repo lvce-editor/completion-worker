@@ -42,11 +42,11 @@ test('handlePointerDown - valid click on first item', async () => {
 
   expect(mockRpc.invocations).toEqual([
     ['Editor.getOffsetAtCursor', 0],
+    ['Editor.getLines2', 0],
+    ['Editor.getSelections2', 0],
     ['Editor.getLanguageId', 0],
     ['Editor.getLines2', 0],
     ['Editor.getUri', 0],
-    ['Editor.getLines2', 0],
-    ['Editor.getSelections2', 0],
     [
       'Editor.applyEdit2',
       0,
@@ -99,11 +99,11 @@ test('handlePointerDown - valid click on second item', async () => {
 
   expect(mockRpc.invocations).toEqual([
     ['Editor.getOffsetAtCursor', 0],
+    ['Editor.getLines2', 0],
+    ['Editor.getSelections2', 0],
     ['Editor.getLanguageId', 0],
     ['Editor.getLines2', 0],
     ['Editor.getUri', 0],
-    ['Editor.getLines2', 0],
-    ['Editor.getSelections2', 0],
     [
       'Editor.applyEdit2',
       0,
@@ -188,11 +188,11 @@ test('handlePointerDown - click on last valid item', async () => {
 
   expect(mockRpc.invocations).toEqual([
     ['Editor.getOffsetAtCursor', 0],
+    ['Editor.getLines2', 0],
+    ['Editor.getSelections2', 0],
     ['Editor.getLanguageId', 0],
     ['Editor.getLines2', 0],
     ['Editor.getUri', 0],
-    ['Editor.getLines2', 0],
-    ['Editor.getSelections2', 0],
     [
       'Editor.applyEdit2',
       0,
@@ -253,11 +253,11 @@ test('handlePointerDown - single item click', async () => {
 
   expect(mockRpc.invocations).toEqual([
     ['Editor.getOffsetAtCursor', 0],
+    ['Editor.getLines2', 0],
+    ['Editor.getSelections2', 0],
     ['Editor.getLanguageId', 0],
     ['Editor.getLines2', 0],
     ['Editor.getUri', 0],
-    ['Editor.getLines2', 0],
-    ['Editor.getSelections2', 0],
     [
       'Editor.applyEdit2',
       0,

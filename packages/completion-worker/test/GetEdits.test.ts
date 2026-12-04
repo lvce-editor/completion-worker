@@ -18,23 +18,30 @@ const textDocument = {
   uri: 'file:///test.ts',
 }
 
-test('getEdits - returns changes for simple completion', async () => {
+test('getEdits - starts all edit lookups together and returns changes for a simple completion', async () => {
   const mockLines = ['const hel']
   const mockSelections = [0, 5]
   const mockCompletion = createCompletionItem('hello')
 
-  const mockEditorRpc = EditorWorker.registerMockRpc({
+  using mockEditorRpc = EditorWorker.registerMockRpc({
     'Editor.getLanguageId': () => 'typescript',
     'Editor.getLines2': () => mockLines,
     'Editor.getOffsetAtCursor': () => 10,
     'Editor.getSelections2': () => mockSelections,
     'Editor.getUri': () => 'file:///test.ts',
   })
-  const mockExtensionManagementRpc = ExtensionManagementWorker.registerMockRpc({
+  using mockExtensionManagementRpc = ExtensionManagementWorker.registerMockRpc({
     'Extensions.invokeForApplication': () => undefined,
   })
 
-  const result = await getEdits(1, 'hel', mockCompletion, 'test-application')
+  const editsPromise = getEdits(1, 'hel', mockCompletion, 'test-application')
+  const initialInvocations = [...mockEditorRpc.invocations]
+  const result = await editsPromise
+  expect(initialInvocations).toEqual([
+    ['Editor.getOffsetAtCursor', 1],
+    ['Editor.getLines2', 1],
+    ['Editor.getSelections2', 1],
+  ])
   expect(result).toEqual({
     changes: [
       {
@@ -50,11 +57,11 @@ test('getEdits - returns changes for simple completion', async () => {
 
   expect(mockEditorRpc.invocations).toEqual([
     ['Editor.getOffsetAtCursor', 1],
+    ['Editor.getLines2', 1],
+    ['Editor.getSelections2', 1],
     ['Editor.getLanguageId', 1],
     ['Editor.getLines2', 1],
     ['Editor.getUri', 1],
-    ['Editor.getLines2', 1],
-    ['Editor.getSelections2', 1],
   ])
   expect(mockExtensionManagementRpc.invocations).toEqual([
     [
@@ -434,11 +441,11 @@ test('getEdits - returns changes when resolved item is undefined', async () => {
 
   expect(mockEditorRpc.invocations).toEqual([
     ['Editor.getOffsetAtCursor', 1],
+    ['Editor.getLines2', 1],
+    ['Editor.getSelections2', 1],
     ['Editor.getLanguageId', 1],
     ['Editor.getLines2', 1],
     ['Editor.getUri', 1],
-    ['Editor.getLines2', 1],
-    ['Editor.getSelections2', 1],
   ])
   expect(mockExtensionManagementRpc.invocations).toEqual([
     [
