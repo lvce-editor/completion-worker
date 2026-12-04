@@ -21,6 +21,7 @@ export const createDefaultState = (applicationId: string | undefined): Completio
     uid: 0,
     unfilteredItems: [],
     version: 0,
+    visibleItems: [],
     width: 0,
     x: 0,
     y: 0,

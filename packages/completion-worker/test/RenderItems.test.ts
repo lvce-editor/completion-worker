@@ -1,28 +1,16 @@
-import { test, expect } from '@jest/globals'
-import type { CompletionItem } from '../src/parts/CompletionItem/CompletionItem.ts'
-import type { CompletionState } from '../src/parts/CompletionState/CompletionState.ts'
+import { expect, test } from '@jest/globals'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import { renderItems } from '../src/parts/RenderItems/RenderItems.ts'
+import { updateVisibleItems } from '../src/parts/UpdateVisibleItems/UpdateVisibleItems.ts'
 
-test('renderItems returns virtual dom for items', async () => {
-  const item: CompletionItem = { flags: 0, kind: 1, label: 'test', matches: [0, 1, 2] }
-  const oldState: CompletionState = createDefaultState('test-application')
-  const newState: CompletionState = {
-    ...createDefaultState('test-application'),
+test('renderItems uses the stored visible rows', () => {
+  const oldState = createDefaultState('test-application')
+  const newState = updateVisibleItems(oldState, {
+    ...oldState,
     focusedIndex: 0,
-    items: [item],
-  }
-  const result = renderItems(oldState, newState)
-  expect(result).toBeDefined()
-})
-
-test('renderItems returns virtual dom for empty items', async () => {
-  const oldState: CompletionState = createDefaultState('test-application')
-  const newState: CompletionState = {
-    ...createDefaultState('test-application'),
-    focusedIndex: -1,
-    items: [],
-  }
-  const result = renderItems(oldState, newState)
-  expect(result).toBeDefined()
+    items: [{ flags: 0, kind: 1, label: 'test', matches: [] }],
+    maxLineY: 1,
+  })
+  const command = renderItems(oldState, newState)
+  expect(command[2]).toContainEqual(expect.objectContaining({ text: 'test' }))
 })

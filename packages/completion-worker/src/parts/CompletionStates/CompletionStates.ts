@@ -1,4 +1,13 @@
 import * as ViewletRegistry from '@lvce-editor/viewlet-registry'
 import type { CompletionState } from '../CompletionState/CompletionState.ts'
+import { updateVisibleItems } from '../UpdateVisibleItems/UpdateVisibleItems.ts'
 
-export const { dispose, get, set, wrapCommand } = ViewletRegistry.create<CompletionState>()
+const registry = ViewletRegistry.create<CompletionState>()
+
+export const { dispose, get, set, wrapCommand } = registry
+
+export const wrapListCommand = <Args extends readonly unknown[]>(
+  fn: (state: CompletionState, ...args: Args) => CompletionState,
+): ((uid: number, ...args: Args) => Promise<void>) => {
+  return registry.wrapCommand((state, ...args: Args) => updateVisibleItems(state, fn(state, ...args)))
+}

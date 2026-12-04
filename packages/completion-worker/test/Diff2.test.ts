@@ -6,13 +6,11 @@ import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaul
 import { diff2 } from '../src/parts/Diff2/Diff2.ts'
 import * as DiffType from '../src/parts/DiffType/DiffType.ts'
 
-test('diff2 returns RenderItems when states are identical due to array reference differences', () => {
+test('diff2 reuses the rendered items when the visible rows and scrollbar inputs are unchanged', () => {
   const uid = 1
-  const state1: CompletionState = createDefaultState('test-application')
-  const state2: CompletionState = createDefaultState('test-application')
-  CompletionStates.set(uid, state1, state2)
-  const result = diff2(uid)
-  expect(result).toContain(DiffType.RenderItems)
+  const state = createDefaultState('test-application')
+  CompletionStates.set(uid, state, { ...state })
+  expect(diff2(uid)).not.toContain(DiffType.RenderItems)
 })
 
 test('diff2 returns RenderEventListeners when version differs', () => {
@@ -34,31 +32,11 @@ test('diff2 returns RenderItems when items differ', () => {
   expect(result).toContain(DiffType.RenderItems)
 })
 
-test('diff2 returns RenderItems when focusedIndex differs', () => {
+test('diff2 returns RenderItems when the scrollbar viewport height differs', () => {
   const uid = 4
-  const state1: CompletionState = createDefaultState('test-application')
-  const state2: CompletionState = { ...createDefaultState('test-application'), focusedIndex: 1 }
-  CompletionStates.set(uid, state1, state2)
-  const result = diff2(uid)
-  expect(result).toContain(DiffType.RenderItems)
-})
-
-test('diff2 returns RenderItems when minLineY differs', () => {
-  const uid = 5
-  const state1: CompletionState = createDefaultState('test-application')
-  const state2: CompletionState = { ...createDefaultState('test-application'), minLineY: 1 }
-  CompletionStates.set(uid, state1, state2)
-  const result = diff2(uid)
-  expect(result).toContain(DiffType.RenderItems)
-})
-
-test('diff2 returns RenderItems when maxLineY differs', () => {
-  const uid = 6
-  const state1: CompletionState = createDefaultState('test-application')
-  const state2: CompletionState = { ...createDefaultState('test-application'), maxLineY: 1 }
-  CompletionStates.set(uid, state1, state2)
-  const result = diff2(uid)
-  expect(result).toContain(DiffType.RenderItems)
+  const state = createDefaultState('test-application')
+  CompletionStates.set(uid, state, { ...state, height: 100 })
+  expect(diff2(uid)).toContain(DiffType.RenderItems)
 })
 
 test('diff2 returns RenderBounds when bounds differ', () => {
@@ -100,7 +78,7 @@ test('diff2 returns RenderFocusContext when version differs', () => {
 test('diff2 returns multiple types when multiple properties differ', () => {
   const uid = 11
   const state1: CompletionState = createDefaultState('test-application')
-  const state2: CompletionState = { ...createDefaultState('test-application'), focusedIndex: 1, version: 1, width: 100 }
+  const state2: CompletionState = { ...createDefaultState('test-application'), height: 20, version: 1, width: 100 }
   CompletionStates.set(uid, state1, state2)
   const result = diff2(uid)
   expect(result).toContain(DiffType.RenderEventListeners)

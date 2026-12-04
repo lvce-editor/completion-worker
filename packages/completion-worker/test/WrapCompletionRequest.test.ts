@@ -1,6 +1,8 @@
 import { expect, test } from '@jest/globals'
+import { commandMap } from '../src/parts/CommandMap/CommandMap.ts'
 import * as CompletionStates from '../src/parts/CompletionStates/CompletionStates.ts'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
+import { RenderItems } from '../src/parts/DiffType/DiffType.ts'
 import { wrapCompletionRequest } from '../src/parts/WrapCompletionRequest/WrapCompletionRequest.ts'
 
 test('newest completion request wins when responses arrive out of order', async () => {
@@ -11,7 +13,7 @@ test('newest completion request wins when responses arrive out of order', async 
   const second = Promise.withResolvers<void>()
   const request = wrapCompletionRequest(async (snapshot, label: string, ready: Readonly<Promise<void>>) => {
     await ready
-    return { ...snapshot, items: [{ flags: 0, kind: 1, label, matches: [] }] }
+    return { ...snapshot, items: [{ flags: 0, kind: 1, label, matches: [] }], maxLineY: 1 }
   })
   const older = request(uid, 'older', first.promise)
   const newer = request(uid, 'newer', second.promise)
@@ -19,7 +21,7 @@ test('newest completion request wins when responses arrive out of order', async 
   await newer
   first.resolve()
   await older
-  expect(CompletionStates.get(uid).newState.items.map((item) => item.label)).toEqual(['newer'])
+  expect(CompletionStates.get(uid).newState.visibleItems.map((item) => item.label)).toEqual(['newer'])
   expect(CompletionStates.get(uid).oldState).toBe(state)
   CompletionStates.dispose(uid)
 })
@@ -42,4 +44,31 @@ test('disposal during a pending request cannot recreate completion state', async
   await request(uid)
   expect(CompletionStates.get(uid)).toBeUndefined()
   expect(calls).toBe(1)
+})
+
+test('focus and pixel scrolling update the stored visible rows before diff and render', async () => {
+  const state = createDefaultState('test-application')
+  const { uid } = state
+  CompletionStates.set(uid, state, state)
+  const request = wrapCompletionRequest(async (snapshot) => ({
+    ...snapshot,
+    finalDeltaY: 20,
+    focusedIndex: 0,
+    height: 40,
+    items: ['first', 'second', 'third'].map((label) => ({ flags: 0, kind: 1, label, matches: [] })),
+    maxLineY: 2,
+  }))
+  await request(uid)
+  commandMap['Completions.render2'](uid, commandMap['Completions.diff2'](uid))
+
+  await commandMap['Completions.focusNext'](uid)
+  expect(CompletionStates.get(uid).newState.visibleItems.map((item) => item.focused)).toEqual([false, true])
+  commandMap['Completions.render2'](uid, commandMap['Completions.diff2'](uid))
+
+  await commandMap['Completions.handleWheel'](uid, 0, 5)
+  const { newState, oldState } = CompletionStates.get(uid)
+  expect([newState.minLineY, newState.maxLineY]).toEqual([oldState.minLineY, oldState.maxLineY])
+  expect(newState.visibleItems.map((item) => item.top)).toEqual([-5, 15])
+  expect(commandMap['Completions.diff2'](uid)).toContain(RenderItems)
+  CompletionStates.dispose(uid)
 })
