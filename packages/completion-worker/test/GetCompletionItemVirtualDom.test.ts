@@ -8,15 +8,15 @@ test('focused', () => {
     focused: true,
     highlights: [],
     label: 'test',
+    offsetY: 0,
     symbolName: 'test',
-    top: 0,
   }
   expect(GetCompletionItemVirtualDom.getCompletionItemVirtualDom(visibleItem)).toEqual([
     {
       childCount: 2,
       className: 'EditorCompletionItem EditorCompletionItemFocused EditorCompletionItemDeprecated',
       role: 'option',
-      top: 0,
+      translate: '0px 0px',
       type: 4,
     },
     {

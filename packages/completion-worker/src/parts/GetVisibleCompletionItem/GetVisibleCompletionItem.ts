@@ -5,24 +5,15 @@ import * as EditorCompletionMap from '../EditorCompletionMap/EditorCompletionMap
 import * as GetCompletionFileIcon from '../GetCompletionFileIcon/GetCompletionFileIcon.ts'
 import * as GetCompletionItemHighlights from '../GetCompletionItemHighlights/GetCompletionItemHighlights.ts'
 import { getLabel } from '../GetLabel/GetLabel.ts'
-import { getTop } from '../GetTop/GetTop.ts'
 
-export const getVisibleIem = (
-  item: CompletionItem,
-  itemHeight: number,
-  leadingWord: string,
-  i: number,
-  minLineY: number,
-  focusedIndex: number,
-  relative: number,
-): VisibleCompletionItem => {
+export const getVisibleItem = (item: CompletionItem, focused: boolean, offsetY: number): VisibleCompletionItem => {
   return {
     deprecated: item.flags & CompletionItemFlags.Deprecated,
     fileIcon: GetCompletionFileIcon.getCompletionFileIcon(item.kind),
-    focused: i === focusedIndex,
+    focused,
     highlights: GetCompletionItemHighlights.getHighlights(item),
     label: getLabel(item),
+    offsetY,
     symbolName: EditorCompletionMap.getSymbolName(item.kind),
-    top: getTop(i, minLineY, itemHeight, relative),
   }
 }

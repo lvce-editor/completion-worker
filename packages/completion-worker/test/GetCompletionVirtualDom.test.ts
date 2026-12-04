@@ -16,8 +16,8 @@ test('getCompletionVirtualDom returns correct structure with scrollbar', () => {
       focused: false,
       highlights: [0, 2, 2, 4], // [start1, end1, start2, end2]
       label: 'test',
+      offsetY: 0,
       symbolName: 'test',
-      top: 0,
     },
   ]
   const result = getCompletionVirtualDom(visibleItems, 100, 0)
@@ -46,8 +46,8 @@ test('getCompletionVirtualDom returns correct structure without scrollbar', () =
       focused: false,
       highlights: [0, 2, 2, 4], // [start1, end1, start2, end2]
       label: 'test',
+      offsetY: 0,
       symbolName: 'test',
-      top: 0,
     },
   ]
   const result = getCompletionVirtualDom(visibleItems, 0, 0)
