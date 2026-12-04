@@ -6,7 +6,7 @@ import * as GetCompletionWord from '../GetCompletionWord/GetCompletionWord.ts'
 import * as GetPositionAtCursor from '../GetPositionAtCursor/GetPositionAtCursor.ts'
 
 export const loadContent = async (state: CompletionState, automatic?: boolean): Promise<CompletionState> => {
-  const { applicationId, automatic: previousAutomatic = false, editorLanguageId, editorUid, itemHeight, maxHeight, version } = state
+  const { applicationId, automatic: previousAutomatic, editorLanguageId, editorUid, itemHeight, maxHeight, version } = state
   const { columnIndex, editorWidth, editorX, rowIndex, x: cursorX, y } = await GetPositionAtCursor.getPositionAtCursor(editorUid)
   const unfilteredItems = await Completions.getCompletions(editorUid, editorLanguageId, applicationId)
   const wordAtOffset = await GetCompletionWord.getCompletionWord(editorUid, editorLanguageId, rowIndex, columnIndex)
