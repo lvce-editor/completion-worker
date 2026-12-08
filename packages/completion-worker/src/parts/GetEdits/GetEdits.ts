@@ -2,6 +2,7 @@ import type { Range } from '../Change/Change.ts'
 import type { CompletionEdit } from '../CompletionEdit/CompletionEdit.ts'
 import type { CompletionItem } from '../CompletionItem/CompletionItem.ts'
 import type { CompletionState } from '../CompletionState/CompletionState.ts'
+import { getAdditionalEdits } from '../GetAdditionalEdits/GetAdditionalEdits.ts'
 import * as GetLines from '../GetLines/GetLines.ts'
 import * as GetSelectionChanges from '../GetSelectionChanges/GetSelectionChanges.ts'
 import * as GetSelections from '../GetSelections/GetSelections.ts'
@@ -113,6 +114,19 @@ export const getEdits = async (
         inserted = inserted.slice(0, -pair.length)
       }
     }
+  }
+  const combinedEdit = getAdditionalEdits(
+    lines,
+    {
+      endOffset: getOffsetAtPosition(lines, range.end.rowIndex, range.end.columnIndex),
+      inserted,
+      startOffset: getOffsetAtPosition(lines, range.start.rowIndex, range.start.columnIndex),
+    },
+    resolvedItem?.additionalEdits,
+    resolvedItem?.selectionRange,
+  )
+  if (combinedEdit) {
+    return combinedEdit
   }
   const replaceRange = new Uint32Array([range.start.rowIndex, range.start.columnIndex, range.end.rowIndex, range.end.columnIndex])
   const changes = ReplaceRange.replaceRange(lines, replaceRange, inserted.split(newLineRegex), '')

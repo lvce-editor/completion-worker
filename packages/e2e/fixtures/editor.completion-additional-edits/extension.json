@@ -1,0 +1,19 @@
+{
+  "id": "test.completion-additional-edits",
+  "name": "Completion Additional Edits",
+  "description": "",
+  "browser": "main.ts",
+  "languages": [
+    {
+      "id": "xyz",
+      "extensions": [".xyz"]
+    }
+  ],
+  "isolated": true,
+  "completionProviders": [
+    {
+      "id": "editor.completion-additional-edits-provider",
+      "languageId": "xyz"
+    }
+  ]
+}
