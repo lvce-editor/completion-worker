@@ -498,3 +498,45 @@ test('getEdits - returns changes with original snippet when unresolved', async (
   expect(mockEditorRpc.invocations).toHaveLength(6)
   expect(mockExtensionManagementRpc.invocations).toHaveLength(1)
 })
+
+test('getEdits - applies additional edits from a resolved completion together with the completion', async () => {
+  const mockLines = ["import { b } from './b.ts'", '', 'initializeCa']
+  const mockSelections = [2, 12]
+  const mockCompletion = createCompletionItem('initializeCacheWorker')
+
+  using mockEditorRpc = EditorWorker.registerMockRpc({
+    'Editor.getLanguageId': () => 'typescript',
+    'Editor.getLines2': () => mockLines,
+    'Editor.getOffsetAtCursor': () => 40,
+    'Editor.getSelections2': () => mockSelections,
+    'Editor.getUri': () => 'file:///test.ts',
+  })
+  using mockExtensionManagementRpc = ExtensionManagementWorker.registerMockRpc({
+    'Extensions.invokeForApplication': () => ({
+      additionalEdits: [{ endOffset: 27, inserted: "import { initializeCacheWorker } from './CacheWorker.ts'\n", startOffset: 27 }],
+      snippet: 'initializeCacheWorker',
+    }),
+  })
+
+  await expect(getEdits(1, 'initializeCa', mockCompletion, 'test-application', autoClosingCompletionPairs)).resolves.toEqual({
+    changes: [
+      {
+        deleted: [''],
+        end: { columnIndex: 0, rowIndex: 1 },
+        inserted: ["import { initializeCacheWorker } from './CacheWorker.ts'", ''],
+        origin: '',
+        start: { columnIndex: 0, rowIndex: 1 },
+      },
+      {
+        deleted: ['initializeCa'],
+        end: { columnIndex: 12, rowIndex: 2 },
+        inserted: ['initializeCacheWorker'],
+        origin: '',
+        start: { columnIndex: 0, rowIndex: 2 },
+      },
+    ],
+    selectionChanges: new Uint32Array([3, 21, 3, 21]),
+  })
+  expect(mockEditorRpc.invocations).toHaveLength(6)
+  expect(mockExtensionManagementRpc.invocations).toHaveLength(1)
+})
