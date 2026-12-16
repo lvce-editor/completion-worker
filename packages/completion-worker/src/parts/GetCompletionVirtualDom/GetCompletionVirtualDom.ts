@@ -17,8 +17,9 @@ export const getCompletionVirtualDom = (
   scrollBarHeight: number,
   scrollBarTop: number,
 ): readonly VirtualDomNode[] => {
-  const scrollBarDom = GetScrollBarVirtualDom.getScrollBarVirtualDom(scrollBarHeight, scrollBarTop)
-  const childCount = scrollBarDom.length === 0 ? 1 : 2
+  const shouldShowScrollbar = scrollBarHeight > 0
+  const scrollBarDom = GetScrollBarVirtualDom.getScrollBarVirtualDom(shouldShowScrollbar, scrollBarHeight, scrollBarTop)
+  const childCount = shouldShowScrollbar ? 2 : 1
   return [
     {
       childCount: childCount,
