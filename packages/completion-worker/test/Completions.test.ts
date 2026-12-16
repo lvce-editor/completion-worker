@@ -16,6 +16,8 @@ test('getCompletions returns completions successfully', async () => {
       kind: 1,
       label: 'test',
       matches: [0, 1, 2, 3],
+      replacementRange: undefined,
+      snippet: undefined,
     },
   ]
   const mockExtensionHostRpc = ExtensionHost.registerMockRpc({

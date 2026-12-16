@@ -7,7 +7,7 @@ test('focusLast', () => {
     ...createDefaultState('test-application'),
     finalDeltaY: 140,
     height: 60,
-    items: Array.from({ length: 10 }, () => ({ flags: 0, kind: 1, label: '', matches: [] })),
+    items: Array.from({ length: 10 }, () => ({ flags: 0, kind: 1, label: '', matches: [], replacementRange: undefined, snippet: undefined })),
     maxLineY: 3,
   }
   const result = focusLast(state)

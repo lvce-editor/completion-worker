@@ -2,7 +2,7 @@ import { test, expect } from '@jest/globals'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import { focusFirst } from '../src/parts/EditorCompletionFocusFirst/EditorCompletionFocusFirst.ts'
 
-const completionItem = { flags: 0, kind: 0, label: '', matches: [] }
+const completionItem = { flags: 0, kind: 0, label: '', matches: [], replacementRange: undefined, snippet: undefined }
 
 test('focusFirst', () => {
   const state = {

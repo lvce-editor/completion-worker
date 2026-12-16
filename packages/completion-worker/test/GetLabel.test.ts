@@ -3,12 +3,12 @@ import type { CompletionItem } from '../src/parts/CompletionItem/CompletionItem.
 import { getLabel } from '../src/parts/GetLabel/GetLabel.ts'
 
 test('getLabel returns label when present', () => {
-  const item: CompletionItem = { flags: 0, kind: 1, label: 'foo', matches: [] }
+  const item: CompletionItem = { flags: 0, kind: 1, label: 'foo', matches: [], replacementRange: undefined, snippet: undefined }
   expect(getLabel(item)).toBe('foo')
 })
 
 test('getLabel returns empty string when label is empty', () => {
-  const item: CompletionItem = { flags: 0, kind: 1, label: '', matches: [] }
+  const item: CompletionItem = { flags: 0, kind: 1, label: '', matches: [], replacementRange: undefined, snippet: undefined }
   expect(getLabel(item)).toBe('')
 })
 
