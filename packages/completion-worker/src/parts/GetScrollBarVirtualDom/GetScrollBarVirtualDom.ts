@@ -10,8 +10,11 @@ const scrollBarNode: VirtualDomNode = {
   type: VirtualDomElements.Div,
 }
 
-export const getScrollBarVirtualDom = (scrollBarHeight: number, scrollBarTop: number): readonly VirtualDomNode[] => {
-  const shouldShowScrollbar = scrollBarHeight > 0
+export const getScrollBarVirtualDom = (
+  shouldShowScrollbar: boolean,
+  scrollBarHeight: number,
+  scrollBarTop: number,
+): readonly VirtualDomNode[] => {
   if (!shouldShowScrollbar) {
     return []
   }
