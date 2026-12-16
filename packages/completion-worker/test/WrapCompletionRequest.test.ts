@@ -66,9 +66,9 @@ test('focus and pixel scrolling update the stored visible rows before diff and r
   commandMap['Completions.render2'](uid, commandMap['Completions.diff2'](uid))
 
   await commandMap['Completions.handleWheel'](uid, 0, 5)
-  const { newState, oldState } = CompletionStates.get(uid)
-  expect([newState.minLineY, newState.maxLineY]).toEqual([oldState.minLineY, oldState.maxLineY])
-  expect(newState.visibleItems.map((item) => item.offsetY)).toEqual([-5, 15])
+  const { newState } = CompletionStates.get(uid)
+  expect([newState.minLineY, newState.maxLineY]).toEqual([0, 3])
+  expect(newState.visibleItems.map((item) => item.offsetY)).toEqual([-5, 15, 35])
   expect(commandMap['Completions.diff2'](uid)).toContain(RenderItems)
   CompletionStates.dispose(uid)
 })
