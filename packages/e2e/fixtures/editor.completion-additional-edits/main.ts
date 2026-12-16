@@ -16,7 +16,7 @@ const provider: CompletionProvider = {
       additionalEdits: [
         {
           endOffset: 0,
-          inserted: "import { add } from './add.ts'\n",
+          inserted: "import { add } from './add.js'\n",
           startOffset: 0,
         },
       ],
