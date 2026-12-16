@@ -23,7 +23,7 @@ export const getNewOffsets = (
   }
   // TODO when it only moves by one px, items don't need to be rerendered, only negative margin
   const minLineY = Math.floor(newDeltaY / itemHeight)
-  const maxLineY = Math.min(minLineY + GetNumberOfVisibleItems.getNumberOfVisibleItems(listHeight, itemHeight), itemCount - 1)
+  const maxLineY = Math.min(minLineY + GetNumberOfVisibleItems.getNumberOfVisibleItems(listHeight, itemHeight), itemCount)
   return {
     modified: true,
     newDeltaY: newDeltaY,
