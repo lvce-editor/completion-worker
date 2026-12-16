@@ -14,7 +14,7 @@ test.each([1, 2])('selectIndex - ignores stale index %i after the list shrinks',
   using mockRpc = EditorWorker.registerMockRpc({})
   const state: CompletionState = {
     ...createDefaultState('test-application'),
-    items: [{ flags: 0, kind: 1, label: 'remaining', matches: [] }],
+    items: [{ flags: 0, kind: 1, label: 'remaining', matches: [], replacementRange: undefined, snippet: undefined }],
   }
 
   await expect(selectIndex(state, index)).resolves.toBe(state)
@@ -34,8 +34,8 @@ test('selectIndex - selects item at given index', async () => {
     ...createDefaultState('test-application'),
     editorUid: 1,
     items: [
-      { flags: 0, kind: 1, label: 'item1', matches: [] },
-      { flags: 0, kind: 1, label: 'item2', matches: [] },
+      { flags: 0, kind: 1, label: 'item1', matches: [], replacementRange: undefined, snippet: undefined },
+      { flags: 0, kind: 1, label: 'item2', matches: [], replacementRange: undefined, snippet: undefined },
     ],
     leadingWord: '',
   }
@@ -82,7 +82,7 @@ test('selectIndex - applies a resolved post-completion selection', async () => {
   const state: CompletionState = {
     ...createDefaultState('test-application'),
     editorUid: 1,
-    items: [{ flags: 0, kind: 1, label: 'enabled', matches: [] }],
+    items: [{ flags: 0, kind: 1, label: 'enabled', matches: [], replacementRange: undefined, snippet: undefined }],
     leadingWord: 'ena',
   }
 
@@ -126,7 +126,7 @@ test.each([
     ...createDefaultState('test-application'),
     autoClosingCompletionPairs,
     editorUid: 1,
-    items: [{ flags: 0, kind: 1, label: 'items', matches: [] }],
+    items: [{ flags: 0, kind: 1, label: 'items', matches: [], replacementRange: undefined, snippet: undefined }],
     leadingWord: 'ite',
   }
 

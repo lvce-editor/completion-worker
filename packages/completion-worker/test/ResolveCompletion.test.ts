@@ -8,6 +8,8 @@ const createCompletionItem = (): CompletionItem => ({
   kind: 1,
   label: 'test',
   matches: [],
+  replacementRange: undefined,
+  snippet: undefined,
 })
 
 const textDocument = {

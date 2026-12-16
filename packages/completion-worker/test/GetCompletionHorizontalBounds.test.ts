@@ -1,7 +1,7 @@
 import { expect, test } from '@jest/globals'
 import { getCompletionHorizontalBounds } from '../src/parts/GetCompletionHorizontalBounds/GetCompletionHorizontalBounds.ts'
 
-const items = [{ flags: 0, kind: 1, label: 'window.titleBarStyle', matches: [] }]
+const items = [{ flags: 0, kind: 1, label: 'window.titleBarStyle', matches: [], replacementRange: undefined, snippet: undefined }]
 
 test('keeps the content width when there is space to the right', () => {
   expect(getCompletionHorizontalBounds(items, 320, 300, 800)).toEqual({ width: 273, x: 320 })

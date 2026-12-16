@@ -39,12 +39,16 @@ test('loadContent clamps completion width to a narrow editor pane', async () => 
         kind: 1,
         label: 'test1',
         matches: [0, 4],
+        replacementRange: undefined,
+        snippet: undefined,
       },
       {
         flags: 0,
         kind: 1,
         label: 'test2',
         matches: [0, 4],
+        replacementRange: undefined,
+        snippet: undefined,
       },
     ],
   })
@@ -102,12 +106,16 @@ test('loadContent with completions', async () => {
         kind: 1,
         label: 'test1',
         matches: [0, 4],
+        replacementRange: undefined,
+        snippet: undefined,
       },
       {
         flags: 0,
         kind: 1,
         label: 'test2',
         matches: [0, 4],
+        replacementRange: undefined,
+        snippet: undefined,
       },
     ],
   })

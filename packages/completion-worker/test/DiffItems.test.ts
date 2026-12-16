@@ -12,7 +12,7 @@ test('isEqual detects a change in visible rows with the same scrollbar inputs', 
   const state = createDefaultState('test-application')
   const before = updateVisibleItems(state, {
     ...state,
-    items: [{ flags: 0, kind: 1, label: 'item', matches: [] }],
+    items: [{ flags: 0, kind: 1, label: 'item', matches: [], replacementRange: undefined, snippet: undefined }],
     maxLineY: 1,
   })
   const after = updateVisibleItems(before, { ...before, focusedIndex: 0 })

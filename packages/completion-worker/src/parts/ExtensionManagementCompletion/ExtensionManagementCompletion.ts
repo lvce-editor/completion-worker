@@ -16,6 +16,14 @@ const getTextDocument = async (editorUid: number, languageId: string): Promise<T
   }
 }
 
+// Extension providers are untyped at runtime, so their results may omit optional-looking keys.
+// Set them explicitly so every CompletionItem has the same shape.
+const normalizeCompletionItem = (completionItem: CompletionItem): CompletionItem => ({
+  ...completionItem,
+  replacementRange: completionItem.replacementRange,
+  snippet: completionItem.snippet,
+})
+
 export const executeCompletionProvider = async (
   editorUid: number,
   editorLanguageId: string,
@@ -23,7 +31,8 @@ export const executeCompletionProvider = async (
   applicationId: string | undefined,
 ): Promise<readonly CompletionItem[]> => {
   const textDocument = await getTextDocument(editorUid, editorLanguageId)
-  return ExtensionManagementWorker.executeCompletionProvider<CompletionItem>(textDocument, offset, applicationId)
+  const completionItems = await ExtensionManagementWorker.executeCompletionProvider<CompletionItem>(textDocument, offset, applicationId)
+  return completionItems.map(normalizeCompletionItem)
 }
 
 export const executeResolveCompletionItem = async (

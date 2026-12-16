@@ -6,21 +6,28 @@ import { filterCompletionItems } from '../src/parts/FilterCompletionItems/Filter
 
 test('filterCompletionItems returns all items with empty matches when word is empty', () => {
   const items: readonly CompletionItem[] = [
-    { flags: CompletionItemFlags.None, kind: 0, label: 'test1', matches: [] },
-    { flags: CompletionItemFlags.Deprecated, kind: 0, label: 'test2', matches: [] },
+    { flags: CompletionItemFlags.None, kind: 0, label: 'test1', matches: [], replacementRange: undefined, snippet: undefined },
+    { flags: CompletionItemFlags.Deprecated, kind: 0, label: 'test2', matches: [], replacementRange: undefined, snippet: undefined },
   ]
   const result = filterCompletionItems(items, '')
   expect(result).toEqual([
-    { flags: CompletionItemFlags.None, kind: 0, label: 'test1', matches: EmptyMatches.EmptyMatches },
-    { flags: CompletionItemFlags.Deprecated, kind: 0, label: 'test2', matches: EmptyMatches.EmptyMatches },
+    { flags: CompletionItemFlags.None, kind: 0, label: 'test1', matches: EmptyMatches.EmptyMatches, replacementRange: undefined, snippet: undefined },
+    {
+      flags: CompletionItemFlags.Deprecated,
+      kind: 0,
+      label: 'test2',
+      matches: EmptyMatches.EmptyMatches,
+      replacementRange: undefined,
+      snippet: undefined,
+    },
   ])
 })
 
 test('filterCompletionItems filters items based on fuzzy search', () => {
   const items: readonly CompletionItem[] = [
-    { flags: CompletionItemFlags.None, kind: 0, label: 'test1', matches: [] },
-    { flags: CompletionItemFlags.None, kind: 0, label: 'other', matches: [] },
-    { flags: CompletionItemFlags.None, kind: 0, label: 'test2', matches: [] },
+    { flags: CompletionItemFlags.None, kind: 0, label: 'test1', matches: [], replacementRange: undefined, snippet: undefined },
+    { flags: CompletionItemFlags.None, kind: 0, label: 'other', matches: [], replacementRange: undefined, snippet: undefined },
+    { flags: CompletionItemFlags.None, kind: 0, label: 'test2', matches: [], replacementRange: undefined, snippet: undefined },
   ]
   const result = filterCompletionItems(items, 'test')
   expect(result).toHaveLength(2)
@@ -30,9 +37,9 @@ test('filterCompletionItems filters items based on fuzzy search', () => {
 
 test('filterCompletionItems prioritizes prefix matches over internal fuzzy matches', () => {
   const items: readonly CompletionItem[] = [
-    { flags: CompletionItemFlags.None, kind: 0, label: 'column-gap', matches: [] },
-    { flags: CompletionItemFlags.None, kind: 0, label: 'gap', matches: [] },
-    { flags: CompletionItemFlags.None, kind: 0, label: 'row-gap', matches: [] },
+    { flags: CompletionItemFlags.None, kind: 0, label: 'column-gap', matches: [], replacementRange: undefined, snippet: undefined },
+    { flags: CompletionItemFlags.None, kind: 0, label: 'gap', matches: [], replacementRange: undefined, snippet: undefined },
+    { flags: CompletionItemFlags.None, kind: 0, label: 'row-gap', matches: [], replacementRange: undefined, snippet: undefined },
   ]
   const result = filterCompletionItems(items, 'ga')
   expect(result.map(({ label }) => label)).toEqual(['gap', 'column-gap', 'row-gap'])
@@ -41,8 +48,8 @@ test('filterCompletionItems prioritizes prefix matches over internal fuzzy match
 
 test('filterCompletionItems matches a dotted JSON property prefix', () => {
   const items: readonly CompletionItem[] = [
-    { flags: CompletionItemFlags.None, kind: 0, label: 'simpleBrowser.workflows', matches: [] },
-    { flags: CompletionItemFlags.None, kind: 0, label: 'chat2.backendUrl', matches: [] },
+    { flags: CompletionItemFlags.None, kind: 0, label: 'simpleBrowser.workflows', matches: [], replacementRange: undefined, snippet: undefined },
+    { flags: CompletionItemFlags.None, kind: 0, label: 'chat2.backendUrl', matches: [], replacementRange: undefined, snippet: undefined },
   ]
   const result = filterCompletionItems(items, 'simpleBrowser.')
   expect(result.map(({ label }) => label)).toEqual(['simpleBrowser.workflows'])
@@ -50,22 +57,22 @@ test('filterCompletionItems matches a dotted JSON property prefix', () => {
 
 test('filterCompletionItems puts deprecated items at the end', () => {
   const items = [
-    { flags: CompletionItemFlags.Deprecated, kind: 0, label: 'test1', matches: [] },
-    { flags: CompletionItemFlags.None, kind: 0, label: 'test2', matches: [] },
-    { flags: CompletionItemFlags.Deprecated, kind: 0, label: 'test3', matches: [] },
+    { flags: CompletionItemFlags.Deprecated, kind: 0, label: 'test1', matches: [], replacementRange: undefined, snippet: undefined },
+    { flags: CompletionItemFlags.None, kind: 0, label: 'test2', matches: [], replacementRange: undefined, snippet: undefined },
+    { flags: CompletionItemFlags.Deprecated, kind: 0, label: 'test3', matches: [], replacementRange: undefined, snippet: undefined },
   ]
   const result = filterCompletionItems(items, 'test')
   expect(result).toEqual([
-    { flags: CompletionItemFlags.None, kind: 0, label: 'test2', matches: expect.any(Array) },
-    { flags: CompletionItemFlags.Deprecated, kind: 0, label: 'test1', matches: expect.any(Array) },
-    { flags: CompletionItemFlags.Deprecated, kind: 0, label: 'test3', matches: expect.any(Array) },
+    { flags: CompletionItemFlags.None, kind: 0, label: 'test2', matches: expect.any(Array), replacementRange: undefined, snippet: undefined },
+    { flags: CompletionItemFlags.Deprecated, kind: 0, label: 'test1', matches: expect.any(Array), replacementRange: undefined, snippet: undefined },
+    { flags: CompletionItemFlags.Deprecated, kind: 0, label: 'test3', matches: expect.any(Array), replacementRange: undefined, snippet: undefined },
   ])
 })
 
 test('filterCompletionItems returns empty array when no matches found', () => {
   const items = [
-    { flags: CompletionItemFlags.None, kind: 0, label: 'test1', matches: [] },
-    { flags: CompletionItemFlags.None, kind: 0, label: 'test2', matches: [] },
+    { flags: CompletionItemFlags.None, kind: 0, label: 'test1', matches: [], replacementRange: undefined, snippet: undefined },
+    { flags: CompletionItemFlags.None, kind: 0, label: 'test2', matches: [], replacementRange: undefined, snippet: undefined },
   ]
   const result = filterCompletionItems(items, 'xyz')
   expect(result).toHaveLength(0)

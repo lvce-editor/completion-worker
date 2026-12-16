@@ -33,9 +33,7 @@ test('handleEditorType - basic functionality', async () => {
   expect(result.height).toBeDefined()
   expect(result.finalDeltaY).toBeDefined()
 
-  expect(mockRpc.invocations).toEqual([
-    ['Editor.getCompletionContext', 0, false],
-  ])
+  expect(mockRpc.invocations).toEqual([['Editor.getCompletionContext', 0, false]])
 })
 
 test('handleEditorType - with position and word', async () => {
@@ -58,9 +56,7 @@ test('handleEditorType - with position and word', async () => {
   expect(result.y).toBe(mockPosition.y)
   expect(result.leadingWord).toBe(mockWord)
 
-  expect(mockRpc.invocations).toEqual([
-    ['Editor.getCompletionContext', 0, false],
-  ])
+  expect(mockRpc.invocations).toEqual([['Editor.getCompletionContext', 0, false]])
 })
 
 test('handleEditorType - with filtered items', async () => {
@@ -72,11 +68,18 @@ test('handleEditorType - with filtered items', async () => {
   }
   const mockWord = 'test'
   const mockItems = [
-    { flags: 0, kind: 1, label: 'test1', matches: [0, 1, 2, 3] },
-    { flags: 0, kind: 1, label: 'test2', matches: [0, 1, 2, 3] },
-    { flags: 0, kind: 1, label: 'test-completion-label-long', matches: [0, 1, 2, 3] },
-    { flags: 0, kind: 1, label: 'other', matches: [0, 1, 2, 3] },
-    { flags: 0, kind: 1, label: 'other-completion-label-that-is-even-longer', matches: [0, 1, 2, 3] },
+    { flags: 0, kind: 1, label: 'test1', matches: [0, 1, 2, 3], replacementRange: undefined, snippet: undefined },
+    { flags: 0, kind: 1, label: 'test2', matches: [0, 1, 2, 3], replacementRange: undefined, snippet: undefined },
+    { flags: 0, kind: 1, label: 'test-completion-label-long', matches: [0, 1, 2, 3], replacementRange: undefined, snippet: undefined },
+    { flags: 0, kind: 1, label: 'other', matches: [0, 1, 2, 3], replacementRange: undefined, snippet: undefined },
+    {
+      flags: 0,
+      kind: 1,
+      label: 'other-completion-label-that-is-even-longer',
+      matches: [0, 1, 2, 3],
+      replacementRange: undefined,
+      snippet: undefined,
+    },
   ]
 
   using mockRpc = EditorWorker.registerMockRpc({
@@ -94,9 +97,7 @@ test('handleEditorType - with filtered items', async () => {
   expect(result.items[1].label).toBe('test2')
   expect(result.width).toBe(341)
 
-  expect(mockRpc.invocations).toEqual([
-    ['Editor.getCompletionContext', 0, false],
-  ])
+  expect(mockRpc.invocations).toEqual([['Editor.getCompletionContext', 0, false]])
 })
 
 test('handleEditorType preserves dotted JSON completion prefixes from the current line', async () => {

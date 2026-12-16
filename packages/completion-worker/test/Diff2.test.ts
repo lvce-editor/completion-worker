@@ -24,7 +24,7 @@ test('diff2 returns RenderEventListeners when version differs', () => {
 
 test('diff2 returns RenderItems when items differ', () => {
   const uid = 3
-  const item: CompletionItem = { flags: 0, kind: 1, label: 'test', matches: [] }
+  const item: CompletionItem = { flags: 0, kind: 1, label: 'test', matches: [], replacementRange: undefined, snippet: undefined }
   const state1: CompletionState = createDefaultState('test-application')
   const state2: CompletionState = { ...createDefaultState('test-application'), items: [item] }
   CompletionStates.set(uid, state1, state2)
@@ -91,7 +91,7 @@ test('diff2 returns multiple types when multiple properties differ', () => {
 
 test('diff2 returns all types when all properties differ', () => {
   const uid = 12
-  const item: CompletionItem = { flags: 0, kind: 1, label: 'test', matches: [] }
+  const item: CompletionItem = { flags: 0, kind: 1, label: 'test', matches: [], replacementRange: undefined, snippet: undefined }
   const state1: CompletionState = createDefaultState('test-application')
   const state2: CompletionState = {
     ...createDefaultState('test-application'),

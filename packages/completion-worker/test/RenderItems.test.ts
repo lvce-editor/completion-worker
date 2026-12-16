@@ -8,7 +8,7 @@ test('renderItems uses the stored visible rows', () => {
   const newState = updateVisibleItems(oldState, {
     ...oldState,
     focusedIndex: 0,
-    items: [{ flags: 0, kind: 1, label: 'test', matches: [] }],
+    items: [{ flags: 0, kind: 1, label: 'test', matches: [], replacementRange: undefined, snippet: undefined }],
     maxLineY: 1,
   })
   const command = renderItems(oldState, newState)

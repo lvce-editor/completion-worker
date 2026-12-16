@@ -2,7 +2,7 @@ import { test, expect } from '@jest/globals'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import { focusIndex } from '../src/parts/EditorCompletionFocusIndex/EditorCompletionFocusIndex.ts'
 
-const completionItem = { flags: 0, kind: 0, label: '', matches: [] }
+const completionItem = { flags: 0, kind: 0, label: '', matches: [], replacementRange: undefined, snippet: undefined }
 
 test('focusIndex', () => {
   const state = {
@@ -36,7 +36,7 @@ test('focusIndex scrolls down to reveal the focused item', () => {
     ...createDefaultState('test-application'),
     finalDeltaY: 140,
     height: 60,
-    items: Array.from({ length: 10 }, () => ({ flags: 0, kind: 1, label: '', matches: [] })),
+    items: Array.from({ length: 10 }, () => ({ flags: 0, kind: 1, label: '', matches: [], replacementRange: undefined, snippet: undefined })),
     maxLineY: 3,
   }
   const result = focusIndex(state, 9)
@@ -55,7 +55,7 @@ test('focusIndex scrolls up to reveal the focused item', () => {
     deltaY: 140,
     finalDeltaY: 140,
     height: 60,
-    items: Array.from({ length: 10 }, () => ({ flags: 0, kind: 1, label: '', matches: [] })),
+    items: Array.from({ length: 10 }, () => ({ flags: 0, kind: 1, label: '', matches: [], replacementRange: undefined, snippet: undefined })),
     maxLineY: 10,
     minLineY: 7,
   }
