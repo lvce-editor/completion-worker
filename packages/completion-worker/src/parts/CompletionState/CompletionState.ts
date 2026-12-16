@@ -1,10 +1,11 @@
+import type { AutoClosingCompletionPairs } from '../AutoClosingCompletionPairs/AutoClosingCompletionPairs.ts'
 import type { CompletionItem } from '../CompletionItem/CompletionItem.ts'
 import type { VirtualListState } from '../VirtualListState/VirtualListState.ts'
 import type { VisibleCompletionItem } from '../VisibleCompletionItem/VisibleCompletionItem.ts'
 
 export interface CompletionState extends VirtualListState<CompletionItem> {
   readonly applicationId: string | undefined
-  readonly autoClosingCompletionPairs: Readonly<Partial<Record<string, string>>>
+  readonly autoClosingCompletionPairs: AutoClosingCompletionPairs
   readonly automatic: boolean
   readonly columnIndex: number
   readonly disposed: boolean

@@ -1,7 +1,7 @@
+import type { AutoClosingCompletionPairs } from '../AutoClosingCompletionPairs/AutoClosingCompletionPairs.ts'
 import type { Range } from '../Change/Change.ts'
 import type { CompletionEdit } from '../CompletionEdit/CompletionEdit.ts'
 import type { CompletionItem } from '../CompletionItem/CompletionItem.ts'
-import type { CompletionState } from '../CompletionState/CompletionState.ts'
 import { getAdditionalEdits } from '../GetAdditionalEdits/GetAdditionalEdits.ts'
 import * as GetLines from '../GetLines/GetLines.ts'
 import * as GetSelectionChanges from '../GetSelectionChanges/GetSelectionChanges.ts'
@@ -88,7 +88,7 @@ export const getEdits = async (
   leadingWord: string,
   completionItem: CompletionItem,
   applicationId: string | undefined,
-  autoClosingCompletionPairs: CompletionState['autoClosingCompletionPairs'],
+  autoClosingCompletionPairs: AutoClosingCompletionPairs,
 ): Promise<CompletionEdit> => {
   const word = completionItem.label
   const [resolvedItem, lines, selections] = await Promise.all([
