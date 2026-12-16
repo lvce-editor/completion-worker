@@ -7,7 +7,7 @@ const send = async (port: MessagePort): Promise<void> => {
 }
 
 export const initializeExtensionManagementWorker = async (): Promise<void> => {
-  const rpc = await LazyTransferMessagePortRpcParent.create({
+  const rpc = LazyTransferMessagePortRpcParent.create({
     commandMap: CommandMap.commandMap,
     send,
   })
