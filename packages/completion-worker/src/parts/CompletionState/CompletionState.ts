@@ -17,6 +17,8 @@ export interface CompletionState extends VirtualListState<CompletionItem> {
   readonly maxHeight: number
   readonly maxItems: number
   readonly rowIndex: number
+  readonly scrollBarHeight: number
+  readonly scrollBarTop: number
   readonly uid: number
   readonly unfilteredItems: readonly CompletionItem[]
   readonly version: number

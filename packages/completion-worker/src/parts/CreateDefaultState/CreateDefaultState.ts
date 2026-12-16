@@ -23,6 +23,8 @@ export const createDefaultState = (applicationId: string | undefined): Completio
     maxLineY: 0,
     minLineY: 0,
     rowIndex: -1,
+    scrollBarHeight: 0,
+    scrollBarTop: 0,
     uid: 0,
     unfilteredItems: [],
     version: 0,

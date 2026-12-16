@@ -6,3 +6,9 @@ test('createDefaultState uses -1 for rowIndex and columnIndex when no cursor pos
   expect(rowIndex).toBe(-1)
   expect(columnIndex).toBe(-1)
 })
+
+test('createDefaultState starts with no scrollbar', () => {
+  const { scrollBarHeight, scrollBarTop } = createDefaultState('test-application')
+  expect(scrollBarHeight).toBe(0)
+  expect(scrollBarTop).toBe(0)
+})
