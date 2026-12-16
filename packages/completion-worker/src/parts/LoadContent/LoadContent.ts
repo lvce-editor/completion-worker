@@ -8,8 +8,10 @@ import * as GetPositionAtCursor from '../GetPositionAtCursor/GetPositionAtCursor
 export const loadContent = async (state: CompletionState, automatic?: boolean): Promise<CompletionState> => {
   const { applicationId, automatic: previousAutomatic, editorLanguageId, editorUid, itemHeight, maxHeight, version } = state
   const { columnIndex, editorWidth, editorX, rowIndex, x: cursorX, y } = await GetPositionAtCursor.getPositionAtCursor(editorUid)
-  const unfilteredItems = await Completions.getCompletions(editorUid, editorLanguageId, applicationId)
-  const wordAtOffset = await GetCompletionWord.getCompletionWord(editorUid, editorLanguageId, rowIndex, columnIndex)
+  const [unfilteredItems, wordAtOffset] = await Promise.all([
+    Completions.getCompletions(editorUid, editorLanguageId, applicationId),
+    GetCompletionWord.getCompletionWord(editorUid, editorLanguageId, rowIndex, columnIndex),
+  ])
   const items = FilterCompletionItems.filterCompletionItems(unfilteredItems, wordAtOffset)
   const maxLineY = Math.min(items.length, 8)
   const focusedIndex = items.length === 0 ? -1 : 0
