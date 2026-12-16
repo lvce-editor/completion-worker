@@ -6,7 +6,7 @@ import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaul
 import { handleEditorDeleteLeft } from '../src/parts/HandleEditorDeleteLeft/HandleEditorDeleteLeft.ts'
 
 test('handleEditorDeleteLeft returns state with updated items when focused item has matches', async () => {
-  const item: CompletionItem = { flags: 0, kind: 1, label: 'test', matches: [0, 1, 2] }
+  const item: CompletionItem = { flags: 0, kind: 1, label: 'test', matches: [0, 1, 2], replacementRange: undefined, snippet: undefined }
   const state: CompletionState = {
     ...createDefaultState('test-application'),
     focusedIndex: 0,
@@ -31,7 +31,7 @@ test('handleEditorDeleteLeft returns state with updated items when focused item 
 })
 
 test('handleEditorDeleteLeft returns state with updated items when focused item has no matches', async () => {
-  const item: CompletionItem = { flags: 0, kind: 1, label: 'test', matches: [] }
+  const item: CompletionItem = { flags: 0, kind: 1, label: 'test', matches: [], replacementRange: undefined, snippet: undefined }
   const state: CompletionState = {
     ...createDefaultState('test-application'),
     focusedIndex: 0,
@@ -52,7 +52,7 @@ test('handleEditorDeleteLeft returns state with updated items when focused item 
 })
 
 test('handleEditorDeleteLeft returns state unchanged when focusedIndex is -1', async () => {
-  const item: CompletionItem = { flags: 0, kind: 1, label: 'test', matches: [0, 1, 2] }
+  const item: CompletionItem = { flags: 0, kind: 1, label: 'test', matches: [0, 1, 2], replacementRange: undefined, snippet: undefined }
   const state: CompletionState = {
     ...createDefaultState('test-application'),
     focusedIndex: -1,

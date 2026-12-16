@@ -30,9 +30,9 @@ test('handlePointerDown - valid click on first item', async () => {
     ...createDefaultState('test-application'),
     itemHeight: 20,
     items: [
-      { flags: 0, kind: 1, label: 'item1', matches: [0, 1, 2, 3] },
-      { flags: 0, kind: 1, label: 'item2', matches: [0, 1, 2, 3] },
-      { flags: 0, kind: 1, label: 'item3', matches: [0, 1, 2, 3] },
+      { flags: 0, kind: 1, label: 'item1', matches: [0, 1, 2, 3], replacementRange: undefined, snippet: undefined },
+      { flags: 0, kind: 1, label: 'item2', matches: [0, 1, 2, 3], replacementRange: undefined, snippet: undefined },
+      { flags: 0, kind: 1, label: 'item3', matches: [0, 1, 2, 3], replacementRange: undefined, snippet: undefined },
     ],
     y: 100,
   }
@@ -63,7 +63,15 @@ test('handlePointerDown - valid click on first item', async () => {
     ['Editor.closeWidget2', 0, 3, 'Completions', 9],
   ])
   expect(mockExtensionManagementRpc.invocations).toEqual([
-    ['Extensions.invokeForApplication', 'test-application', 'Extensions.executeResolveCompletionItemProvider', textDocument, 5, 'item1', { flags: 0, kind: 1, label: 'item1', matches: [0, 1, 2, 3] }],
+    [
+      'Extensions.invokeForApplication',
+      'test-application',
+      'Extensions.executeResolveCompletionItemProvider',
+      textDocument,
+      5,
+      'item1',
+      { flags: 0, kind: 1, label: 'item1', matches: [0, 1, 2, 3], replacementRange: undefined, snippet: undefined },
+    ],
   ])
 })
 
@@ -87,9 +95,9 @@ test('handlePointerDown - valid click on second item', async () => {
     ...createDefaultState('test-application'),
     itemHeight: 20,
     items: [
-      { flags: 0, kind: 1, label: 'item1', matches: [0, 1, 2, 3] },
-      { flags: 0, kind: 1, label: 'item2', matches: [0, 1, 2, 3] },
-      { flags: 0, kind: 1, label: 'item3', matches: [0, 1, 2, 3] },
+      { flags: 0, kind: 1, label: 'item1', matches: [0, 1, 2, 3], replacementRange: undefined, snippet: undefined },
+      { flags: 0, kind: 1, label: 'item2', matches: [0, 1, 2, 3], replacementRange: undefined, snippet: undefined },
+      { flags: 0, kind: 1, label: 'item3', matches: [0, 1, 2, 3], replacementRange: undefined, snippet: undefined },
     ],
     y: 100,
   }
@@ -120,7 +128,15 @@ test('handlePointerDown - valid click on second item', async () => {
     ['Editor.closeWidget2', 0, 3, 'Completions', 9],
   ])
   expect(mockExtensionManagementRpc.invocations).toEqual([
-    ['Extensions.invokeForApplication', 'test-application', 'Extensions.executeResolveCompletionItemProvider', textDocument, 5, 'item2', { flags: 0, kind: 1, label: 'item2', matches: [0, 1, 2, 3] }],
+    [
+      'Extensions.invokeForApplication',
+      'test-application',
+      'Extensions.executeResolveCompletionItemProvider',
+      textDocument,
+      5,
+      'item2',
+      { flags: 0, kind: 1, label: 'item2', matches: [0, 1, 2, 3], replacementRange: undefined, snippet: undefined },
+    ],
   ])
 })
 
@@ -129,9 +145,9 @@ test('handlePointerDown - click before first item returns original state', async
     ...createDefaultState('test-application'),
     itemHeight: 20,
     items: [
-      { flags: 0, kind: 1, label: 'item1', matches: [0, 1, 2, 3] },
-      { flags: 0, kind: 1, label: 'item2', matches: [0, 1, 2, 3] },
-      { flags: 0, kind: 1, label: 'item3', matches: [0, 1, 2, 3] },
+      { flags: 0, kind: 1, label: 'item1', matches: [0, 1, 2, 3], replacementRange: undefined, snippet: undefined },
+      { flags: 0, kind: 1, label: 'item2', matches: [0, 1, 2, 3], replacementRange: undefined, snippet: undefined },
+      { flags: 0, kind: 1, label: 'item3', matches: [0, 1, 2, 3], replacementRange: undefined, snippet: undefined },
     ],
     y: 100,
   }
@@ -145,9 +161,9 @@ test('handlePointerDown - click after last item returns original state', async (
     ...createDefaultState('test-application'),
     itemHeight: 20,
     items: [
-      { flags: 0, kind: 1, label: 'item1', matches: [0, 1, 2, 3] },
-      { flags: 0, kind: 1, label: 'item2', matches: [0, 1, 2, 3] },
-      { flags: 0, kind: 1, label: 'item3', matches: [0, 1, 2, 3] },
+      { flags: 0, kind: 1, label: 'item1', matches: [0, 1, 2, 3], replacementRange: undefined, snippet: undefined },
+      { flags: 0, kind: 1, label: 'item2', matches: [0, 1, 2, 3], replacementRange: undefined, snippet: undefined },
+      { flags: 0, kind: 1, label: 'item3', matches: [0, 1, 2, 3], replacementRange: undefined, snippet: undefined },
     ],
     y: 100,
   }
@@ -176,9 +192,9 @@ test('handlePointerDown - click on last valid item', async () => {
     ...createDefaultState('test-application'),
     itemHeight: 20,
     items: [
-      { flags: 0, kind: 1, label: 'item1', matches: [0, 1, 2, 3] },
-      { flags: 0, kind: 1, label: 'item2', matches: [0, 1, 2, 3] },
-      { flags: 0, kind: 1, label: 'item3', matches: [0, 1, 2, 3] },
+      { flags: 0, kind: 1, label: 'item1', matches: [0, 1, 2, 3], replacementRange: undefined, snippet: undefined },
+      { flags: 0, kind: 1, label: 'item2', matches: [0, 1, 2, 3], replacementRange: undefined, snippet: undefined },
+      { flags: 0, kind: 1, label: 'item3', matches: [0, 1, 2, 3], replacementRange: undefined, snippet: undefined },
     ],
     y: 100,
   }
@@ -209,7 +225,15 @@ test('handlePointerDown - click on last valid item', async () => {
     ['Editor.closeWidget2', 0, 3, 'Completions', 9],
   ])
   expect(mockExtensionManagementRpc.invocations).toEqual([
-    ['Extensions.invokeForApplication', 'test-application', 'Extensions.executeResolveCompletionItemProvider', textDocument, 5, 'item3', { flags: 0, kind: 1, label: 'item3', matches: [0, 1, 2, 3] }],
+    [
+      'Extensions.invokeForApplication',
+      'test-application',
+      'Extensions.executeResolveCompletionItemProvider',
+      textDocument,
+      5,
+      'item3',
+      { flags: 0, kind: 1, label: 'item3', matches: [0, 1, 2, 3], replacementRange: undefined, snippet: undefined },
+    ],
   ])
 })
 
@@ -244,7 +268,7 @@ test('handlePointerDown - single item click', async () => {
   const state = {
     ...createDefaultState('test-application'),
     itemHeight: 20,
-    items: [{ flags: 0, kind: 1, label: 'singleItem', matches: [0, 1, 2, 3] }],
+    items: [{ flags: 0, kind: 1, label: 'singleItem', matches: [0, 1, 2, 3], replacementRange: undefined, snippet: undefined }],
     y: 100,
   }
 
@@ -281,7 +305,7 @@ test('handlePointerDown - single item click', async () => {
       textDocument,
       5,
       'singleItem',
-      { flags: 0, kind: 1, label: 'singleItem', matches: [0, 1, 2, 3] },
+      { flags: 0, kind: 1, label: 'singleItem', matches: [0, 1, 2, 3], replacementRange: undefined, snippet: undefined },
     ],
   ])
 })

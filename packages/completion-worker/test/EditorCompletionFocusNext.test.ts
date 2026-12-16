@@ -3,7 +3,7 @@ import type { CompletionState } from '../src/parts/CompletionState/CompletionSta
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import { focusNext } from '../src/parts/EditorCompletionFocusNext/EditorCompletionFocusNext.ts'
 
-const completionItem = { flags: 0, kind: 0, label: '', matches: [] }
+const completionItem = { flags: 0, kind: 0, label: '', matches: [], replacementRange: undefined, snippet: undefined }
 
 test('focusNext', () => {
   const state = {

@@ -39,12 +39,16 @@ test('loadContent clamps completion width to a narrow editor pane', async () => 
         kind: 1,
         label: 'test1',
         matches: [0, 4],
+        replacementRange: undefined,
+        snippet: undefined,
       },
       {
         flags: 0,
         kind: 1,
         label: 'test2',
         matches: [0, 4],
+        replacementRange: undefined,
+        snippet: undefined,
       },
     ],
   })
@@ -66,9 +70,9 @@ test('loadContent clamps completion width to a narrow editor pane', async () => 
   expect(mockEditorRpc.invocations).toEqual([
     ['Editor.getPositionAtCursor', 0],
     ['Editor.getOffsetAtCursor', 0],
+    ['Editor.getWordAtOffset2', 0],
     ['Editor.getLines2', 0],
     ['Editor.getUri', 0],
-    ['Editor.getWordAtOffset2', 0],
   ])
   expect(mockExtensionManagementRpc.invocations).toEqual([
     ['Extensions.invokeForApplication', 'test-application', 'Extensions.executeCompletionProvider', textDocument, 0],
@@ -102,12 +106,16 @@ test('loadContent with completions', async () => {
         kind: 1,
         label: 'test1',
         matches: [0, 4],
+        replacementRange: undefined,
+        snippet: undefined,
       },
       {
         flags: 0,
         kind: 1,
         label: 'test2',
         matches: [0, 4],
+        replacementRange: undefined,
+        snippet: undefined,
       },
     ],
   })
@@ -129,9 +137,9 @@ test('loadContent with completions', async () => {
   expect(mockEditorRpc.invocations).toEqual([
     ['Editor.getPositionAtCursor', 0],
     ['Editor.getOffsetAtCursor', 0],
+    ['Editor.getWordAtOffset2', 0],
     ['Editor.getLines2', 0],
     ['Editor.getUri', 0],
-    ['Editor.getWordAtOffset2', 0],
   ])
   expect(mockExtensionManagementRpc.invocations).toEqual([
     ['Extensions.invokeForApplication', 'test-application', 'Extensions.executeCompletionProvider', textDocument, 0],
@@ -173,6 +181,37 @@ test('loadContent waits for the cursor position and offset before requesting com
   expect(columnIndex).toBe(position.columnIndex)
 })
 
+test('loadContent requests the word at the cursor while completion providers are still running', async () => {
+  const { promise: completionsPromise, resolve: resolveCompletions } = Promise.withResolvers<[]>()
+  const mockEditorRpc = EditorWorker.registerMockRpc({
+    'Editor.getLines2': () => ['line1', 'line2'],
+    'Editor.getOffsetAtCursor': () => 0,
+    'Editor.getPositionAtCursor': () => ({
+      columnIndex: 2,
+      rowIndex: 1,
+      x: 100,
+      y: 200,
+    }),
+    'Editor.getUri': () => 'file:///test.txt',
+    'Editor.getWordAtOffset2': () => 'test',
+  })
+  const mockExtensionManagementRpc = ExtensionManagementWorker.registerMockRpc({
+    'Extensions.invokeForApplication': () => completionsPromise,
+  })
+  EditorWorker.set(mockEditorRpc)
+
+  const loading = loadContent(createDefaultState('test-application'))
+  await new Promise<void>((resolve) => setImmediate(resolve))
+  const wordRequestsWhileProvidersPending = mockEditorRpc.invocations.filter(([method]) => method === 'Editor.getWordAtOffset2').length
+  const providerCallsWhileProvidersPending = mockExtensionManagementRpc.invocations.length
+  resolveCompletions([])
+  const newState = await loading
+
+  expect(providerCallsWhileProvidersPending).toBe(1)
+  expect(wordRequestsWhileProvidersPending).toBe(1)
+  expect(newState.leadingWord).toBe('test')
+})
+
 test('loadContent with no completions', async () => {
   const consoleErrorSpy = jest.spyOn(console, 'error').mockImplementation(() => {})
 
@@ -211,9 +250,9 @@ test('loadContent with no completions', async () => {
   expect(mockEditorRpc.invocations).toEqual([
     ['Editor.getPositionAtCursor', 0],
     ['Editor.getOffsetAtCursor', 0],
+    ['Editor.getWordAtOffset2', 0],
     ['Editor.getLines2', 0],
     ['Editor.getUri', 0],
-    ['Editor.getWordAtOffset2', 0],
   ])
   expect(mockExtensionManagementRpc.invocations).toEqual([
     ['Extensions.invokeForApplication', 'test-application', 'Extensions.executeCompletionProvider', textDocument, 0],

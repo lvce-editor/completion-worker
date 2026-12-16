@@ -5,7 +5,7 @@ import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaul
 import { openDetails } from '../src/parts/EditorCompletionOpenDetails/EditorCompletionOpenDetails.ts'
 
 test('openDetails returns state with focused item details opened', async () => {
-  const item: CompletionItem = { flags: 0, kind: 1, label: 'test', matches: [] }
+  const item: CompletionItem = { flags: 0, kind: 1, label: 'test', matches: [], replacementRange: undefined, snippet: undefined }
   const state: CompletionState = {
     ...createDefaultState('test-application'),
     focusedIndex: 0,
@@ -22,7 +22,7 @@ test('openDetails returns state when no items', async () => {
 })
 
 test('openDetails returns state when focusedIndex is -1', async () => {
-  const item: CompletionItem = { flags: 0, kind: 1, label: 'test', matches: [] }
+  const item: CompletionItem = { flags: 0, kind: 1, label: 'test', matches: [], replacementRange: undefined, snippet: undefined }
   const state: CompletionState = {
     ...createDefaultState('test-application'),
     focusedIndex: -1,
@@ -33,7 +33,7 @@ test('openDetails returns state when focusedIndex is -1', async () => {
 })
 
 test('openDetails returns state when focusedIndex is out of bounds', async () => {
-  const item: CompletionItem = { flags: 0, kind: 1, label: 'test', matches: [] }
+  const item: CompletionItem = { flags: 0, kind: 1, label: 'test', matches: [], replacementRange: undefined, snippet: undefined }
   const state: CompletionState = {
     ...createDefaultState('test-application'),
     focusedIndex: 5,

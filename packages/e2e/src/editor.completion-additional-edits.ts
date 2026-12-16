@@ -22,6 +22,6 @@ export const test: Test = async ({ Editor, expect, Extension, FileSystem, KeyBoa
 
   // assert
   await expect(completions).toBeHidden()
-  await Editor.shouldHaveText("import { add } from './add.ts'\n\nconst x = add")
+  await Editor.shouldHaveText("import { add } from './add.js'\n\nconst x = add")
   await Editor.shouldHaveSelections(new Uint32Array([2, 13, 2, 13]))
 }

@@ -12,12 +12,16 @@ test('getVisibleItems transforms completion items correctly', () => {
       kind: 1,
       label: 'test1',
       matches: [0, 4],
+      replacementRange: undefined,
+      snippet: undefined,
     },
     {
       flags: 0,
       kind: 1,
       label: 'test2',
       matches: [0, 4],
+      replacementRange: undefined,
+      snippet: undefined,
     },
   ]
 
@@ -63,12 +67,16 @@ test('getVisibleItems handles different focused index', () => {
       kind: 1,
       label: 'test1',
       matches: [0, 4],
+      replacementRange: undefined,
+      snippet: undefined,
     },
     {
       flags: 0,
       kind: 1,
       label: 'test2',
       matches: [0, 4],
+      replacementRange: undefined,
+      snippet: undefined,
     },
   ]
 

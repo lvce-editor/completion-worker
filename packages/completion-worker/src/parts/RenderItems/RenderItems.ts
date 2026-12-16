@@ -1,15 +1,10 @@
 import type { CompletionState } from '../CompletionState/CompletionState.ts'
 import type { RenderCommand } from '../RenderCommand/RenderCommand.ts'
 import * as GetCompletionVirtualDom from '../GetCompletionVirtualDom/GetCompletionVirtualDom.ts'
-import * as GetScrollBarSize from '../GetScrollBarSize/GetScrollBarSize.ts'
-import { getScrollBarTop } from '../GetScrollBarTop/GetScrollBarTop.ts'
 import * as RenderMethod from '../RenderMethod/RenderMethod.ts'
 
 export const renderItems = (oldState: CompletionState, newState: CompletionState): RenderCommand => {
-  const { deltaY, height, itemHeight, items, uid, visibleItems } = newState
-  const contentHeight = items.length * itemHeight
-  const scrollBarHeight = GetScrollBarSize.getScrollBarSize(height, contentHeight, 20)
-  const scrollBarTop = getScrollBarTop(height, contentHeight, deltaY)
+  const { scrollBarHeight, scrollBarTop, uid, visibleItems } = newState
   const dom = GetCompletionVirtualDom.getCompletionVirtualDom(visibleItems, scrollBarHeight, scrollBarTop)
   return [RenderMethod.SetDom2, uid, dom]
 }

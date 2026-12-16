@@ -11,7 +11,8 @@ const createCompletionItem = (label: string, snippet?: string): CompletionItem =
   kind: 1,
   label,
   matches: [],
-  ...(snippet && { snippet }),
+  replacementRange: undefined,
+  snippet: snippet || undefined,
 })
 
 const textDocument = {

@@ -31,14 +31,16 @@ test('executeCompletionProvider returns empty array when no completions', async 
     ['Editor.getLines2', 1],
     ['Editor.getUri', 1],
   ])
-  expect(mockExtensionManagementRpc.invocations).toEqual([['Extensions.invokeForApplication', 'test-application', 'Extensions.executeCompletionProvider', textDocument, 10]])
+  expect(mockExtensionManagementRpc.invocations).toEqual([
+    ['Extensions.invokeForApplication', 'test-application', 'Extensions.executeCompletionProvider', textDocument, 10],
+  ])
   expect(mockExtensionHostRpc.invocations).toEqual([])
 })
 
 test('executeCompletionProvider returns completion items when available', async () => {
   const mockCompletions: CompletionItem[] = [
-    { flags: 0, kind: 1, label: 'test1', matches: [] },
-    { flags: 1, kind: 2, label: 'test2', matches: [0, 1] },
+    { flags: 0, kind: 1, label: 'test1', matches: [], replacementRange: undefined, snippet: undefined },
+    { flags: 1, kind: 2, label: 'test2', matches: [0, 1], replacementRange: undefined, snippet: undefined },
   ]
   const mockEditorRpc = EditorWorker.registerMockRpc({
     'Editor.getLines2': () => ['const test = 1'],
@@ -60,8 +62,25 @@ test('executeCompletionProvider returns completion items when available', async 
     ['Editor.getLines2', 1],
     ['Editor.getUri', 1],
   ])
-  expect(mockExtensionManagementRpc.invocations).toEqual([['Extensions.invokeForApplication', 'test-application', 'Extensions.executeCompletionProvider', textDocument, 10]])
+  expect(mockExtensionManagementRpc.invocations).toEqual([
+    ['Extensions.invokeForApplication', 'test-application', 'Extensions.executeCompletionProvider', textDocument, 10],
+  ])
   expect(mockExtensionHostRpc.invocations).toEqual([])
+})
+
+test('executeCompletionProvider sets replacementRange and snippet explicitly when providers omit them', async () => {
+  const mockCompletions = [{ flags: 0, kind: 1, label: 'test1', matches: [] }]
+  ExtensionManagementWorker.registerMockRpc({
+    'Extensions.invokeForApplication': () => mockCompletions,
+  })
+  EditorWorker.registerMockRpc({
+    'Editor.getLines2': () => ['const test = 1'],
+    'Editor.getUri': () => 'file:///test.ts',
+  })
+
+  const result = await executeCompletionProvider(1, 'typescript', 10, 'test-application')
+  expect(result).toStrictEqual([{ flags: 0, kind: 1, label: 'test1', matches: [], replacementRange: undefined, snippet: undefined }])
+  expect(Object.keys(result[0])).toEqual(['flags', 'kind', 'label', 'matches', 'replacementRange', 'snippet'])
 })
 
 test('executeCompletionProvider handles error from extension management worker', async () => {
@@ -86,7 +105,9 @@ test('executeCompletionProvider handles error from extension management worker',
     ['Editor.getLines2', 1],
     ['Editor.getUri', 1],
   ])
-  expect(mockExtensionManagementRpc.invocations).toEqual([['Extensions.invokeForApplication', 'test-application', 'Extensions.executeCompletionProvider', textDocument, 10]])
+  expect(mockExtensionManagementRpc.invocations).toEqual([
+    ['Extensions.invokeForApplication', 'test-application', 'Extensions.executeCompletionProvider', textDocument, 10],
+  ])
   expect(mockExtensionHostRpc.invocations).toEqual([])
 })
 
@@ -147,7 +168,7 @@ test('executeResolveCompletionItem returns resolved completion item', async () =
     'Extensions.invokeForApplication': () => mockResolvedItem,
   })
 
-  const completionItem: CompletionItem = { flags: 0, kind: 1, label: 'test', matches: [] }
+  const completionItem: CompletionItem = { flags: 0, kind: 1, label: 'test', matches: [], replacementRange: undefined, snippet: undefined }
   const result = await executeResolveCompletionItem(1, 10, 'test', completionItem, 'test-application')
   expect(result).toEqual(mockResolvedItem)
 
@@ -157,7 +178,15 @@ test('executeResolveCompletionItem returns resolved completion item', async () =
     ['Editor.getUri', 1],
   ])
   expect(mockExtensionManagementRpc.invocations).toEqual([
-    ['Extensions.invokeForApplication', 'test-application', 'Extensions.executeResolveCompletionItemProvider', textDocument, 10, 'test', completionItem],
+    [
+      'Extensions.invokeForApplication',
+      'test-application',
+      'Extensions.executeResolveCompletionItemProvider',
+      textDocument,
+      10,
+      'test',
+      completionItem,
+    ],
   ])
   expect(mockExtensionHostRpc.invocations).toEqual([])
 })
@@ -177,7 +206,7 @@ test('executeResolveCompletionItem returns undefined when no provider found', as
     'Extensions.invokeForApplication': () => undefined,
   })
 
-  const completionItem: CompletionItem = { flags: 0, kind: 1, label: 'test', matches: [] }
+  const completionItem: CompletionItem = { flags: 0, kind: 1, label: 'test', matches: [], replacementRange: undefined, snippet: undefined }
   const result = await executeResolveCompletionItem(1, 10, 'test', completionItem, 'test-application')
   expect(result).toBeUndefined()
 
@@ -187,7 +216,15 @@ test('executeResolveCompletionItem returns undefined when no provider found', as
     ['Editor.getUri', 1],
   ])
   expect(mockExtensionManagementRpc.invocations).toEqual([
-    ['Extensions.invokeForApplication', 'test-application', 'Extensions.executeResolveCompletionItemProvider', textDocument, 10, 'test', completionItem],
+    [
+      'Extensions.invokeForApplication',
+      'test-application',
+      'Extensions.executeResolveCompletionItemProvider',
+      textDocument,
+      10,
+      'test',
+      completionItem,
+    ],
   ])
   expect(mockExtensionHostRpc.invocations).toEqual([])
 })
@@ -202,7 +239,7 @@ test('executeResolveCompletionItem preserves application routing and undefined r
     'Extensions.invokeForApplication': () => undefined,
   })
 
-  const completionItem: CompletionItem = { flags: 0, kind: 1, label: 'test', matches: [] }
+  const completionItem: CompletionItem = { flags: 0, kind: 1, label: 'test', matches: [], replacementRange: undefined, snippet: undefined }
   const result = await executeResolveCompletionItem(1, 10, 'test', completionItem, 'application-1')
   expect(result).toBeUndefined()
   expect(mockEditorRpc.invocations).toEqual([

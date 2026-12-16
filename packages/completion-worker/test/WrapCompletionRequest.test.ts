@@ -13,7 +13,7 @@ test('newest completion request wins when responses arrive out of order', async 
   const second = Promise.withResolvers<void>()
   const request = wrapCompletionRequest(async (snapshot, label: string, ready: Readonly<Promise<void>>) => {
     await ready
-    return { ...snapshot, items: [{ flags: 0, kind: 1, label, matches: [] }], maxLineY: 1 }
+    return { ...snapshot, items: [{ flags: 0, kind: 1, label, matches: [], replacementRange: undefined, snippet: undefined }], maxLineY: 1 }
   })
   const older = request(uid, 'older', first.promise)
   const newer = request(uid, 'newer', second.promise)
@@ -55,7 +55,7 @@ test('focus and pixel scrolling update the stored visible rows before diff and r
     finalDeltaY: 20,
     focusedIndex: 0,
     height: 40,
-    items: ['first', 'second', 'third'].map((label) => ({ flags: 0, kind: 1, label, matches: [] })),
+    items: ['first', 'second', 'third'].map((label) => ({ flags: 0, kind: 1, label, matches: [], replacementRange: undefined, snippet: undefined })),
     maxLineY: 2,
   }))
   await request(uid)
@@ -66,9 +66,9 @@ test('focus and pixel scrolling update the stored visible rows before diff and r
   commandMap['Completions.render2'](uid, commandMap['Completions.diff2'](uid))
 
   await commandMap['Completions.handleWheel'](uid, 0, 5)
-  const { newState, oldState } = CompletionStates.get(uid)
-  expect([newState.minLineY, newState.maxLineY]).toEqual([oldState.minLineY, oldState.maxLineY])
-  expect(newState.visibleItems.map((item) => item.offsetY)).toEqual([-5, 15])
+  const { newState } = CompletionStates.get(uid)
+  expect([newState.minLineY, newState.maxLineY]).toEqual([0, 3])
+  expect(newState.visibleItems.map((item) => item.offsetY)).toEqual([-5, 15, 35])
   expect(commandMap['Completions.diff2'](uid)).toContain(RenderItems)
   CompletionStates.dispose(uid)
 })

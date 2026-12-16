@@ -2,7 +2,7 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'editor.completion-close'
 
-export const test: Test = async ({ Command, Editor, expect, Extension, FileSystem, Locator, Main, Workspace }) => {
+export const test: Test = async ({ Editor, EditorCompletion, expect, Extension, FileSystem, Locator, Main, Workspace }) => {
   // arrange
   const extensionUri = import.meta.resolve('../fixtures/editor.completion-one-result')
   await Extension.addWebExtension(extensionUri)
@@ -23,7 +23,7 @@ export const test: Test = async ({ Command, Editor, expect, Extension, FileSyste
   await expect(items).toHaveText('test')
 
   // act
-  await Command.execute('EditorCompletion.close')
+  await EditorCompletion.close()
 
   // assert
   await expect(completions).toBeHidden()
