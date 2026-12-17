@@ -37,6 +37,7 @@ export const handleEditorType = async (state: CompletionState): Promise<Completi
   const { width, x } = GetCompletionHorizontalBounds.getCompletionHorizontalBounds(items, cursorX, editorX, editorWidth)
   const finalDeltaY = items.length * itemHeight - height
   return {
+    // eslint-disable-next-line virtual-dom/no-stale-state-after-await -- runs through wrapCompletionRequest, which discards the result when the view state changed while this request was pending
     ...state,
     finalDeltaY,
     height,
