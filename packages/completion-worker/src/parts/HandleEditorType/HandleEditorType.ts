@@ -18,7 +18,7 @@ export const handleEditorType = async (state: CompletionState): Promise<Completi
     editorX,
     line,
     rowIndex,
-    wordBefore,
+    wordBefore = '',
     x: cursorX,
     y,
   } = await GetCompletionContext.getCompletionContext(editorUid, editorLanguageId === 'json' || editorLanguageId === 'jsonc')
@@ -27,7 +27,7 @@ export const handleEditorType = async (state: CompletionState): Promise<Completi
     editorLanguageId,
     rowIndex,
     columnIndex,
-    () => Promise.resolve(wordBefore || ''),
+    () => Promise.resolve(wordBefore),
     line,
   )
   const items = FilterCompletionItems.filterCompletionItems(unfilteredItems, wordAtOffset)
