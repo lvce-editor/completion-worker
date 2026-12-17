@@ -1,10 +1,14 @@
-import { test, expect } from '@jest/globals'
+import { beforeEach, expect, test } from '@jest/globals'
 import type { CompletionItem } from '../src/parts/CompletionItem/CompletionItem.ts'
 import type { CompletionState } from '../src/parts/CompletionState/CompletionState.ts'
 import * as CompletionStates from '../src/parts/CompletionStates/CompletionStates.ts'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import { diff2 } from '../src/parts/Diff2/Diff2.ts'
 import * as DiffType from '../src/parts/DiffType/DiffType.ts'
+
+beforeEach(() => {
+  CompletionStates.clear()
+})
 
 test('diff2 reuses the rendered items when the visible rows and scrollbar inputs are unchanged', () => {
   const uid = 1

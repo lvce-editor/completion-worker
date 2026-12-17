@@ -4,7 +4,7 @@ import { updateVisibleItems } from '../UpdateVisibleItems/UpdateVisibleItems.ts'
 
 export const wrapCompletionRequest = <Args extends readonly unknown[]>(fn: (state: CompletionState, ...args: Args) => Promise<CompletionState>) => {
   return async (uid: number, ...args: Args): Promise<void> => {
-    const instance = CompletionStates.get(uid)
+    const instance = CompletionStates.find(uid)
     if (!instance) {
       return
     }
@@ -12,7 +12,7 @@ export const wrapCompletionRequest = <Args extends readonly unknown[]>(fn: (stat
     const pending = { ...instance.newState }
     CompletionStates.set(uid, instance.oldState, pending)
     const result = await fn(pending, ...args)
-    const latest = CompletionStates.get(uid)
+    const latest = CompletionStates.find(uid)
     if (latest?.newState !== pending) {
       return
     }

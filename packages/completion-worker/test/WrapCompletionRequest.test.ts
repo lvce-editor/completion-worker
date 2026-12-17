@@ -1,9 +1,13 @@
-import { expect, test } from '@jest/globals'
+import { beforeEach, expect, test } from '@jest/globals'
 import { commandMap } from '../src/parts/CommandMap/CommandMap.ts'
 import * as CompletionStates from '../src/parts/CompletionStates/CompletionStates.ts'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import { RenderItems } from '../src/parts/DiffType/DiffType.ts'
 import { wrapCompletionRequest } from '../src/parts/WrapCompletionRequest/WrapCompletionRequest.ts'
+
+beforeEach(() => {
+  CompletionStates.clear()
+})
 
 test('newest completion request wins when responses arrive out of order', async () => {
   const state = createDefaultState('test-application')

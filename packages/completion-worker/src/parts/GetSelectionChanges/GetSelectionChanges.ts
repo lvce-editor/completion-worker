@@ -18,23 +18,12 @@ const getPositionAtOffset = (text: string, rowIndex: number, columnIndex: number
   return [rowIndex + lines.length - 1, lines.at(-1)?.length ?? 0]
 }
 
-export const getSelectionChanges = (
-  inserted: string,
-  rowIndex: number,
-  columnIndex: number,
-  selectionRange: unknown,
-): Uint32Array | undefined => {
+export const getSelectionChanges = (inserted: string, rowIndex: number, columnIndex: number, selectionRange: unknown): Uint32Array | undefined => {
   if (!selectionRange || typeof selectionRange !== 'object') {
     return undefined
   }
   const { endOffset, startOffset } = selectionRange as CompletionSelectionRange
-  if (
-    !isInteger(startOffset) ||
-    !isInteger(endOffset) ||
-    startOffset < 0 ||
-    endOffset < startOffset ||
-    endOffset > inserted.length
-  ) {
+  if (!isInteger(startOffset) || !isInteger(endOffset) || startOffset < 0 || endOffset < startOffset || endOffset > inserted.length) {
     return undefined
   }
   const [startRowIndex, startColumnIndex] = getPositionAtOffset(inserted, rowIndex, columnIndex, startOffset)

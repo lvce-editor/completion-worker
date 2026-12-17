@@ -23,6 +23,6 @@ test('getListHeight throws error for invalid inputs', () => {
     [5, 20, 'invalid'],
   ]) {
     // @ts-expect-error Verify callers without TypeScript receive an error for nonnumeric dimensions.
-    expect(() => getListHeight(count, itemHeight, maxHeight)).toThrow()
+    expect(() => getListHeight(count, itemHeight, maxHeight)).toThrow('expected value to be of type number')
   }
 })

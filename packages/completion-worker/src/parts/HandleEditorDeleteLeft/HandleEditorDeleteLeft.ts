@@ -16,6 +16,7 @@ export const handleEditorDeleteLeft = async (state: CompletionState): Promise<Co
   const wordAtOffset = await GetCompletionWord.getCompletionWord(editorUid, editorLanguageId, rowIndex, columnIndex)
   if (!wordAtOffset) {
     return {
+      // eslint-disable-next-line virtual-dom/no-stale-state-after-await -- runs through wrapCompletionRequest, which discards the result when the view state changed while this request was pending
       ...state,
       disposed: true,
     }
@@ -25,6 +26,7 @@ export const handleEditorDeleteLeft = async (state: CompletionState): Promise<Co
   const height = GetListHeight.getListHeight(items.length, itemHeight, maxHeight)
   const { width, x } = GetCompletionHorizontalBounds.getCompletionHorizontalBounds(items, cursorX, editorX, editorWidth)
   return {
+    // eslint-disable-next-line virtual-dom/no-stale-state-after-await -- runs through wrapCompletionRequest, which discards the result when the view state changed while this request was pending
     ...state,
     height,
     items,

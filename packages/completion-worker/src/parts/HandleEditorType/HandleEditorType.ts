@@ -18,7 +18,7 @@ export const handleEditorType = async (state: CompletionState): Promise<Completi
     editorX,
     line,
     rowIndex,
-    wordBefore,
+    wordBefore = '',
     x: cursorX,
     y,
   } = await GetCompletionContext.getCompletionContext(editorUid, editorLanguageId === 'json' || editorLanguageId === 'jsonc')
@@ -27,7 +27,7 @@ export const handleEditorType = async (state: CompletionState): Promise<Completi
     editorLanguageId,
     rowIndex,
     columnIndex,
-    () => Promise.resolve(wordBefore || ''),
+    () => Promise.resolve(wordBefore),
     line,
   )
   const items = FilterCompletionItems.filterCompletionItems(unfilteredItems, wordAtOffset)
@@ -37,6 +37,7 @@ export const handleEditorType = async (state: CompletionState): Promise<Completi
   const { width, x } = GetCompletionHorizontalBounds.getCompletionHorizontalBounds(items, cursorX, editorX, editorWidth)
   const finalDeltaY = items.length * itemHeight - height
   return {
+    // eslint-disable-next-line virtual-dom/no-stale-state-after-await -- runs through wrapCompletionRequest, which discards the result when the view state changed while this request was pending
     ...state,
     finalDeltaY,
     height,

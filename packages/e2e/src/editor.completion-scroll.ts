@@ -2,7 +2,7 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'editor.completion-scroll'
 
-export const test: Test = async ({ Command, Editor, expect, Extension, FileSystem, Locator, Main, Workspace }) => {
+export const test: Test = async ({ Editor, EditorCompletion, expect, Extension, FileSystem, Locator, Main, Workspace }) => {
   // arrange
   const extensionUri = import.meta.resolve('../fixtures/editor.completion-scroll')
   await Extension.addWebExtension(extensionUri)
@@ -22,13 +22,13 @@ export const test: Test = async ({ Command, Editor, expect, Extension, FileSyste
   await expect(firstItem).toHaveText('test 0')
 
   // act
-  await Command.execute('EditorCompletion.handleWheel', 0, 5)
+  await EditorCompletion.handleWheel(0, 5)
 
   await expect(firstItem).toHaveText('test 0')
   await expect(firstItem).toHaveCSS('translate', '0px -5px')
   await expect(secondItem).toHaveCSS('translate', '0px 15px')
 
-  await Command.execute('EditorCompletion.handleWheel', 0, 15)
+  await EditorCompletion.handleWheel(0, 15)
 
   // assert
   await expect(firstItem).toHaveText('test 1')
