@@ -15,11 +15,11 @@ const createItems = (count: number): CompletionItem[] =>
 
 test('getScrollBarState returns no thumb size for a list that fits its height', () => {
   const state = { ...createDefaultState('test-application'), height: 100, items: createItems(2) }
-  expect(getScrollBarState(state)).toEqual({ scrollBarHeight: 0, scrollBarTop: 0 })
+  expect(getScrollBarState(state)).toStrictEqual({ scrollBarHeight: 0, scrollBarTop: 0 })
 })
 
 test('getScrollBarState computes thumb size and top from height, items and deltaY', () => {
   const state = { ...createDefaultState('test-application'), deltaY: 100, height: 100, items: createItems(10) }
   // contentHeight = 10 * 20 = 200 -> thumb = max(round(100 ** 2 / 200), 20) = 50, top = round(100 / 200 * 100) = 50
-  expect(getScrollBarState(state)).toEqual({ scrollBarHeight: 50, scrollBarTop: 50 })
+  expect(getScrollBarState(state)).toStrictEqual({ scrollBarHeight: 50, scrollBarTop: 50 })
 })

@@ -32,10 +32,10 @@ test('completion discovery and resolution stay in the owning application', async
   const otherState = await loadContent(get(9).newState)
   expect(previewState.applicationId).toBe('preview')
   expect(otherState.applicationId).toBe('other-application')
-  expect(previewState.items.map((item) => item.label)).toEqual(['green'])
-  expect(otherState.items.map((item) => item.label)).toEqual(['grass'])
+  expect(previewState.items.map((item) => item.label)).toStrictEqual(['green'])
+  expect(otherState.items.map((item) => item.label)).toStrictEqual(['grass'])
   await select(previewState, previewState.items[0])
-  expect(extensionRpc.invocations.map((call) => call.slice(0, 3))).toEqual([
+  expect(extensionRpc.invocations.map((call) => call.slice(0, 3))).toStrictEqual([
     ['Extensions.invokeForApplication', 'preview', 'Extensions.executeCompletionProvider'],
     ['Extensions.invokeForApplication', 'other-application', 'Extensions.executeCompletionProvider'],
     ['Extensions.invokeForApplication', 'preview', 'Extensions.executeResolveCompletionItemProvider'],

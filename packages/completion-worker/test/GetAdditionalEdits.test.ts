@@ -15,7 +15,7 @@ test('getAdditionalEdits - returns undefined without additional edits', () => {
 test('getAdditionalEdits - inserts an import above the completion and moves the cursor to the completed word', () => {
   const additionalEdits = [{ endOffset: 0, inserted: "import { add } from './add.ts'\n", startOffset: 0 }]
   const result = getAdditionalEdits(lines, mainEdit, additionalEdits, undefined)
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     changes: [
       {
         deleted: [''],
@@ -39,21 +39,21 @@ test('getAdditionalEdits - inserts an import above the completion and moves the 
 test('getAdditionalEdits - adds a specifier to an existing import', () => {
   const additionalEdits = [{ endOffset: 10, inserted: ', add', startOffset: 10 }]
   const result = getAdditionalEdits(lines, mainEdit, additionalEdits, undefined)
-  expect(result?.changes[0]).toEqual({
+  expect(result?.changes[0]).toStrictEqual({
     deleted: [''],
     end: { columnIndex: 10, rowIndex: 0 },
     inserted: [', add'],
     origin: '',
     start: { columnIndex: 10, rowIndex: 0 },
   })
-  expect(result?.selectionChanges).toEqual(new Uint32Array([2, 20, 2, 20]))
+  expect(result?.selectionChanges).toStrictEqual(new Uint32Array([2, 20, 2, 20]))
 })
 
 test('getAdditionalEdits - merges edits on the same line into one change', () => {
   const sameLine = ['let y = 1; ad']
   const additionalEdits = [{ endOffset: 3, inserted: 'const', startOffset: 0 }]
   const result = getAdditionalEdits(sameLine, { endOffset: 13, inserted: 'add', startOffset: 11 }, additionalEdits, undefined)
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     changes: [
       {
         deleted: ['let y = 1; ad'],
@@ -71,7 +71,7 @@ test('getAdditionalEdits - supports edits after the completion', () => {
   const twoLines = ['ad', 'last']
   const additionalEdits = [{ endOffset: 7, inserted: '\nexport {}', startOffset: 7 }]
   const result = getAdditionalEdits(twoLines, { endOffset: 2, inserted: 'add', startOffset: 0 }, additionalEdits, undefined)
-  expect(result?.changes).toEqual([
+  expect(result?.changes).toStrictEqual([
     {
       deleted: ['ad'],
       end: { columnIndex: 2, rowIndex: 0 },
@@ -87,20 +87,20 @@ test('getAdditionalEdits - supports edits after the completion', () => {
       start: { columnIndex: 4, rowIndex: 1 },
     },
   ])
-  expect(result?.selectionChanges).toEqual(new Uint32Array([0, 3, 0, 3]))
+  expect(result?.selectionChanges).toStrictEqual(new Uint32Array([0, 3, 0, 3]))
 })
 
 test('getAdditionalEdits - maps the resolved selection range after an import', () => {
   const additionalEdits = [{ endOffset: 0, inserted: "import { add } from './add.ts'\n", startOffset: 0 }]
   const result = getAdditionalEdits(lines, { ...mainEdit, inserted: 'add(a, b)' }, additionalEdits, { endOffset: 5, startOffset: 4 })
-  expect(result?.selectionChanges).toEqual(new Uint32Array([3, 21, 3, 22]))
+  expect(result?.selectionChanges).toStrictEqual(new Uint32Array([3, 21, 3, 22]))
 })
 
 test('getAdditionalEdits - normalizes windows line endings', () => {
   const additionalEdits = [{ endOffset: 0, inserted: "import { add } from './add.ts'\r\n", startOffset: 0 }]
   const result = getAdditionalEdits(lines, mainEdit, additionalEdits, undefined)
-  expect(result?.changes[0].inserted).toEqual(["import { add } from './add.ts'", ''])
-  expect(result?.selectionChanges).toEqual(new Uint32Array([3, 20, 3, 20]))
+  expect(result?.changes[0].inserted).toStrictEqual(["import { add } from './add.ts'", ''])
+  expect(result?.selectionChanges).toStrictEqual(new Uint32Array([3, 20, 3, 20]))
 })
 
 test('getAdditionalEdits - ignores empty additional edits', () => {

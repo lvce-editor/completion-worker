@@ -36,15 +36,15 @@ test('resolveCompletion returns resolved completion item', async () => {
   })
 
   const result = await resolveCompletion(1, 'test', createCompletionItem(), 'test-application')
-  expect(result).toEqual({ resolved: true })
+  expect(result).toStrictEqual({ resolved: true })
 
-  expect(mockEditorRpc.invocations).toEqual([
+  expect(mockEditorRpc.invocations).toStrictEqual([
     ['Editor.getOffsetAtCursor', 1],
     ['Editor.getLanguageId', 1],
     ['Editor.getLines2', 1],
     ['Editor.getUri', 1],
   ])
-  expect(mockExtensionManagementRpc.invocations).toEqual([
+  expect(mockExtensionManagementRpc.invocations).toStrictEqual([
     [
       'Extensions.invokeForApplication',
       'test-application',
@@ -55,7 +55,7 @@ test('resolveCompletion returns resolved completion item', async () => {
       createCompletionItem(),
     ],
   ])
-  expect(mockExtensionHostRpc.invocations).toEqual([])
+  expect(mockExtensionHostRpc.invocations).toStrictEqual([])
 })
 
 test('resolveCompletion returns undefined when extension management worker fails', async () => {
@@ -79,13 +79,13 @@ test('resolveCompletion returns undefined when extension management worker fails
   const result = await resolveCompletion(1, 'test', createCompletionItem(), 'test-application')
   expect(result).toBeUndefined()
 
-  expect(mockEditorRpc.invocations).toEqual([
+  expect(mockEditorRpc.invocations).toStrictEqual([
     ['Editor.getOffsetAtCursor', 1],
     ['Editor.getLanguageId', 1],
     ['Editor.getLines2', 1],
     ['Editor.getUri', 1],
   ])
-  expect(mockExtensionManagementRpc.invocations).toEqual([
+  expect(mockExtensionManagementRpc.invocations).toStrictEqual([
     [
       'Extensions.invokeForApplication',
       'test-application',
@@ -96,7 +96,7 @@ test('resolveCompletion returns undefined when extension management worker fails
       createCompletionItem(),
     ],
   ])
-  expect(mockExtensionHostRpc.invocations).toEqual([])
+  expect(mockExtensionHostRpc.invocations).toStrictEqual([])
 })
 
 test('resolveCompletion returns undefined when getOffsetAtCursor fails', async () => {
@@ -109,7 +109,7 @@ test('resolveCompletion returns undefined when getOffsetAtCursor fails', async (
   const result = await resolveCompletion(1, 'test', createCompletionItem(), 'test-application')
   expect(result).toBeUndefined()
 
-  expect(mockEditorRpc.invocations).toEqual([['Editor.getOffsetAtCursor', 1]])
+  expect(mockEditorRpc.invocations).toStrictEqual([['Editor.getOffsetAtCursor', 1]])
 })
 
 test('resolveCompletion returns undefined when name is not a string', async () => {
@@ -119,7 +119,7 @@ test('resolveCompletion returns undefined when name is not a string', async () =
   const result = await resolveCompletion(1, 123, createCompletionItem(), 'test-application')
   expect(result).toBeUndefined()
 
-  expect(mockEditorRpc.invocations).toEqual([])
+  expect(mockEditorRpc.invocations).toStrictEqual([])
 })
 
 test('resolveCompletion returns undefined when completionItem is not an object', async () => {
@@ -129,5 +129,5 @@ test('resolveCompletion returns undefined when completionItem is not an object',
   const result = await resolveCompletion(1, 'test', 'not an object', 'test-application')
   expect(result).toBeUndefined()
 
-  expect(mockEditorRpc.invocations).toEqual([])
+  expect(mockEditorRpc.invocations).toStrictEqual([])
 })

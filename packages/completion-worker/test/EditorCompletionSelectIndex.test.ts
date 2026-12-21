@@ -18,7 +18,7 @@ test.each([1, 2])('selectIndex - ignores stale index %i after the list shrinks',
   }
 
   await expect(selectIndex(state, index)).resolves.toBe(state)
-  expect(mockRpc.invocations).toEqual([])
+  expect(mockRpc.invocations).toStrictEqual([])
 })
 
 test('selectIndex - selects item at given index', async () => {
@@ -42,7 +42,7 @@ test('selectIndex - selects item at given index', async () => {
   const result = await selectIndex(state, 1)
   expect(result).toBe(state)
 
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['Editor.getOffsetAtCursor', 1],
     ['Editor.getLines2', 1],
     ['Editor.getSelections2', 1],

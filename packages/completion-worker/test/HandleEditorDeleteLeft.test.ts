@@ -24,7 +24,7 @@ test('handleEditorDeleteLeft returns state with updated items when focused item 
   expect(result.width).toBe(180)
   expect(result.x).toBe(80)
 
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['Editor.getPositionAtCursor', 0],
     ['Editor.getWordAtOffset2', 0],
   ])
@@ -45,7 +45,7 @@ test('handleEditorDeleteLeft returns state with updated items when focused item 
   const result = await handleEditorDeleteLeft(state)
   expect(result.items).toBeDefined()
 
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['Editor.getPositionAtCursor', 0],
     ['Editor.getWordAtOffset2', 0],
   ])
@@ -66,7 +66,7 @@ test('handleEditorDeleteLeft returns state unchanged when focusedIndex is -1', a
   const result = await handleEditorDeleteLeft(state)
   expect(result.items).toBeDefined()
 
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['Editor.getPositionAtCursor', 0],
     ['Editor.getWordAtOffset2', 0],
   ])

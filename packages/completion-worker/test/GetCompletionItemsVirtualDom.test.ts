@@ -4,7 +4,7 @@ import * as GetCompletionItemsVirtualDom from '../src/parts/GetCompletionItemsVi
 
 test('getCompletionItemsVirtualDom - empty', () => {
   const visibleItems: VisibleCompletionItem[] = []
-  expect(GetCompletionItemsVirtualDom.getCompletionItemsVirtualDom(visibleItems)).toEqual([
+  expect(GetCompletionItemsVirtualDom.getCompletionItemsVirtualDom(visibleItems)).toStrictEqual([
     {
       childCount: 1,
       type: 4,
@@ -29,7 +29,7 @@ test('getCompletionItemsVirtualDom', () => {
       symbolName: 'test',
     },
   ]
-  expect(GetCompletionItemsVirtualDom.getCompletionItemsVirtualDom(visibleItems)).toEqual([
+  expect(GetCompletionItemsVirtualDom.getCompletionItemsVirtualDom(visibleItems)).toStrictEqual([
     {
       childCount: 1,
       type: 4,

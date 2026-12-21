@@ -14,7 +14,7 @@ test('getCompletionDetailBounds', () => {
 
   const result = getCompletionDetailBounds(completionBounds, borderSize)
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     height: 100,
     width: 100,
     x: 390, // 100 + 300 - 10

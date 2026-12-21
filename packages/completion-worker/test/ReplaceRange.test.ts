@@ -10,7 +10,7 @@ test('replaceRange - single line replacement', () => {
   const changes = replaceRange(lines, ranges, replacement, origin)
 
   expect(changes).toHaveLength(1)
-  expect(changes[0]).toEqual({
+  expect(changes[0]).toStrictEqual({
     deleted: ['hello'],
     end: { columnIndex: 5, rowIndex: 0 },
     inserted: ['hi'],
@@ -28,7 +28,7 @@ test('replaceRange - multi line replacement', () => {
   const changes = replaceRange(lines, ranges, replacement, origin)
 
   expect(changes).toHaveLength(1)
-  expect(changes[0]).toEqual({
+  expect(changes[0]).toStrictEqual({
     deleted: ['hello', 'world'],
     end: { columnIndex: 5, rowIndex: 1 },
     inserted: ['hi', 'there'],
@@ -55,14 +55,14 @@ test('replaceRange - multiple selections', () => {
   const changes = replaceRange(lines, ranges, replacement, origin)
 
   expect(changes).toHaveLength(2)
-  expect(changes[0]).toEqual({
+  expect(changes[0]).toStrictEqual({
     deleted: ['hello'],
     end: { columnIndex: 5, rowIndex: 0 },
     inserted: ['hi'],
     origin: 'test',
     start: { columnIndex: 0, rowIndex: 0 },
   })
-  expect(changes[1]).toEqual({
+  expect(changes[1]).toStrictEqual({
     deleted: ['world'],
     end: { columnIndex: 11, rowIndex: 0 },
     inserted: ['hi'],

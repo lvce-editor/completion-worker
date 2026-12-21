@@ -10,7 +10,7 @@ test('filterCompletionItems returns all items with empty matches when word is em
     { flags: CompletionItemFlags.Deprecated, kind: 0, label: 'test2', matches: [], replacementRange: undefined, snippet: undefined },
   ]
   const result = filterCompletionItems(items, '')
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     { flags: CompletionItemFlags.None, kind: 0, label: 'test1', matches: EmptyMatches.EmptyMatches, replacementRange: undefined, snippet: undefined },
     {
       flags: CompletionItemFlags.Deprecated,
@@ -42,8 +42,8 @@ test('filterCompletionItems prioritizes prefix matches over internal fuzzy match
     { flags: CompletionItemFlags.None, kind: 0, label: 'row-gap', matches: [], replacementRange: undefined, snippet: undefined },
   ]
   const result = filterCompletionItems(items, 'ga')
-  expect(result.map(({ label }) => label)).toEqual(['gap', 'column-gap', 'row-gap'])
-  expect(result[0].matches).toEqual(expect.any(Array))
+  expect(result.map(({ label }) => label)).toStrictEqual(['gap', 'column-gap', 'row-gap'])
+  expect(result[0].matches).toStrictEqual(expect.any(Array))
 })
 
 test('filterCompletionItems matches a dotted JSON property prefix', () => {
@@ -52,7 +52,7 @@ test('filterCompletionItems matches a dotted JSON property prefix', () => {
     { flags: CompletionItemFlags.None, kind: 0, label: 'chat2.backendUrl', matches: [], replacementRange: undefined, snippet: undefined },
   ]
   const result = filterCompletionItems(items, 'simpleBrowser.')
-  expect(result.map(({ label }) => label)).toEqual(['simpleBrowser.workflows'])
+  expect(result.map(({ label }) => label)).toStrictEqual(['simpleBrowser.workflows'])
 })
 
 test('filterCompletionItems puts deprecated items at the end', () => {
@@ -62,7 +62,7 @@ test('filterCompletionItems puts deprecated items at the end', () => {
     { flags: CompletionItemFlags.Deprecated, kind: 0, label: 'test3', matches: [], replacementRange: undefined, snippet: undefined },
   ]
   const result = filterCompletionItems(items, 'test')
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     { flags: CompletionItemFlags.None, kind: 0, label: 'test2', matches: expect.any(Array), replacementRange: undefined, snippet: undefined },
     { flags: CompletionItemFlags.Deprecated, kind: 0, label: 'test1', matches: expect.any(Array), replacementRange: undefined, snippet: undefined },
     { flags: CompletionItemFlags.Deprecated, kind: 0, label: 'test3', matches: expect.any(Array), replacementRange: undefined, snippet: undefined },

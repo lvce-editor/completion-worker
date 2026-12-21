@@ -6,23 +6,23 @@ test('returns undefined without a selection range', () => {
 })
 
 test('maps a single-line selection relative to the inserted text', () => {
-  expect(getSelectionChanges('before value after', 2, 4, { endOffset: 12, startOffset: 7 })).toEqual(new Uint32Array([2, 11, 2, 16]))
+  expect(getSelectionChanges('before value after', 2, 4, { endOffset: 12, startOffset: 7 })).toStrictEqual(new Uint32Array([2, 11, 2, 16]))
 })
 
 test('maps a collapsed selection', () => {
-  expect(getSelectionChanges('value', 2, 4, { endOffset: 3, startOffset: 3 })).toEqual(new Uint32Array([2, 7, 2, 7]))
+  expect(getSelectionChanges('value', 2, 4, { endOffset: 3, startOffset: 3 })).toStrictEqual(new Uint32Array([2, 7, 2, 7]))
 })
 
 test('maps a selection on a later inserted line', () => {
-  expect(getSelectionChanges('first\nsecond\nthird', 2, 4, { endOffset: 12, startOffset: 6 })).toEqual(new Uint32Array([3, 0, 3, 6]))
+  expect(getSelectionChanges('first\nsecond\nthird', 2, 4, { endOffset: 12, startOffset: 6 })).toStrictEqual(new Uint32Array([3, 0, 3, 6]))
 })
 
 test('maps a selection across inserted lines', () => {
-  expect(getSelectionChanges('first\nsecond\nthird', 2, 4, { endOffset: 14, startOffset: 3 })).toEqual(new Uint32Array([2, 7, 4, 1]))
+  expect(getSelectionChanges('first\nsecond\nthird', 2, 4, { endOffset: 14, startOffset: 3 })).toStrictEqual(new Uint32Array([2, 7, 4, 1]))
 })
 
 test('maps a selection in a snippet with CRLF line endings', () => {
-  expect(getSelectionChanges('first\r\nsecond', 2, 4, { endOffset: 13, startOffset: 7 })).toEqual(new Uint32Array([3, 0, 3, 6]))
+  expect(getSelectionChanges('first\r\nsecond', 2, 4, { endOffset: 13, startOffset: 7 })).toStrictEqual(new Uint32Array([3, 0, 3, 6]))
 })
 
 test.each([

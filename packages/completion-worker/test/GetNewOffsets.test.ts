@@ -7,7 +7,7 @@ test('getNewOffsets - includes the last item when scrolled to the bottom', () =>
   const height = 150
   const finalDeltaY = itemCount * itemHeight - height
   const result = getNewOffsets(itemHeight, finalDeltaY, 0, height, 0, 100_000, itemCount)
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     modified: true,
     newDeltaY: 1850,
     newMaxLineY: 100,
@@ -17,7 +17,7 @@ test('getNewOffsets - includes the last item when scrolled to the bottom', () =>
 
 test('getNewOffsets - limits visible items in the middle of the list', () => {
   const result = getNewOffsets(20, 1850, 0, 150, 0, 400, 100)
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     modified: true,
     newDeltaY: 400,
     newMaxLineY: 29,

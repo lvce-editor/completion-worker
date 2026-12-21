@@ -36,17 +36,17 @@ test('getCompletions returns completions successfully', async () => {
   })
 
   const result = await getCompletions(1, 'typescript', 'test-application')
-  expect(result).toEqual(mockCompletions)
+  expect(result).toStrictEqual(mockCompletions)
 
-  expect(mockEditorRpc.invocations).toEqual([
+  expect(mockEditorRpc.invocations).toStrictEqual([
     ['Editor.getOffsetAtCursor', 1],
     ['Editor.getLines2', 1],
     ['Editor.getUri', 1],
   ])
-  expect(mockExtensionManagementRpc.invocations).toEqual([
+  expect(mockExtensionManagementRpc.invocations).toStrictEqual([
     ['Extensions.invokeForApplication', 'test-application', 'Extensions.executeCompletionProvider', textDocument, 0],
   ])
-  expect(mockExtensionHostRpc.invocations).toEqual([])
+  expect(mockExtensionHostRpc.invocations).toStrictEqual([])
 })
 
 test('getCompletions returns empty array on error', async () => {
@@ -69,19 +69,19 @@ test('getCompletions returns empty array on error', async () => {
   })
 
   const result = await getCompletions(1, 'typescript', 'test-application')
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
   expect(consoleErrorSpy).toHaveBeenCalledWith('Failed to get completions:')
   expect(consoleErrorSpy).toHaveBeenCalledWith(new Error('test error'))
 
-  expect(mockEditorRpc.invocations).toEqual([
+  expect(mockEditorRpc.invocations).toStrictEqual([
     ['Editor.getOffsetAtCursor', 1],
     ['Editor.getLines2', 1],
     ['Editor.getUri', 1],
   ])
-  expect(mockExtensionManagementRpc.invocations).toEqual([
+  expect(mockExtensionManagementRpc.invocations).toStrictEqual([
     ['Extensions.invokeForApplication', 'test-application', 'Extensions.executeCompletionProvider', textDocument, 0],
   ])
-  expect(mockExtensionHostRpc.invocations).toEqual([])
+  expect(mockExtensionHostRpc.invocations).toStrictEqual([])
 
   consoleErrorSpy.mockRestore()
 })
