@@ -1,9 +1,13 @@
-import { expect, test } from '@jest/globals'
+import { beforeEach, expect, test } from '@jest/globals'
 import * as CompletionStates from '../src/parts/CompletionStates/CompletionStates.ts'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import * as Diff2 from '../src/parts/Diff2/Diff2.ts'
 import * as DiffType from '../src/parts/DiffType/DiffType.ts'
 import { render2 } from '../src/parts/Render2/Render2.ts'
+
+beforeEach(() => {
+  CompletionStates.clear()
+})
 
 test('render2 returns commands from applyRender', () => {
   const oldState = createDefaultState('test-application')
@@ -23,7 +27,8 @@ test('render2 renders state changes made between diff2 and render2', () => {
   CompletionStates.set(uid, state, state)
   const diffResult = Diff2.diff2(uid)
   expect(diffResult).toStrictEqual([])
-  CompletionStates.set(uid, state, { ...state, height: state.height + 100 })
+  const { height } = state
+  CompletionStates.set(uid, state, { ...state, height: height + 100 })
 
   const result = render2(uid, diffResult)
 
