@@ -21,13 +21,13 @@ test('getCompletionVirtualDom returns correct structure with scrollbar', () => {
     },
   ]
   const result = getCompletionVirtualDom(visibleItems, 100, 0)
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     childCount: 2,
     className: expect.any(String),
     id: Ids.Completions,
     type: VirtualDomElements.Div,
   })
-  expect(result[1]).toEqual({
+  expect(result[1]).toStrictEqual({
     ariaLabel: EditorStrings.suggest(),
     childCount: 1,
     className: ClassNames.ListItems,
@@ -51,13 +51,13 @@ test('getCompletionVirtualDom returns correct structure without scrollbar', () =
     },
   ]
   const result = getCompletionVirtualDom(visibleItems, 0, 0)
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     childCount: 1,
     className: expect.any(String),
     id: Ids.Completions,
     type: VirtualDomElements.Div,
   })
-  expect(result[1]).toEqual({
+  expect(result[1]).toStrictEqual({
     ariaLabel: EditorStrings.suggest(),
     childCount: 1,
     className: ClassNames.ListItems,

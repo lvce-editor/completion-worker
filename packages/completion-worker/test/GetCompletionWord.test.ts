@@ -10,7 +10,7 @@ test('getCompletionWord includes dots in JSON property prefixes', async () => {
   const result = await getCompletionWord(1, 'json', 0, 18)
 
   expect(result).toBe('simpleBrowser.wo')
-  expect(mockRpc.invocations).toEqual([['Editor.getLines2', 1]])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.getLines2', 1]])
 })
 
 test('getCompletionWord includes dots in quoted JSON property prefixes', async () => {
@@ -21,7 +21,7 @@ test('getCompletionWord includes dots in quoted JSON property prefixes', async (
   const result = await getCompletionWord(1, 'json', 0, 17)
 
   expect(result).toBe('simpleBrowser.')
-  expect(mockRpc.invocations).toEqual([['Editor.getLines2', 1]])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.getLines2', 1]])
 })
 
 test('getCompletionWord returns an empty JSON prefix when the line is empty', async () => {
@@ -32,7 +32,7 @@ test('getCompletionWord returns an empty JSON prefix when the line is empty', as
   const result = await getCompletionWord(1, 'jsonc', 0, 0)
 
   expect(result).toBe('')
-  expect(mockRpc.invocations).toEqual([['Editor.getLines2', 1]])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.getLines2', 1]])
 })
 
 test('getCompletionWord preserves the editor word for non-JSON languages', async () => {

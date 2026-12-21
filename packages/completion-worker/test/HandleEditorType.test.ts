@@ -33,7 +33,7 @@ test('handleEditorType - basic functionality', async () => {
   expect(result.height).toBeDefined()
   expect(result.finalDeltaY).toBeDefined()
 
-  expect(mockRpc.invocations).toEqual([['Editor.getCompletionContext', 0, false]])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.getCompletionContext', 0, false]])
 })
 
 test('handleEditorType - with position and word', async () => {
@@ -56,7 +56,7 @@ test('handleEditorType - with position and word', async () => {
   expect(result.y).toBe(mockPosition.y)
   expect(result.leadingWord).toBe(mockWord)
 
-  expect(mockRpc.invocations).toEqual([['Editor.getCompletionContext', 0, false]])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.getCompletionContext', 0, false]])
 })
 
 test('handleEditorType - with filtered items', async () => {
@@ -97,7 +97,7 @@ test('handleEditorType - with filtered items', async () => {
   expect(result.items[1].label).toBe('test2')
   expect(result.width).toBe(341)
 
-  expect(mockRpc.invocations).toEqual([['Editor.getCompletionContext', 0, false]])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.getCompletionContext', 0, false]])
 })
 
 test('handleEditorType preserves dotted JSON completion prefixes from the current line', async () => {
@@ -116,7 +116,7 @@ test('handleEditorType preserves dotted JSON completion prefixes from the curren
   const result = await handleEditorType(state)
 
   expect(result.leadingWord).toBe('simpleBrowser.wo')
-  expect(mockRpc.invocations).toEqual([['Editor.getCompletionContext', 0, true]])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.getCompletionContext', 0, true]])
 })
 
 test('handleEditorType handles an empty JSON line', async () => {
@@ -136,7 +136,7 @@ test('handleEditorType handles an empty JSON line', async () => {
   const result = await handleEditorType(state)
 
   expect(result.leadingWord).toBe('')
-  expect(mockRpc.invocations).toEqual([['Editor.getCompletionContext', 0, true]])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.getCompletionContext', 0, true]])
 })
 
 test.each(['editor worker unavailable', 'command not found Editor.getCompletionContext'])(
@@ -149,6 +149,6 @@ test.each(['editor worker unavailable', 'command not found Editor.getCompletionC
     })
 
     await expect(handleEditorType(createDefaultState('test-application'))).rejects.toThrow(message)
-    expect(mockRpc.invocations).toEqual([['Editor.getCompletionContext', 0, false]])
+    expect(mockRpc.invocations).toStrictEqual([['Editor.getCompletionContext', 0, false]])
   },
 )

@@ -32,7 +32,7 @@ test('getVisibleItems transforms completion items correctly', () => {
 
   const result = getVisibleItems(filteredItems, itemHeight, minLineY, maxLineY, focusedIndex, 0)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       deprecated: 0,
       fileIcon: GetCompletionFileIcon.getCompletionFileIcon(1),
@@ -82,7 +82,7 @@ test('getVisibleItems handles different focused index', () => {
 
   const result = getVisibleItems(filteredItems, 20, 0, 2, 1, 0)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       deprecated: 0,
       fileIcon: GetCompletionFileIcon.getCompletionFileIcon(1),

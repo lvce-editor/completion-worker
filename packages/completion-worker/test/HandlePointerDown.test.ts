@@ -40,7 +40,7 @@ test('handlePointerDown - valid click on first item', async () => {
   const result = await handlePointerDown(state, 50, 110)
   expect(result).toBeDefined()
 
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['Editor.getOffsetAtCursor', 0],
     ['Editor.getLines2', 0],
     ['Editor.getSelections2', 0],
@@ -62,7 +62,7 @@ test('handlePointerDown - valid click on first item', async () => {
     ],
     ['Editor.closeWidget2', 0, 3, 'Completions', 9],
   ])
-  expect(mockExtensionManagementRpc.invocations).toEqual([
+  expect(mockExtensionManagementRpc.invocations).toStrictEqual([
     [
       'Extensions.invokeForApplication',
       'test-application',
@@ -105,7 +105,7 @@ test('handlePointerDown - valid click on second item', async () => {
   const result = await handlePointerDown(state, 50, 130)
   expect(result).toBeDefined()
 
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['Editor.getOffsetAtCursor', 0],
     ['Editor.getLines2', 0],
     ['Editor.getSelections2', 0],
@@ -127,7 +127,7 @@ test('handlePointerDown - valid click on second item', async () => {
     ],
     ['Editor.closeWidget2', 0, 3, 'Completions', 9],
   ])
-  expect(mockExtensionManagementRpc.invocations).toEqual([
+  expect(mockExtensionManagementRpc.invocations).toStrictEqual([
     [
       'Extensions.invokeForApplication',
       'test-application',
@@ -202,7 +202,7 @@ test('handlePointerDown - click on last valid item', async () => {
   const result = await handlePointerDown(state, 50, 150)
   expect(result).toBeDefined()
 
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['Editor.getOffsetAtCursor', 0],
     ['Editor.getLines2', 0],
     ['Editor.getSelections2', 0],
@@ -224,7 +224,7 @@ test('handlePointerDown - click on last valid item', async () => {
     ],
     ['Editor.closeWidget2', 0, 3, 'Completions', 9],
   ])
-  expect(mockExtensionManagementRpc.invocations).toEqual([
+  expect(mockExtensionManagementRpc.invocations).toStrictEqual([
     [
       'Extensions.invokeForApplication',
       'test-application',
@@ -275,7 +275,7 @@ test('handlePointerDown - single item click', async () => {
   const result = await handlePointerDown(state, 50, 110)
   expect(result).toBeDefined()
 
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['Editor.getOffsetAtCursor', 0],
     ['Editor.getLines2', 0],
     ['Editor.getSelections2', 0],
@@ -297,7 +297,7 @@ test('handlePointerDown - single item click', async () => {
     ],
     ['Editor.closeWidget2', 0, 3, 'Completions', 9],
   ])
-  expect(mockExtensionManagementRpc.invocations).toEqual([
+  expect(mockExtensionManagementRpc.invocations).toStrictEqual([
     [
       'Extensions.invokeForApplication',
       'test-application',

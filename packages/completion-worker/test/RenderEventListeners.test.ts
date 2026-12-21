@@ -11,5 +11,5 @@ test('renderEventListeners', () => {
     uid: 1,
   }
   const result = renderEventListeners(state)
-  expect(result).toEqual([RenderMethod.SetEventListeners, 1, GetEventListeners.getEventListeners()])
+  expect(result).toStrictEqual([RenderMethod.SetEventListeners, 1, GetEventListeners.getEventListeners()])
 })

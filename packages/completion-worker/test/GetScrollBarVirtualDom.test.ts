@@ -5,17 +5,17 @@ import { getScrollBarVirtualDom } from '../src/parts/GetScrollBarVirtualDom/GetS
 
 test('should return empty array when shouldShowScrollbar is false', () => {
   const result = getScrollBarVirtualDom(false, 0, 0)
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
 })
 
 test('should return empty array when shouldShowScrollbar is false even if scrollBarHeight is greater than 0', () => {
   const result = getScrollBarVirtualDom(false, 100, 0)
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
 })
 
 test('should return scrollbar virtual dom when shouldShowScrollbar is true', () => {
   const result = getScrollBarVirtualDom(true, 100, 50)
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 1,
       className: `${ClassNames.ScrollBar} ${ClassNames.ScrollBarSmall}`,

@@ -25,16 +25,16 @@ test('executeCompletionProvider returns empty array when no completions', async 
   })
 
   const result: readonly CompletionItem[] = await executeCompletionProvider(1, 'typescript', 10, 'test-application')
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
 
-  expect(mockEditorRpc.invocations).toEqual([
+  expect(mockEditorRpc.invocations).toStrictEqual([
     ['Editor.getLines2', 1],
     ['Editor.getUri', 1],
   ])
-  expect(mockExtensionManagementRpc.invocations).toEqual([
+  expect(mockExtensionManagementRpc.invocations).toStrictEqual([
     ['Extensions.invokeForApplication', 'test-application', 'Extensions.executeCompletionProvider', textDocument, 10],
   ])
-  expect(mockExtensionHostRpc.invocations).toEqual([])
+  expect(mockExtensionHostRpc.invocations).toStrictEqual([])
 })
 
 test('executeCompletionProvider returns completion items when available', async () => {
@@ -56,16 +56,16 @@ test('executeCompletionProvider returns completion items when available', async 
   })
 
   const result: readonly CompletionItem[] = await executeCompletionProvider(1, 'typescript', 10, 'test-application')
-  expect(result).toEqual(mockCompletions)
+  expect(result).toStrictEqual(mockCompletions)
 
-  expect(mockEditorRpc.invocations).toEqual([
+  expect(mockEditorRpc.invocations).toStrictEqual([
     ['Editor.getLines2', 1],
     ['Editor.getUri', 1],
   ])
-  expect(mockExtensionManagementRpc.invocations).toEqual([
+  expect(mockExtensionManagementRpc.invocations).toStrictEqual([
     ['Extensions.invokeForApplication', 'test-application', 'Extensions.executeCompletionProvider', textDocument, 10],
   ])
-  expect(mockExtensionHostRpc.invocations).toEqual([])
+  expect(mockExtensionHostRpc.invocations).toStrictEqual([])
 })
 
 test('executeCompletionProvider sets replacementRange and snippet explicitly when providers omit them', async () => {
@@ -80,7 +80,7 @@ test('executeCompletionProvider sets replacementRange and snippet explicitly whe
 
   const result = await executeCompletionProvider(1, 'typescript', 10, 'test-application')
   expect(result).toStrictEqual([{ flags: 0, kind: 1, label: 'test1', matches: [], replacementRange: undefined, snippet: undefined }])
-  expect(Object.keys(result[0])).toEqual(['flags', 'kind', 'label', 'matches', 'replacementRange', 'snippet'])
+  expect(Object.keys(result[0])).toStrictEqual(['flags', 'kind', 'label', 'matches', 'replacementRange', 'snippet'])
 })
 
 test('executeCompletionProvider handles error from extension management worker', async () => {
@@ -101,14 +101,14 @@ test('executeCompletionProvider handles error from extension management worker',
 
   await expect(executeCompletionProvider(1, 'typescript', 10, 'test-application')).rejects.toThrow('Extension management worker error')
 
-  expect(mockEditorRpc.invocations).toEqual([
+  expect(mockEditorRpc.invocations).toStrictEqual([
     ['Editor.getLines2', 1],
     ['Editor.getUri', 1],
   ])
-  expect(mockExtensionManagementRpc.invocations).toEqual([
+  expect(mockExtensionManagementRpc.invocations).toStrictEqual([
     ['Extensions.invokeForApplication', 'test-application', 'Extensions.executeCompletionProvider', textDocument, 10],
   ])
-  expect(mockExtensionHostRpc.invocations).toEqual([])
+  expect(mockExtensionHostRpc.invocations).toStrictEqual([])
 })
 
 test('executeCompletionProvider preserves application routing', async () => {
@@ -121,12 +121,12 @@ test('executeCompletionProvider preserves application routing', async () => {
   })
 
   const result = await executeCompletionProvider(1, 'typescript', 10, 'application-1')
-  expect(result).toEqual([])
-  expect(mockEditorRpc.invocations).toEqual([
+  expect(result).toStrictEqual([])
+  expect(mockEditorRpc.invocations).toStrictEqual([
     ['Editor.getLines2', 1],
     ['Editor.getUri', 1],
   ])
-  expect(mockExtensionManagementRpc.invocations).toEqual([
+  expect(mockExtensionManagementRpc.invocations).toStrictEqual([
     ['Extensions.invokeForApplication', 'application-1', 'Extensions.executeCompletionProvider', textDocument, 10],
   ])
 })
@@ -143,11 +143,11 @@ test('executeCompletionProvider preserves application-scoped errors', async () =
   })
 
   await expect(executeCompletionProvider(1, 'typescript', 10, 'application-1')).rejects.toThrow('Application extension management error')
-  expect(mockEditorRpc.invocations).toEqual([
+  expect(mockEditorRpc.invocations).toStrictEqual([
     ['Editor.getLines2', 1],
     ['Editor.getUri', 1],
   ])
-  expect(mockExtensionManagementRpc.invocations).toEqual([
+  expect(mockExtensionManagementRpc.invocations).toStrictEqual([
     ['Extensions.invokeForApplication', 'application-1', 'Extensions.executeCompletionProvider', textDocument, 10],
   ])
 })
@@ -170,14 +170,14 @@ test('executeResolveCompletionItem returns resolved completion item', async () =
 
   const completionItem: CompletionItem = { flags: 0, kind: 1, label: 'test', matches: [], replacementRange: undefined, snippet: undefined }
   const result = await executeResolveCompletionItem(1, 10, 'test', completionItem, 'test-application')
-  expect(result).toEqual(mockResolvedItem)
+  expect(result).toStrictEqual(mockResolvedItem)
 
-  expect(mockEditorRpc.invocations).toEqual([
+  expect(mockEditorRpc.invocations).toStrictEqual([
     ['Editor.getLanguageId', 1],
     ['Editor.getLines2', 1],
     ['Editor.getUri', 1],
   ])
-  expect(mockExtensionManagementRpc.invocations).toEqual([
+  expect(mockExtensionManagementRpc.invocations).toStrictEqual([
     [
       'Extensions.invokeForApplication',
       'test-application',
@@ -188,7 +188,7 @@ test('executeResolveCompletionItem returns resolved completion item', async () =
       completionItem,
     ],
   ])
-  expect(mockExtensionHostRpc.invocations).toEqual([])
+  expect(mockExtensionHostRpc.invocations).toStrictEqual([])
 })
 
 test('executeResolveCompletionItem returns undefined when no provider found', async () => {
@@ -210,12 +210,12 @@ test('executeResolveCompletionItem returns undefined when no provider found', as
   const result = await executeResolveCompletionItem(1, 10, 'test', completionItem, 'test-application')
   expect(result).toBeUndefined()
 
-  expect(mockEditorRpc.invocations).toEqual([
+  expect(mockEditorRpc.invocations).toStrictEqual([
     ['Editor.getLanguageId', 1],
     ['Editor.getLines2', 1],
     ['Editor.getUri', 1],
   ])
-  expect(mockExtensionManagementRpc.invocations).toEqual([
+  expect(mockExtensionManagementRpc.invocations).toStrictEqual([
     [
       'Extensions.invokeForApplication',
       'test-application',
@@ -226,7 +226,7 @@ test('executeResolveCompletionItem returns undefined when no provider found', as
       completionItem,
     ],
   ])
-  expect(mockExtensionHostRpc.invocations).toEqual([])
+  expect(mockExtensionHostRpc.invocations).toStrictEqual([])
 })
 
 test('executeResolveCompletionItem preserves application routing and undefined results', async () => {
@@ -242,12 +242,12 @@ test('executeResolveCompletionItem preserves application routing and undefined r
   const completionItem: CompletionItem = { flags: 0, kind: 1, label: 'test', matches: [], replacementRange: undefined, snippet: undefined }
   const result = await executeResolveCompletionItem(1, 10, 'test', completionItem, 'application-1')
   expect(result).toBeUndefined()
-  expect(mockEditorRpc.invocations).toEqual([
+  expect(mockEditorRpc.invocations).toStrictEqual([
     ['Editor.getLanguageId', 1],
     ['Editor.getLines2', 1],
     ['Editor.getUri', 1],
   ])
-  expect(mockExtensionManagementRpc.invocations).toEqual([
+  expect(mockExtensionManagementRpc.invocations).toStrictEqual([
     ['Extensions.invokeForApplication', 'application-1', 'Extensions.executeResolveCompletionItemProvider', textDocument, 10, 'test', completionItem],
   ])
 })

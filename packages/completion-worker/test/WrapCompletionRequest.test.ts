@@ -25,7 +25,7 @@ test('newest completion request wins when responses arrive out of order', async 
   await newer
   first.resolve()
   await older
-  expect(CompletionStates.get(uid).newState.visibleItems.map((item) => item.label)).toEqual(['newer'])
+  expect(CompletionStates.get(uid).newState.visibleItems.map((item) => item.label)).toStrictEqual(['newer'])
   expect(CompletionStates.get(uid).oldState).toBe(state)
   CompletionStates.dispose(uid)
 })
@@ -66,13 +66,13 @@ test('focus and pixel scrolling update the stored visible rows before diff and r
   commandMap['Completions.render2'](uid, commandMap['Completions.diff2'](uid))
 
   await commandMap['Completions.focusNext'](uid)
-  expect(CompletionStates.get(uid).newState.visibleItems.map((item) => item.focused)).toEqual([false, true])
+  expect(CompletionStates.get(uid).newState.visibleItems.map((item) => item.focused)).toStrictEqual([false, true])
   commandMap['Completions.render2'](uid, commandMap['Completions.diff2'](uid))
 
   await commandMap['Completions.handleWheel'](uid, 0, 5)
   const { newState } = CompletionStates.get(uid)
-  expect([newState.minLineY, newState.maxLineY]).toEqual([0, 3])
-  expect(newState.visibleItems.map((item) => item.offsetY)).toEqual([-5, 15, 35])
+  expect([newState.minLineY, newState.maxLineY]).toStrictEqual([0, 3])
+  expect(newState.visibleItems.map((item) => item.offsetY)).toStrictEqual([-5, 15, 35])
   expect(commandMap['Completions.diff2'](uid)).toContain(RenderItems)
   CompletionStates.dispose(uid)
 })

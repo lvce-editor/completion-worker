@@ -67,17 +67,17 @@ test('loadContent clamps completion width to a narrow editor pane', async () => 
   expect(newState.version).toBe(1)
   expect(newState.width).toBe(180)
 
-  expect(mockEditorRpc.invocations).toEqual([
+  expect(mockEditorRpc.invocations).toStrictEqual([
     ['Editor.getPositionAtCursor', 0],
     ['Editor.getOffsetAtCursor', 0],
     ['Editor.getWordAtOffset2', 0],
     ['Editor.getLines2', 0],
     ['Editor.getUri', 0],
   ])
-  expect(mockExtensionManagementRpc.invocations).toEqual([
+  expect(mockExtensionManagementRpc.invocations).toStrictEqual([
     ['Extensions.invokeForApplication', 'test-application', 'Extensions.executeCompletionProvider', textDocument, 0],
   ])
-  expect(mockExtensionHostRpc.invocations).toEqual([])
+  expect(mockExtensionHostRpc.invocations).toStrictEqual([])
 })
 
 test('loadContent with completions', async () => {
@@ -134,17 +134,17 @@ test('loadContent with completions', async () => {
   expect(newState.version).toBe(1)
   expect(newState.width).toBe(200)
 
-  expect(mockEditorRpc.invocations).toEqual([
+  expect(mockEditorRpc.invocations).toStrictEqual([
     ['Editor.getPositionAtCursor', 0],
     ['Editor.getOffsetAtCursor', 0],
     ['Editor.getWordAtOffset2', 0],
     ['Editor.getLines2', 0],
     ['Editor.getUri', 0],
   ])
-  expect(mockExtensionManagementRpc.invocations).toEqual([
+  expect(mockExtensionManagementRpc.invocations).toStrictEqual([
     ['Extensions.invokeForApplication', 'test-application', 'Extensions.executeCompletionProvider', textDocument, 0],
   ])
-  expect(mockExtensionHostRpc.invocations).toEqual([])
+  expect(mockExtensionHostRpc.invocations).toStrictEqual([])
 })
 
 test('loadContent waits for the cursor position and offset before requesting completions', async () => {
@@ -174,7 +174,7 @@ test('loadContent waits for the cursor position and offset before requesting com
   const { columnIndex, rowIndex } = await loading
 
   expect(providerCallsBeforePosition).toBe(0)
-  expect(mockExtensionManagementRpc.invocations).toEqual([
+  expect(mockExtensionManagementRpc.invocations).toStrictEqual([
     ['Extensions.invokeForApplication', 'test-application', 'Extensions.executeCompletionProvider', textDocument, 8],
   ])
   expect(rowIndex).toBe(position.rowIndex)
@@ -247,17 +247,17 @@ test('loadContent with no completions', async () => {
   expect(newState.focusedIndex).toBe(-1)
   expect(newState.maxLineY).toBe(0)
 
-  expect(mockEditorRpc.invocations).toEqual([
+  expect(mockEditorRpc.invocations).toStrictEqual([
     ['Editor.getPositionAtCursor', 0],
     ['Editor.getOffsetAtCursor', 0],
     ['Editor.getWordAtOffset2', 0],
     ['Editor.getLines2', 0],
     ['Editor.getUri', 0],
   ])
-  expect(mockExtensionManagementRpc.invocations).toEqual([
+  expect(mockExtensionManagementRpc.invocations).toStrictEqual([
     ['Extensions.invokeForApplication', 'test-application', 'Extensions.executeCompletionProvider', textDocument, 0],
   ])
-  expect(mockExtensionHostRpc.invocations).toEqual([])
+  expect(mockExtensionHostRpc.invocations).toStrictEqual([])
 
   consoleErrorSpy.mockRestore()
 })
@@ -282,8 +282,8 @@ test('loadContent with error in getPositionAtCursor', async () => {
   const state = createDefaultState('test-application')
   await expect(loadContent(state)).rejects.toThrow('Failed to get position')
 
-  expect(mockEditorRpc.invocations).toEqual([['Editor.getPositionAtCursor', 0]])
-  expect(mockExtensionManagementRpc.invocations).toEqual([])
+  expect(mockEditorRpc.invocations).toStrictEqual([['Editor.getPositionAtCursor', 0]])
+  expect(mockExtensionManagementRpc.invocations).toStrictEqual([])
 
   consoleErrorSpy.mockRestore()
 })

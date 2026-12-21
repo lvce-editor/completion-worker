@@ -31,15 +31,15 @@ for (const [name, update] of [
     }
     const { uid } = state
     const refreshed = await update(state)
-    expect(refreshed.items.map((item) => item.label)).toEqual(['member'])
-    expect(refreshed.unfilteredItems).toEqual(items)
+    expect(refreshed.items.map((item) => item.label)).toStrictEqual(['member'])
+    expect(refreshed.unfilteredItems).toStrictEqual(items)
     expect(refreshed.focusedIndex).toBe(0)
     CompletionStates.set(uid, state, refreshed)
     expect(hasItems(uid)).toBe(true)
 
     items = []
     const empty = await update(refreshed)
-    expect(empty.items).toEqual([])
+    expect(empty.items).toStrictEqual([])
     expect(empty.focusedIndex).toBe(-1)
     expect(empty.automatic).toBe(true)
     expect(empty.version).toBe(refreshed.version + 1)
@@ -67,7 +67,7 @@ test('explicit load can replace automatic intent and retain empty feedback heigh
   const result = await loadContent(state, false)
   expect(result.automatic).toBe(false)
   expect(result.height).toBe(20)
-  expect(result.items).toEqual([])
+  expect(result.items).toStrictEqual([])
   expect(editorRpc.invocations).toContainEqual(['Editor.getOffsetAtCursor', 0])
   expect(extensionRpc.invocations).toHaveLength(1)
 })
