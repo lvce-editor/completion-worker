@@ -34,3 +34,36 @@ test('file', () => {
 test('other', () => {
   expect(EditorCompletionMap.getSymbolName(123)).toBe(SymbolName.SymbolDefault)
 })
+
+test('class', () => {
+  expect(EditorCompletionMap.getSymbolName(EditorCompletionType.Class)).toBe(SymbolName.SymbolClass)
+})
+
+test('interface', () => {
+  expect(EditorCompletionMap.getSymbolName(EditorCompletionType.Interface)).toBe(SymbolName.SymbolInterface)
+})
+
+test('module', () => {
+  expect(EditorCompletionMap.getSymbolName(EditorCompletionType.Module)).toBe(SymbolName.SymbolModule)
+})
+
+test('enum', () => {
+  expect(EditorCompletionMap.getSymbolName(EditorCompletionType.Enum)).toBe(SymbolName.SymbolEnum)
+})
+
+test('enum member', () => {
+  expect(EditorCompletionMap.getSymbolName(EditorCompletionType.EnumMember)).toBe(SymbolName.SymbolEnumMember)
+})
+
+test('constant', () => {
+  expect(EditorCompletionMap.getSymbolName(EditorCompletionType.Constant)).toBe(SymbolName.SymbolConstant)
+})
+
+test('struct', () => {
+  expect(EditorCompletionMap.getSymbolName(EditorCompletionType.Struct)).toBe(SymbolName.SymbolStruct)
+})
+
+test('unknown kind falls back to default symbol', () => {
+  expect(EditorCompletionMap.getSymbolName(0)).toBe(SymbolName.SymbolDefault)
+  expect(EditorCompletionMap.getSymbolName(16)).toBe(SymbolName.SymbolDefault)
+})
