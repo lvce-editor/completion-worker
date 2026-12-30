@@ -16,7 +16,7 @@ export const getSymbolName = (kind: number): string => {
     case EditorCompletionType.Field:
       return SymbolName.SymbolField
     case EditorCompletionType.File:
-      return SymbolName.SymbolNone
+      return SymbolName.SymbolFile
     case EditorCompletionType.Function:
       return SymbolName.SymbolFunction
     case EditorCompletionType.Interface:

@@ -1,13 +1,13 @@
+import type { CompletionItem } from '../CompletionItem/CompletionItem.ts'
 import * as Character from '../Character/Character.ts'
 import * as EditorCompletionType from '../EditorCompletionType/EditorCompletionType.ts'
 
-// TODO
-export const getCompletionFileIcon = (kind: number): string => {
-  switch (kind) {
+// Only File and Folder items show an icon theme icon. Other kinds keep their symbol icon.
+export const getCompletionFileIcon = (item: CompletionItem): string => {
+  switch (item.kind) {
     case EditorCompletionType.File:
-      return Character.EmptyString
     case EditorCompletionType.Folder:
-      return Character.EmptyString
+      return item.fileIcon || Character.EmptyString
     default:
       return Character.EmptyString
   }

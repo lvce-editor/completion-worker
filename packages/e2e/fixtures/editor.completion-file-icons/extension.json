@@ -1,0 +1,19 @@
+{
+  "id": "test.completion-file-icons",
+  "name": "Completion File Icons",
+  "description": "",
+  "browser": "main.ts",
+  "languages": [
+    {
+      "id": "xyz",
+      "extensions": [".xyz"]
+    }
+  ],
+  "isolated": true,
+  "completionProviders": [
+    {
+      "id": "editor.completion-file-icons-provider",
+      "languageId": "xyz"
+    }
+  ]
+}
