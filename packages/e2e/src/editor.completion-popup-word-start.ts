@@ -2,8 +2,9 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'editor.completion-popup-word-start'
 
-// Skipped until the published static server bundles an editor worker with Editor.getCursorXAtColumn.
-// Without it the popup falls back to the cursor position (627px instead of 600px).
+// Skipped: the app under test runs the completion worker from the published lvce-editor static
+// bundle (static/7941967), which predates this change, so the popup falls back to the cursor (627px).
+// Enable after lvce-editor bundles a completion worker with the anchor fix.
 export const skip = 1
 
 export const test: Test = async ({ Command, Editor, expect, Extension, FileSystem, Locator, Main, Workspace }) => {
