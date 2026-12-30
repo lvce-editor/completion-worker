@@ -28,7 +28,7 @@ test('field', () => {
 })
 
 test('file', () => {
-  expect(EditorCompletionMap.getSymbolName(EditorCompletionType.File)).toBe(SymbolName.SymbolNone)
+  expect(EditorCompletionMap.getSymbolName(EditorCompletionType.File)).toBe(SymbolName.SymbolFile)
 })
 
 test('other', () => {
