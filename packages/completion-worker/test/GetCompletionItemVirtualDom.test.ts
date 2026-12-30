@@ -36,3 +36,18 @@ test('focused', () => {
     },
   ])
 })
+
+test('color swatch replaces the symbol icon', () => {
+  const visibleItem = {
+    color: '#ff6347',
+    deprecated: false,
+    fileIcon: '',
+    focused: false,
+    highlights: [],
+    label: 'tomato',
+    offsetY: 0,
+    symbolName: 'SymbolValue',
+  }
+  const [, icon] = GetCompletionItemVirtualDom.getCompletionItemVirtualDom(visibleItem)
+  expect(icon).toMatchObject({ className: 'ColorSwatch', style: 'background-color:#ff6347;' })
+})

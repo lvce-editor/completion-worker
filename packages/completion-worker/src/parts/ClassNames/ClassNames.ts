@@ -1,4 +1,5 @@
 export const ColoredMaskIcon = 'ColoredMaskIcon'
+export const ColorSwatch = 'ColorSwatch'
 export const EditorCompletion = 'EditorCompletion'
 export const EditorCompletionItem = 'EditorCompletionItem'
 export const EditorCompletionItemDeprecated = 'EditorCompletionItemDeprecated'

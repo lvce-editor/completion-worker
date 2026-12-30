@@ -5,6 +5,8 @@ export const getSymbolName = (kind: number): string => {
   switch (kind) {
     case EditorCompletionType.Class:
       return SymbolName.SymbolClass
+    case EditorCompletionType.Color:
+      return SymbolName.SymbolValue
     case EditorCompletionType.Constant:
       return SymbolName.SymbolConstant
     case EditorCompletionType.Enum:

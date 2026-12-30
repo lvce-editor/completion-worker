@@ -13,3 +13,4 @@ export const Enum = 12
 export const EnumMember = 13
 export const Constant = 14
 export const Struct = 15
+export const Color = 16

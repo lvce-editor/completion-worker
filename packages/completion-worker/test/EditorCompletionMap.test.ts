@@ -65,5 +65,9 @@ test('struct', () => {
 
 test('unknown kind falls back to default symbol', () => {
   expect(EditorCompletionMap.getSymbolName(0)).toBe(SymbolName.SymbolDefault)
-  expect(EditorCompletionMap.getSymbolName(16)).toBe(SymbolName.SymbolDefault)
+  expect(EditorCompletionMap.getSymbolName(17)).toBe(SymbolName.SymbolDefault)
+})
+
+test('color', () => {
+  expect(EditorCompletionMap.getSymbolName(EditorCompletionType.Color)).toBe(SymbolName.SymbolValue)
 })
