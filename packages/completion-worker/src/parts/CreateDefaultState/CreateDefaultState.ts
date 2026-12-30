@@ -18,7 +18,8 @@ export const createDefaultState = (applicationId: string | undefined): Completio
     itemHeight: 20,
     items: [],
     leadingWord: '',
-    maxHeight: 150,
+    // list viewport height for maxItems rows; the 1px popup border is added when the bounds are rendered
+    maxHeight: 160,
     maxItems: 8,
     maxLineY: 0,
     minLineY: 0,

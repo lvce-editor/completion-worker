@@ -8,5 +8,7 @@ export const getListHeight = (itemsLength: number, itemHeight: number, maxHeight
     return itemHeight
   }
   const totalHeight = itemsLength * itemHeight
-  return Math.min(totalHeight, maxHeight)
+  // only whole rows may be visible, so round the limit down to a multiple of the item height
+  const roundedMaxHeight = Math.max(itemHeight, Math.floor(maxHeight / itemHeight) * itemHeight)
+  return Math.min(totalHeight, roundedMaxHeight)
 }
