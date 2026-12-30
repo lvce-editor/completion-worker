@@ -2,8 +2,8 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'editor.completion-popup-word-start'
 
-// Skipped until the editor worker that provides Editor.getCursorXAtColumn is released and
-// lvce-editor ships it. Without it the popup falls back to the cursor position.
+// Skipped until the published static server bundles an editor worker with Editor.getCursorXAtColumn.
+// Without it the popup falls back to the cursor position (627px instead of 600px).
 export const skip = 1
 
 export const test: Test = async ({ Command, Editor, expect, Extension, FileSystem, Locator, Main, Workspace }) => {
