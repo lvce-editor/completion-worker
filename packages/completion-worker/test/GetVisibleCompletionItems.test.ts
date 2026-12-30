@@ -1,6 +1,7 @@
 import { test, expect } from '@jest/globals'
 import type { CompletionItem } from '../src/parts/CompletionItem/CompletionItem.ts'
 import * as EditorCompletionMap from '../src/parts/EditorCompletionMap/EditorCompletionMap.ts'
+import * as GetCompletionFileIcon from '../src/parts/GetCompletionFileIcon/GetCompletionFileIcon.ts'
 import * as GetCompletionItemHighlights from '../src/parts/GetCompletionItemHighlights/GetCompletionItemHighlights.ts'
 import { getVisibleItems } from '../src/parts/GetVisibleCompletionItems/GetVisibleCompletionItems.ts'
 
@@ -34,7 +35,7 @@ test('getVisibleItems transforms completion items correctly', () => {
   expect(result).toStrictEqual([
     {
       deprecated: 0,
-      fileIcon: '',
+      fileIcon: GetCompletionFileIcon.getCompletionFileIcon(1),
       focused: true,
       highlights: GetCompletionItemHighlights.getHighlights(filteredItems[0]),
       label: 'test1',
@@ -43,7 +44,7 @@ test('getVisibleItems transforms completion items correctly', () => {
     },
     {
       deprecated: 0,
-      fileIcon: '',
+      fileIcon: GetCompletionFileIcon.getCompletionFileIcon(1),
       focused: false,
       highlights: GetCompletionItemHighlights.getHighlights(filteredItems[1]),
       label: 'test2',
@@ -84,7 +85,7 @@ test('getVisibleItems handles different focused index', () => {
   expect(result).toStrictEqual([
     {
       deprecated: 0,
-      fileIcon: '',
+      fileIcon: GetCompletionFileIcon.getCompletionFileIcon(1),
       focused: false,
       highlights: GetCompletionItemHighlights.getHighlights(filteredItems[0]),
       label: 'test1',
@@ -93,7 +94,7 @@ test('getVisibleItems handles different focused index', () => {
     },
     {
       deprecated: 0,
-      fileIcon: '',
+      fileIcon: GetCompletionFileIcon.getCompletionFileIcon(1),
       focused: true,
       highlights: GetCompletionItemHighlights.getHighlights(filteredItems[1]),
       label: 'test2',

@@ -12,7 +12,7 @@ export const getVisibleItem = (item: CompletionItem, focused: boolean, offsetY: 
   return {
     ...(color && { color }),
     deprecated: item.flags & CompletionItemFlags.Deprecated,
-    fileIcon: GetCompletionFileIcon.getCompletionFileIcon(item),
+    fileIcon: GetCompletionFileIcon.getCompletionFileIcon(item.kind),
     focused,
     highlights: GetCompletionItemHighlights.getHighlights(item),
     label: getLabel(item),

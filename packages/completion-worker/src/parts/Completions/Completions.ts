@@ -1,5 +1,4 @@
 import type { CompletionItem } from '../CompletionItem/CompletionItem.ts'
-import { addFileIcons } from '../AddFileIcons/AddFileIcons.ts'
 import * as ExtensionManagementCompletion from '../ExtensionManagementCompletion/ExtensionManagementCompletion.ts'
 import * as GetOffsetAtCursor from '../GetOffsetAtCursor/GetOffsetAtCursor.ts'
 import * as Logger from '../Logger/Logger.ts'
@@ -13,7 +12,7 @@ export const getCompletions = async (
   try {
     const offset = await GetOffsetAtCursor.getOffsetAtCursor(editorUid)
     const completions = await ExtensionManagementCompletion.executeCompletionProvider(editorUid, editorLanguageId, offset, applicationId)
-    return await addFileIcons(completions)
+    return completions
   } catch (error) {
     Logger.error(`Failed to get completions:`)
     Logger.error(error)
