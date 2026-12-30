@@ -8,7 +8,7 @@ import * as GetHighlightedLabelDom from '../GetHighlightedLabelDom/GetHighlighte
 import * as Px from '../Px/Px.ts'
 
 export const getCompletionItemVirtualDom = (visibleItem: VisibleCompletionItem): readonly VirtualDomNode[] => {
-  const { deprecated, fileIcon, focused, highlights, label, offsetY, symbolName } = visibleItem
+  const { color, deprecated, fileIcon, focused, highlights, label, offsetY, symbolName } = visibleItem
   const className = GetCompletionItemClassName.getCompletionItemClassName(focused, deprecated)
   return [
     {
@@ -18,7 +18,7 @@ export const getCompletionItemVirtualDom = (visibleItem: VisibleCompletionItem):
       translate: Px.position(0, offsetY),
       type: VirtualDomElements.Div,
     },
-    GetCompletionItemIconVirtualDom.getIconDom(fileIcon, symbolName),
+    GetCompletionItemIconVirtualDom.getIconDom(fileIcon, symbolName, color),
     ...GetHighlightedLabelDom.getHighlightedLabelDom(label, highlights),
   ]
 }
