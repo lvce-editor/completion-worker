@@ -1,5 +1,6 @@
 import type { CompletionState } from '../CompletionState/CompletionState.ts'
 import * as FilterCompletionItems from '../FilterCompletionItems/FilterCompletionItems.ts'
+import * as GetCompletionAnchorX from '../GetCompletionAnchorX/GetCompletionAnchorX.ts'
 import * as GetCompletionContext from '../GetCompletionContext/GetCompletionContext.ts'
 import * as GetCompletionHorizontalBounds from '../GetCompletionHorizontalBounds/GetCompletionHorizontalBounds.ts'
 import * as GetCompletionWord from '../GetCompletionWord/GetCompletionWord.ts'
@@ -34,7 +35,8 @@ export const handleEditorType = async (state: CompletionState): Promise<Completi
   const newMinLineY = 0
   const newMaxLineY = Math.min(items.length, 8)
   const height = GetListHeight.getListHeight(items.length, itemHeight, maxHeight)
-  const { width, x } = GetCompletionHorizontalBounds.getCompletionHorizontalBounds(items, cursorX, editorX, editorWidth)
+  const anchorX = await GetCompletionAnchorX.getCompletionAnchorX(editorUid, rowIndex, columnIndex, wordAtOffset, cursorX)
+  const { width, x } = GetCompletionHorizontalBounds.getCompletionHorizontalBounds(items, anchorX, editorX, editorWidth)
   const finalDeltaY = items.length * itemHeight - height
   return {
     // eslint-disable-next-line virtual-dom/no-stale-state-after-await -- runs through wrapCompletionRequest, which discards the result when the view state changed while this request was pending

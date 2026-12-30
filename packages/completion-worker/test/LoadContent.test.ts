@@ -73,6 +73,7 @@ test('loadContent clamps completion width to a narrow editor pane', async () => 
     ['Editor.getWordAtOffset2', 0],
     ['Editor.getLines2', 0],
     ['Editor.getUri', 0],
+    ['Editor.getCursorXAtColumn', 0, 1, 0],
   ])
   expect(mockExtensionManagementRpc.invocations).toStrictEqual([
     ['Extensions.invokeForApplication', 'test-application', 'Extensions.executeCompletionProvider', textDocument, 0],
@@ -140,6 +141,7 @@ test('loadContent with completions', async () => {
     ['Editor.getWordAtOffset2', 0],
     ['Editor.getLines2', 0],
     ['Editor.getUri', 0],
+    ['Editor.getCursorXAtColumn', 0, 1, 0],
   ])
   expect(mockExtensionManagementRpc.invocations).toStrictEqual([
     ['Extensions.invokeForApplication', 'test-application', 'Extensions.executeCompletionProvider', textDocument, 0],
@@ -253,6 +255,7 @@ test('loadContent with no completions', async () => {
     ['Editor.getWordAtOffset2', 0],
     ['Editor.getLines2', 0],
     ['Editor.getUri', 0],
+    ['Editor.getCursorXAtColumn', 0, 1, 0],
   ])
   expect(mockExtensionManagementRpc.invocations).toStrictEqual([
     ['Extensions.invokeForApplication', 'test-application', 'Extensions.executeCompletionProvider', textDocument, 0],

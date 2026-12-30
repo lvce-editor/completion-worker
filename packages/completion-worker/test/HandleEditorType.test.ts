@@ -33,7 +33,10 @@ test('handleEditorType - basic functionality', async () => {
   expect(result.height).toBeDefined()
   expect(result.finalDeltaY).toBeDefined()
 
-  expect(mockRpc.invocations).toStrictEqual([['Editor.getCompletionContext', 0, false]])
+  expect(mockRpc.invocations).toStrictEqual([
+    ['Editor.getCompletionContext', 0, false],
+    ['Editor.getCursorXAtColumn', 0, 5, 6],
+  ])
 })
 
 test('handleEditorType - with position and word', async () => {
@@ -56,7 +59,10 @@ test('handleEditorType - with position and word', async () => {
   expect(result.y).toBe(mockPosition.y)
   expect(result.leadingWord).toBe(mockWord)
 
-  expect(mockRpc.invocations).toStrictEqual([['Editor.getCompletionContext', 0, false]])
+  expect(mockRpc.invocations).toStrictEqual([
+    ['Editor.getCompletionContext', 0, false],
+    ['Editor.getCursorXAtColumn', 0, 5, 6],
+  ])
 })
 
 test('handleEditorType - with filtered items', async () => {
@@ -97,7 +103,10 @@ test('handleEditorType - with filtered items', async () => {
   expect(result.items[1].label).toBe('test2')
   expect(result.width).toBe(341)
 
-  expect(mockRpc.invocations).toStrictEqual([['Editor.getCompletionContext', 0, false]])
+  expect(mockRpc.invocations).toStrictEqual([
+    ['Editor.getCompletionContext', 0, false],
+    ['Editor.getCursorXAtColumn', 0, 5, 6],
+  ])
 })
 
 test('handleEditorType preserves dotted JSON completion prefixes from the current line', async () => {
@@ -116,7 +125,10 @@ test('handleEditorType preserves dotted JSON completion prefixes from the curren
   const result = await handleEditorType(state)
 
   expect(result.leadingWord).toBe('simpleBrowser.wo')
-  expect(mockRpc.invocations).toStrictEqual([['Editor.getCompletionContext', 0, true]])
+  expect(mockRpc.invocations).toStrictEqual([
+    ['Editor.getCompletionContext', 0, true],
+    ['Editor.getCursorXAtColumn', 0, 0, 2],
+  ])
 })
 
 test('handleEditorType handles an empty JSON line', async () => {
@@ -136,7 +148,10 @@ test('handleEditorType handles an empty JSON line', async () => {
   const result = await handleEditorType(state)
 
   expect(result.leadingWord).toBe('')
-  expect(mockRpc.invocations).toStrictEqual([['Editor.getCompletionContext', 0, true]])
+  expect(mockRpc.invocations).toStrictEqual([
+    ['Editor.getCompletionContext', 0, true],
+    ['Editor.getCursorXAtColumn', 0, 0, 0],
+  ])
 })
 
 test.each(['editor worker unavailable', 'command not found Editor.getCompletionContext'])(
@@ -152,3 +167,29 @@ test.each(['editor worker unavailable', 'command not found Editor.getCompletionC
     expect(mockRpc.invocations).toStrictEqual([['Editor.getCompletionContext', 0, false]])
   },
 )
+
+test('handleEditorType anchors the popup to the start of the word being completed', async () => {
+  const mockPosition = {
+    columnIndex: 10,
+    editorWidth: 800,
+    editorX: 0,
+    rowIndex: 5,
+    x: 300,
+    y: 200,
+  }
+
+  using mockRpc = EditorWorker.registerMockRpc({
+    'Editor.getCompletionContext': () => ({ ...mockPosition, wordBefore: 'test' }),
+    'Editor.getCursorXAtColumn': () => 200,
+    'FileSystem.readDirWithFileTypes': () => [],
+  })
+
+  const result = await handleEditorType(createDefaultState('test-application'))
+
+  // 200px word start minus the 27px label inset
+  expect(result.x).toBe(173)
+  expect(mockRpc.invocations).toStrictEqual([
+    ['Editor.getCompletionContext', 0, false],
+    ['Editor.getCursorXAtColumn', 0, 5, 6],
+  ])
+})
