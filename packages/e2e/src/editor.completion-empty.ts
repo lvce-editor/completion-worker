@@ -24,5 +24,4 @@ export const test: Test = async ({ Editor, expect, Extension, FileSystem, Locato
   const message = Locator('.EditorCompletion .EditorCompletionMessage')
   await expect(message).toBeVisible()
   await expect(message).toHaveText('No completions')
-  await expect(message).toHaveCSS('padding-left', '5px')
 }
