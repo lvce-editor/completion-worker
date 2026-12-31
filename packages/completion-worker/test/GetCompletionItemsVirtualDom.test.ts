@@ -7,6 +7,7 @@ test('getCompletionItemsVirtualDom - empty', () => {
   expect(GetCompletionItemsVirtualDom.getCompletionItemsVirtualDom(visibleItems)).toStrictEqual([
     {
       childCount: 1,
+      className: 'EditorCompletionMessage',
       type: 4,
     },
     {
