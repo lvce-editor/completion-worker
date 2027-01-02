@@ -5,7 +5,7 @@ export const name = 'editor.completion-type-error'
 export const test: Test = async ({ Editor, Extension, FileSystem, Main, Workspace }) => {
   // arrange
   const extensionUri = import.meta.resolve('../fixtures/editor.completion-type-error')
-  await Extension.addWebExtension(extensionUri)
+  await using _extension = await Extension.addWebExtension(extensionUri)
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/file1.xyz`, 'content 1')
   await Workspace.setUri(tmpDir)
