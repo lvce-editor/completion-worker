@@ -146,3 +146,44 @@ test('filterCompletionItems keeps deprecated items last even when they sort firs
   const result = filterCompletionItems(items, 'test')
   expect(result.map(({ label }) => label)).toStrictEqual(['test2', 'test1'])
 })
+
+test('filterCompletionItems keeps provider order for items with equal sortText', () => {
+  const items = [createItem('test2', { sortText: '1' }), createItem('test1', { sortText: '1' })]
+  const result = filterCompletionItems(items, 'test')
+  expect(result.map(({ label }) => label)).toStrictEqual(['test2', 'test1'])
+})
+
+test('filterCompletionItems uses the shared word when the range start is negative', () => {
+  const items = [createItem('test1', { replacementRange: createRange(-1, 4) })]
+  const result = filterCompletionItems(items, 'test', { cursorOffset: 4, text: 'test' })
+  expect(result.map(({ label }) => label)).toStrictEqual(['test1'])
+})
+
+test('filterCompletionItems uses the shared word when the range start is not an integer', () => {
+  const items = [createItem('test1', { replacementRange: createRange(0.5, 4) })]
+  const result = filterCompletionItems(items, 'test', { cursorOffset: 4, text: 'test' })
+  expect(result.map(({ label }) => label)).toStrictEqual(['test1'])
+})
+
+test('filterCompletionItems uses the shared word when the range spans lines', () => {
+  const items = [createItem('test1', { replacementRange: createRange(0, 9) })]
+  const result = filterCompletionItems(items, 'test', { cursorOffset: 9, text: 'a\ntest' })
+  expect(result.map(({ label }) => label)).toStrictEqual(['test1'])
+})
+
+test('filterCompletionItems sorts items without sortText before items with sortText in either order', () => {
+  const withSortFirst = filterCompletionItems([createItem('test1', { sortText: '1' }), createItem('test2')], 'test')
+  expect(withSortFirst.map(({ label }) => label)).toStrictEqual(['test2', 'test1'])
+  const withoutSortFirst = filterCompletionItems([createItem('test2'), createItem('test1', { sortText: '1' })], 'test')
+  expect(withoutSortFirst.map(({ label }) => label)).toStrictEqual(['test2', 'test1'])
+})
+
+test('filterCompletionItems puts deprecated items with an empty range pattern last', () => {
+  const items = [
+    createItem('old', { flags: CompletionItemFlags.Deprecated, replacementRange: createRange(2, 2) }),
+    createItem('new', { replacementRange: createRange(2, 2) }),
+  ]
+  const result = filterCompletionItems(items, '', { cursorOffset: 2, text: 'a.' })
+  expect(result.map(({ label }) => label)).toStrictEqual(['new', 'old'])
+  expect(result[1].matches).toStrictEqual([])
+})

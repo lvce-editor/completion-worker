@@ -50,3 +50,12 @@ test('getCompletionWord uses the word before the cursor when no fallback is give
   expect(result).toBe('random-f')
   expect(mockRpc.invocations).toStrictEqual([['Editor.getCompletionContext', 1, false]])
 })
+
+test('getCompletionWord returns an empty word when the context has no word before the cursor', async () => {
+  using mockRpc = EditorWorker.registerMockRpc({
+    'Editor.getCompletionContext': () => ({}),
+  })
+  const result = await getCompletionWord(1, 'javascript', 0, 0)
+  expect(result).toBe('')
+  expect(mockRpc.invocations).toStrictEqual([['Editor.getCompletionContext', 1, false]])
+})
