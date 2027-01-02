@@ -3,7 +3,7 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 export const name = 'editor.completion-popup-width'
 
 export const test: Test = async ({ Command, Editor, expect, Extension, FileSystem, KeyBoard, Locator, Main, Workspace }) => {
-  await Extension.addWebExtension(import.meta.resolve('../fixtures/editor.completion-popup-width'))
+  await using _extension = await Extension.addWebExtension(import.meta.resolve('../fixtures/editor.completion-popup-width'))
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/file.xyz`, ' '.repeat(100))
   await Workspace.setUri(tmpDir)

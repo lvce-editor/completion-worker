@@ -4,7 +4,7 @@ export const name = 'editor.completion-failure-number-keeps-editor-usable'
 
 export const test: Test = async ({ Editor, Extension, FileSystem, Main, Workspace }) => {
   const extensionUri = import.meta.resolve('../fixtures/editor.completion-failure-cases')
-  await Extension.addWebExtension(extensionUri)
+  await using _extension = await Extension.addWebExtension(extensionUri)
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/file1.xyz`, 'number')
   await Workspace.setUri(tmpDir)

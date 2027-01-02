@@ -8,7 +8,7 @@ export const name = 'editor.completion-popup-word-start'
 export const skip = 1
 
 export const test: Test = async ({ Command, Editor, expect, Extension, FileSystem, Locator, Main, Workspace }) => {
-  await Extension.addWebExtension(import.meta.resolve('../fixtures/editor.completion-popup-width'))
+  await using _extension = await Extension.addWebExtension(import.meta.resolve('../fixtures/editor.completion-popup-width'))
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/file.xyz`, ' '.repeat(100))
   await Workspace.setUri(tmpDir)
