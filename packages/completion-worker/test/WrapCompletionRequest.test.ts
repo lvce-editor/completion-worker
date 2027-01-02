@@ -1,4 +1,5 @@
-import { beforeEach, expect, test } from '@jest/globals'
+import { beforeEach, expect, jest, test } from '@jest/globals'
+import { EditorWorker, ExtensionManagementWorker } from '@lvce-editor/rpc-registry'
 import { commandMap } from '../src/parts/CommandMap/CommandMap.ts'
 import * as CompletionStates from '../src/parts/CompletionStates/CompletionStates.ts'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
@@ -75,4 +76,47 @@ test('focus and pixel scrolling update the stored visible rows before diff and r
   expect(newState.visibleItems.map((item) => item.offsetY)).toStrictEqual([-5, 15, 35])
   expect(commandMap['Completions.diff2'](uid)).toContain(RenderItems)
   CompletionStates.dispose(uid)
+})
+
+test.each(['resolves', 'rejects'] as const)('a completion list request that %s late does not replace the newer list', async (outcome) => {
+  const consoleErrorSpy = jest.spyOn(console, 'error').mockImplementation(() => {})
+  using _editorRpc = EditorWorker.registerMockRpc({
+    'Editor.getCursorXAtColumn': () => 0,
+    'Editor.getLines2': () => [''],
+    'Editor.getOffsetAtCursor': () => 0,
+    'Editor.getPositionAtCursor': () => ({ columnIndex: 0, rowIndex: 0, x: 0, y: 0 }),
+    'Editor.getUri': () => 'file:///test.xyz',
+    'Editor.getWordAtOffset2': () => '',
+  })
+  const older = Promise.withResolvers<readonly unknown[]>()
+  const newer = Promise.withResolvers<readonly unknown[]>()
+  const responses = [older.promise, newer.promise]
+  using extensionRpc = ExtensionManagementWorker.registerMockRpc({
+    'Extensions.invokeForApplication': () => responses.shift(),
+  })
+  const state = createDefaultState('test-application')
+  const { uid } = state
+  CompletionStates.set(uid, state, state)
+  const olderRequest = commandMap['Completions.loadContent'](uid)
+  const newerRequest = commandMap['Completions.loadContent'](uid)
+  newer.resolve([
+    { flags: 0, kind: 1, label: 'same', matches: [], providerExtensionId: 'one' },
+    { flags: 0, kind: 1, label: 'same', matches: [], providerExtensionId: 'two' },
+  ])
+  await newerRequest
+  if (outcome === 'resolves') {
+    older.resolve([{ flags: 0, kind: 1, label: 'older', matches: [] }])
+  } else {
+    older.reject(new Error('older failed'))
+  }
+  await olderRequest
+
+  const { items } = CompletionStates.get(uid).newState
+  expect(items.map(({ label, providerExtensionId }) => [label, providerExtensionId])).toStrictEqual([
+    ['same', 'one'],
+    ['same', 'two'],
+  ])
+  expect(extensionRpc.invocations).toHaveLength(2)
+  CompletionStates.dispose(uid)
+  consoleErrorSpy.mockRestore()
 })
