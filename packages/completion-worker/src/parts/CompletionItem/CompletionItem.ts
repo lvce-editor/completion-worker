@@ -5,6 +5,8 @@ export interface CompletionItem {
   readonly kind: number
   readonly label: string
   readonly matches: readonly number[]
+  // Set when several extensions provide completions. Must be kept, so that the item is resolved by the same extension.
+  readonly providerExtensionId?: string
   readonly replacementRange:
     | {
         readonly endOffset: number
