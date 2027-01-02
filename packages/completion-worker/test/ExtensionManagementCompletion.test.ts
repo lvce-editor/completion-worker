@@ -251,3 +251,35 @@ test('executeResolveCompletionItem preserves application routing and undefined r
     ['Extensions.invokeForApplication', 'application-1', 'Extensions.executeResolveCompletionItemProvider', textDocument, 10, 'test', completionItem],
   ])
 })
+
+test('executeCompletionProvider keeps filterText, sortText and replacementRange of provider items', async () => {
+  const mockCompletions = [
+    {
+      filterText: '::rocket',
+      flags: 0,
+      kind: 1,
+      label: '🚀 rocket',
+      matches: [],
+      replacementRange: { endOffset: 4, startOffset: 0 },
+      snippet: undefined,
+      sortText: '0001',
+    },
+  ]
+  using mockEditorRpc = EditorWorker.registerMockRpc({
+    'Editor.getLines2': () => ['::ro'],
+    'Editor.getUri': () => 'file:///test.ts',
+  })
+  using mockExtensionHostRpc = ExtensionHost.registerMockRpc({
+    'ExtensionHostCompletion.execute': () => {
+      throw new Error('should not use extension host worker')
+    },
+  })
+  using mockExtensionManagementRpc = ExtensionManagementWorker.registerMockRpc({
+    'Extensions.invokeForApplication': () => mockCompletions,
+  })
+  const result = await executeCompletionProvider(1, 'typescript', 4, 'test-application')
+  expect(result).toStrictEqual(mockCompletions)
+  expect(mockEditorRpc.invocations).toHaveLength(2)
+  expect(mockExtensionManagementRpc.invocations).toHaveLength(1)
+  expect(mockExtensionHostRpc.invocations).toStrictEqual([])
+})

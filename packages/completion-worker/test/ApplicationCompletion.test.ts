@@ -9,13 +9,13 @@ test('completion discovery and resolution stay in the owning application', async
   const editorRpc = EditorWorker.registerMockRpc({
     'Editor.applyEdit2': () => undefined,
     'Editor.closeWidget2': () => undefined,
+    'Editor.getCompletionContext': () => ({ wordBefore: 'gr' }),
     'Editor.getLanguageId': () => 'plaintext',
     'Editor.getLines2': () => ['gr'],
     'Editor.getOffsetAtCursor': () => 2,
     'Editor.getPositionAtCursor': () => ({ columnIndex: 2, rowIndex: 0, x: 0, y: 0 }),
     'Editor.getSelections2': () => new Uint32Array([0, 2, 0, 2]),
     'Editor.getUri': () => 'memfs:///preview/example.txt',
-    'Editor.getWordAtOffset2': () => 'gr',
   })
   const extensionRpc = ExtensionManagementWorker.registerMockRpc({
     'Extensions.invokeForApplication': (applicationId: string, command: string): unknown => {

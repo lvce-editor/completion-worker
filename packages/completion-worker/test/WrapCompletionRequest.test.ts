@@ -81,12 +81,12 @@ test('focus and pixel scrolling update the stored visible rows before diff and r
 test.each(['resolves', 'rejects'] as const)('a completion list request that %s late does not replace the newer list', async (outcome) => {
   const consoleErrorSpy = jest.spyOn(console, 'error').mockImplementation(() => {})
   using _editorRpc = EditorWorker.registerMockRpc({
+    'Editor.getCompletionContext': () => ({ wordBefore: '' }),
     'Editor.getCursorXAtColumn': () => 0,
     'Editor.getLines2': () => [''],
     'Editor.getOffsetAtCursor': () => 0,
     'Editor.getPositionAtCursor': () => ({ columnIndex: 0, rowIndex: 0, x: 0, y: 0 }),
     'Editor.getUri': () => 'file:///test.xyz',
-    'Editor.getWordAtOffset2': () => '',
   })
   const older = Promise.withResolvers<readonly unknown[]>()
   const newer = Promise.withResolvers<readonly unknown[]>()

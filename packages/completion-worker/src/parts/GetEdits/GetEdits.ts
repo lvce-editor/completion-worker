@@ -5,6 +5,7 @@ import type { PositionRange } from '../PositionRange/PositionRange.ts'
 import { getAdditionalEdits, shiftTabStops } from '../GetAdditionalEdits/GetAdditionalEdits.ts'
 import { getInsertion } from '../GetInsertion/GetInsertion.ts'
 import * as GetLines from '../GetLines/GetLines.ts'
+import { getOffsetAtPosition } from '../GetOffsetAtPosition/GetOffsetAtPosition.ts'
 import * as GetSelectionChanges from '../GetSelectionChanges/GetSelectionChanges.ts'
 import * as GetSelections from '../GetSelections/GetSelections.ts'
 import * as ReplaceRange from '../ReplaceRange/ReplaceRange.ts'
@@ -27,14 +28,6 @@ const getPositionAtOffset = (lines: readonly string[], offset: number): readonly
   return undefined
 }
 
-const getOffsetAtPosition = (lines: readonly string[], rowIndex: number, columnIndex: number): number => {
-  let offset = columnIndex
-  for (let i = 0; i < rowIndex; i++) {
-    offset += lines[i].length + 1
-  }
-  return offset
-}
-
 const getReplacementRange = (
   lines: readonly string[],
   completionItem: CompletionItem,
@@ -51,11 +44,12 @@ const getReplacementRange = (
       Number.isSafeInteger(endOffset) &&
       startOffset >= 0 &&
       endOffset >= startOffset &&
-      cursorOffset >= startOffset &&
-      cursorOffset <= endOffset
+      cursorOffset >= startOffset
     ) {
       const start = getPositionAtOffset(lines, startOffset)
-      const end = getPositionAtOffset(lines, endOffset)
+      // While the popup keeps filtering, typed characters move the cursor past the stale endOffset. The filter matches
+      // the text up to the cursor, so the accepted item must replace that same text.
+      const end = getPositionAtOffset(lines, Math.max(endOffset, cursorOffset))
       if (start && end) {
         return {
           end: { columnIndex: end[1], rowIndex: end[0] },

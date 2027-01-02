@@ -1,0 +1,19 @@
+{
+  "id": "test.completion-replacement-range-filter",
+  "name": "Completion Replacement Range Filter",
+  "description": "",
+  "browser": "main.ts",
+  "languages": [
+    {
+      "id": "xyz",
+      "extensions": [".xyz"]
+    }
+  ],
+  "isolated": true,
+  "completionProviders": [
+    {
+      "id": "editor.completion-replacement-range-filter-provider",
+      "languageId": "xyz"
+    }
+  ]
+}

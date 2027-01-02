@@ -1,5 +1,5 @@
+import * as GetCompletionContext from '../GetCompletionContext/GetCompletionContext.ts'
 import * as GetLines from '../GetLines/GetLines.ts'
-import * as GetWordAtOffset from '../GetWordAtOffset/GetWordAtOffset.ts'
 
 /* eslint-disable sonarjs/super-linear-regex */
 const RE_JSON_COMPLETION_WORD = /[\w.-]+$/
@@ -29,5 +29,7 @@ export const getCompletionWord = async (
   if (getFallbackWord) {
     return getFallbackWord()
   }
-  return GetWordAtOffset.getWordAtOffset(editorUid)
+  // The word before the cursor is what typing uses, so opening and filtering completions use it too.
+  const { wordBefore = '' } = await GetCompletionContext.getCompletionContext(editorUid, false)
+  return wordBefore
 }

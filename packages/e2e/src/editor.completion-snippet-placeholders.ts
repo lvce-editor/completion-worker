@@ -7,10 +7,10 @@ export const test: Test = async ({ Editor, EditorCompletion, expect, Extension, 
   const extensionUri = import.meta.resolve('../fixtures/editor.completion-snippet-placeholders')
   await using _extension = await Extension.addWebExtension(extensionUri)
   const tmpDir = await FileSystem.getTmpDir()
-  await FileSystem.writeFile(`${tmpDir}/file1.xyz`, '\nx.add')
+  await FileSystem.writeFile(`${tmpDir}/file1.xyz`, '\nadd')
   await Workspace.setUri(tmpDir)
   await Main.openUri(`${tmpDir}/file1.xyz`)
-  await Editor.setCursor(1, 5)
+  await Editor.setCursor(1, 3)
   await Editor.openCompletion()
   const completions = Locator('.EditorCompletion')
   const items = Locator('.EditorCompletionItem')
@@ -37,7 +37,7 @@ export const test: Test = async ({ Editor, EditorCompletion, expect, Extension, 
   await Editor.undo()
 
   // assert
-  await Editor.shouldHaveText('\nx.add')
+  await Editor.shouldHaveText('\nadd')
 
   // act
   await Editor.openCompletion()

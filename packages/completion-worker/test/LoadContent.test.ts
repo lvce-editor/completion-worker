@@ -13,6 +13,7 @@ const textDocument = {
 
 test('loadContent clamps completion width to a narrow editor pane', async () => {
   const mockEditorRpc = EditorWorker.registerMockRpc({
+    'Editor.getCompletionContext': () => ({ wordBefore: 'test' }),
     'Editor.getLines2': () => ['line1', 'line2'],
     'Editor.getOffsetAtCursor': () => 0,
     'Editor.getPositionAtCursor': () => ({
@@ -25,7 +26,6 @@ test('loadContent clamps completion width to a narrow editor pane', async () => 
     }),
     'Editor.getUri': () => 'file:///test.txt',
     'Editor.getWordAtOffset': () => 'test',
-    'Editor.getWordAtOffset2': () => 'test',
   })
   const mockExtensionHostRpc = ExtensionHost.registerMockRpc({
     'ExtensionHostCompletion.execute': () => {
@@ -70,7 +70,7 @@ test('loadContent clamps completion width to a narrow editor pane', async () => 
   expect(mockEditorRpc.invocations).toStrictEqual([
     ['Editor.getPositionAtCursor', 0],
     ['Editor.getOffsetAtCursor', 0],
-    ['Editor.getWordAtOffset2', 0],
+    ['Editor.getCompletionContext', 0, false],
     ['Editor.getLines2', 0],
     ['Editor.getUri', 0],
     ['Editor.getCursorXAtColumn', 0, 1, 0],
@@ -83,6 +83,7 @@ test('loadContent clamps completion width to a narrow editor pane', async () => 
 
 test('loadContent with completions', async () => {
   const mockEditorRpc = EditorWorker.registerMockRpc({
+    'Editor.getCompletionContext': () => ({ wordBefore: 'test' }),
     'Editor.getLines2': () => ['line1', 'line2'],
     'Editor.getOffsetAtCursor': () => 0,
     'Editor.getPositionAtCursor': () => ({
@@ -93,7 +94,6 @@ test('loadContent with completions', async () => {
     }),
     'Editor.getUri': () => 'file:///test.txt',
     'Editor.getWordAtOffset': () => 'test',
-    'Editor.getWordAtOffset2': () => 'test',
   })
   const mockExtensionHostRpc = ExtensionHost.registerMockRpc({
     'ExtensionHostCompletion.execute': () => {
@@ -138,7 +138,7 @@ test('loadContent with completions', async () => {
   expect(mockEditorRpc.invocations).toStrictEqual([
     ['Editor.getPositionAtCursor', 0],
     ['Editor.getOffsetAtCursor', 0],
-    ['Editor.getWordAtOffset2', 0],
+    ['Editor.getCompletionContext', 0, false],
     ['Editor.getLines2', 0],
     ['Editor.getUri', 0],
     ['Editor.getCursorXAtColumn', 0, 1, 0],
@@ -158,11 +158,11 @@ test('loadContent waits for the cursor position and offset before requesting com
   }
   const { promise: positionPromise, resolve: resolvePosition } = Promise.withResolvers<typeof position>()
   const mockEditorRpc = EditorWorker.registerMockRpc({
+    'Editor.getCompletionContext': () => ({ wordBefore: 'test' }),
     'Editor.getLines2': () => ['line1', 'line2'],
     'Editor.getOffsetAtCursor': () => 8,
     'Editor.getPositionAtCursor': () => positionPromise,
     'Editor.getUri': () => 'file:///test.txt',
-    'Editor.getWordAtOffset2': () => 'test',
   })
   const mockExtensionManagementRpc = ExtensionManagementWorker.registerMockRpc({
     'Extensions.invokeForApplication': () => [],
@@ -186,6 +186,7 @@ test('loadContent waits for the cursor position and offset before requesting com
 test('loadContent requests the word at the cursor while completion providers are still running', async () => {
   const { promise: completionsPromise, resolve: resolveCompletions } = Promise.withResolvers<[]>()
   const mockEditorRpc = EditorWorker.registerMockRpc({
+    'Editor.getCompletionContext': () => ({ wordBefore: 'test' }),
     'Editor.getLines2': () => ['line1', 'line2'],
     'Editor.getOffsetAtCursor': () => 0,
     'Editor.getPositionAtCursor': () => ({
@@ -195,7 +196,6 @@ test('loadContent requests the word at the cursor while completion providers are
       y: 200,
     }),
     'Editor.getUri': () => 'file:///test.txt',
-    'Editor.getWordAtOffset2': () => 'test',
   })
   const mockExtensionManagementRpc = ExtensionManagementWorker.registerMockRpc({
     'Extensions.invokeForApplication': () => completionsPromise,
@@ -204,7 +204,7 @@ test('loadContent requests the word at the cursor while completion providers are
 
   const loading = loadContent(createDefaultState('test-application'))
   await new Promise<void>((resolve) => setImmediate(resolve))
-  const wordRequestsWhileProvidersPending = mockEditorRpc.invocations.filter(([method]) => method === 'Editor.getWordAtOffset2').length
+  const wordRequestsWhileProvidersPending = mockEditorRpc.invocations.filter(([method]) => method === 'Editor.getCompletionContext').length
   const providerCallsWhileProvidersPending = mockExtensionManagementRpc.invocations.length
   resolveCompletions([])
   const newState = await loading
@@ -218,6 +218,7 @@ test('loadContent with no completions', async () => {
   const consoleErrorSpy = jest.spyOn(console, 'error').mockImplementation(() => {})
 
   const mockEditorRpc = EditorWorker.registerMockRpc({
+    'Editor.getCompletionContext': () => ({ wordBefore: 'test' }),
     'Editor.getLines2': () => ['line1', 'line2'],
     'Editor.getOffsetAtCursor': () => 0,
     'Editor.getPositionAtCursor': () => ({
@@ -228,7 +229,6 @@ test('loadContent with no completions', async () => {
     }),
     'Editor.getUri': () => 'file:///test.txt',
     'Editor.getWordAtOffset': () => 'test',
-    'Editor.getWordAtOffset2': () => 'test',
   })
   const mockExtensionHostRpc = ExtensionHost.registerMockRpc({
     'ExtensionHostCompletion.execute': () => {
@@ -252,7 +252,7 @@ test('loadContent with no completions', async () => {
   expect(mockEditorRpc.invocations).toStrictEqual([
     ['Editor.getPositionAtCursor', 0],
     ['Editor.getOffsetAtCursor', 0],
-    ['Editor.getWordAtOffset2', 0],
+    ['Editor.getCompletionContext', 0, false],
     ['Editor.getLines2', 0],
     ['Editor.getUri', 0],
     ['Editor.getCursorXAtColumn', 0, 1, 0],
@@ -269,6 +269,7 @@ test('loadContent with error in getPositionAtCursor', async () => {
   const consoleErrorSpy = jest.spyOn(console, 'error').mockImplementation(() => {})
 
   const mockEditorRpc = EditorWorker.registerMockRpc({
+    'Editor.getCompletionContext': () => ({ wordBefore: 'test' }),
     'Editor.getLines2': () => ['line1', 'line2'],
     'Editor.getOffsetAtCursor': () => 0,
     'Editor.getPositionAtCursor': () => {
@@ -276,7 +277,6 @@ test('loadContent with error in getPositionAtCursor', async () => {
     },
     'Editor.getUri': () => 'file:///test.txt',
     'Editor.getWordAtOffset': () => 'test',
-    'Editor.getWordAtOffset2': () => 'test',
   })
   const mockExtensionManagementRpc = ExtensionManagementWorker.registerMockRpc({
     'Extensions.invokeForApplication': () => [],
