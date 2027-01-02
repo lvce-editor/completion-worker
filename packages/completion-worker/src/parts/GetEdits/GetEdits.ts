@@ -1,8 +1,9 @@
 import type { AutoClosingCompletionPairs } from '../AutoClosingCompletionPairs/AutoClosingCompletionPairs.ts'
-import type { Range } from '../Change/Change.ts'
 import type { CompletionEdit } from '../CompletionEdit/CompletionEdit.ts'
 import type { CompletionItem } from '../CompletionItem/CompletionItem.ts'
-import { getAdditionalEdits } from '../GetAdditionalEdits/GetAdditionalEdits.ts'
+import type { PositionRange } from '../PositionRange/PositionRange.ts'
+import { getAdditionalEdits, shiftTabStops } from '../GetAdditionalEdits/GetAdditionalEdits.ts'
+import { getInsertion } from '../GetInsertion/GetInsertion.ts'
 import * as GetLines from '../GetLines/GetLines.ts'
 import * as GetSelectionChanges from '../GetSelectionChanges/GetSelectionChanges.ts'
 import * as GetSelections from '../GetSelections/GetSelections.ts'
@@ -11,11 +12,6 @@ import { resolveCompletion } from '../ResolveCompletion/ResolveCompletion.ts'
 
 const newLineRegex = /\r?\n/
 const identifierPartRegex = /[$_\p{ID_Continue}]/u
-
-interface PositionRange {
-  readonly end: Range
-  readonly start: Range
-}
 
 const isIdentifierPart = (value: string): boolean => identifierPartRegex.test(value)
 
@@ -96,45 +92,27 @@ export const getEdits = async (
     GetLines.getLines(editorUid),
     GetSelections.getSelections(editorUid),
   ])
-  let inserted = word
-  if (typeof completionItem.snippet === 'string') {
-    inserted = completionItem.snippet
-  }
-  if (typeof resolvedItem?.snippet === 'string') {
-    inserted = resolvedItem.snippet
-  }
   const [startRowIndex, startColumnIndex] = selections
-  const range = getReplacementRange(lines, completionItem, startRowIndex, startColumnIndex, leadingWord)
-  const nextCharacter = lines[range.end.rowIndex]?.charAt(range.end.columnIndex)
-  if (nextCharacter) {
-    const closingCharacter = autoClosingCompletionPairs[nextCharacter]
-    if (closingCharacter !== undefined) {
-      const pair = nextCharacter + closingCharacter
-      if (inserted.endsWith(pair)) {
-        inserted = inserted.slice(0, -pair.length)
-      }
-    }
-  }
+  const replacementRange = getReplacementRange(lines, completionItem, startRowIndex, startColumnIndex, leadingWord)
+  const { inserted, range, tabStops } = await getInsertion(lines, replacementRange, completionItem, resolvedItem, autoClosingCompletionPairs)
+  const selectionRange = tabStops?.[0] || resolvedItem?.selectionRange
+  const startOffset = getOffsetAtPosition(lines, range.start.rowIndex, range.start.columnIndex)
   const combinedEdit = getAdditionalEdits(
     lines,
     {
       endOffset: getOffsetAtPosition(lines, range.end.rowIndex, range.end.columnIndex),
       inserted,
-      startOffset: getOffsetAtPosition(lines, range.start.rowIndex, range.start.columnIndex),
+      startOffset,
     },
     resolvedItem?.additionalEdits,
-    resolvedItem?.selectionRange,
+    selectionRange,
+    tabStops,
   )
   if (combinedEdit) {
     return combinedEdit
   }
   const replaceRange = new Uint32Array([range.start.rowIndex, range.start.columnIndex, range.end.rowIndex, range.end.columnIndex])
   const changes = ReplaceRange.replaceRange(lines, replaceRange, inserted.split(newLineRegex), '')
-  const selectionChanges = GetSelectionChanges.getSelectionChanges(
-    inserted,
-    range.start.rowIndex,
-    range.start.columnIndex,
-    resolvedItem?.selectionRange,
-  )
-  return { changes, selectionChanges }
+  const selectionChanges = GetSelectionChanges.getSelectionChanges(inserted, range.start.rowIndex, range.start.columnIndex, selectionRange)
+  return { changes, selectionChanges, ...(tabStops && { tabStops: shiftTabStops(tabStops, startOffset) }) }
 }

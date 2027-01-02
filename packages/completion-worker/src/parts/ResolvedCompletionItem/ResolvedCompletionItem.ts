@@ -9,4 +9,8 @@ export interface ResolvedCompletionItem {
   readonly additionalEdits?: readonly unknown[]
   readonly selectionRange?: CompletionSelectionRange
   readonly snippet?: string
+  /**
+  Whether the `snippet` of this resolved item contains placeholders.
+  */
+  readonly snippetPlaceholders?: boolean
 }

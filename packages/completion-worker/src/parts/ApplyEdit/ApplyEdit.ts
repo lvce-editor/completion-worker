@@ -1,8 +1,10 @@
 import { EditorWorker } from '@lvce-editor/rpc-registry'
-import type { Change } from '../Change/Change.ts'
+import type { CompletionEdit } from '../CompletionEdit/CompletionEdit.ts'
 
-export const applyEdit = async (editorUid: number, changes: readonly Change[], selectionChanges?: Uint32Array): Promise<void> => {
-  if (selectionChanges) {
+export const applyEdit = async (editorUid: number, { changes, selectionChanges, tabStops }: CompletionEdit): Promise<void> => {
+  if (tabStops) {
+    await EditorWorker.invoke('Editor.applyEdit2', editorUid, changes, selectionChanges, tabStops)
+  } else if (selectionChanges) {
     await EditorWorker.invoke('Editor.applyEdit2', editorUid, changes, selectionChanges)
   } else {
     await EditorWorker.invoke('Editor.applyEdit2', editorUid, changes)

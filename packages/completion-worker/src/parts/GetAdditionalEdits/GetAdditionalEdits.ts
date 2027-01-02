@@ -1,5 +1,6 @@
 import type { Change } from '../Change/Change.ts'
 import type { CompletionEdit } from '../CompletionEdit/CompletionEdit.ts'
+import type { CompletionTabStop } from '../CompletionTabStop/CompletionTabStop.ts'
 import type { CompletionTextEdit } from '../CompletionTextEdit/CompletionTextEdit.ts'
 
 interface OrderedEdit extends CompletionTextEdit {
@@ -153,6 +154,10 @@ const getSelectionChanges = (text: string, edits: readonly OrderedEdit[], select
   return new Uint32Array([startRowIndex, startColumnIndex, endRowIndex, endColumnIndex])
 }
 
+export const shiftTabStops = (tabStops: readonly CompletionTabStop[], delta: number): readonly CompletionTabStop[] => {
+  return tabStops.map(({ endOffset, startOffset }) => ({ endOffset: endOffset + delta, startOffset: startOffset + delta }))
+}
+
 /**
 Combines the completion edit with additional edits from a resolved
 completion item, for example an auto import. Returns undefined when there
@@ -163,6 +168,7 @@ export const getAdditionalEdits = (
   mainEdit: CompletionTextEdit,
   additionalEdits: unknown,
   selectionRange: unknown,
+  tabStops?: readonly CompletionTabStop[],
 ): CompletionEdit | undefined => {
   if (!Array.isArray(additionalEdits) || additionalEdits.length === 0) {
     return undefined
@@ -175,5 +181,6 @@ export const getAdditionalEdits = (
   return {
     changes: getChanges(text, edits),
     selectionChanges: getSelectionChanges(text, edits, selectionRange),
+    ...(tabStops && { tabStops: shiftTabStops(tabStops, getMainInsertedStart(edits)) }),
   }
 }
