@@ -193,3 +193,35 @@ test('handleEditorType anchors the popup to the start of the word being complete
     ['Editor.getCursorXAtColumn', 0, 5, 6],
   ])
 })
+
+test('handleEditorType keeps a provider item whose replacementRange starts before the typed word', async () => {
+  const mockItems = [
+    {
+      flags: 0,
+      kind: 1,
+      label: 'Auth::check',
+      matches: [],
+      replacementRange: { endOffset: 18, startOffset: 10 },
+      snippet: undefined,
+    },
+    { flags: 0, kind: 1, label: 'other', matches: [], replacementRange: undefined, snippet: undefined },
+  ]
+
+  using mockRpc = EditorWorker.registerMockRpc({
+    'Editor.getCompletionContext': () => ({ columnIndex: 18, editorWidth: 180, editorX: 80, rowIndex: 0, wordBefore: 'ch', x: 100, y: 200 }),
+    'Editor.getLines2': () => ['const x = Auth::ch'],
+  })
+
+  const state = {
+    ...createDefaultState('test-application'),
+    unfilteredItems: mockItems,
+  }
+  const result = await handleEditorType(state)
+
+  expect(result.items.map(({ label }) => label)).toStrictEqual(['Auth::check'])
+  expect(mockRpc.invocations).toStrictEqual([
+    ['Editor.getCompletionContext', 0, false],
+    ['Editor.getLines2', 0],
+    ['Editor.getCursorXAtColumn', 0, 0, 16],
+  ])
+})

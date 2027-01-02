@@ -251,6 +251,40 @@ test('getEdits - ignores an invalid provider range and replaces the identifier s
   expect(mockExtensionManagementRpc.invocations).toHaveLength(1)
 })
 
+test('getEdits - replaces the text from the range start to the cursor when typing went past a stale range end', async () => {
+  const line = 'Auth::che'
+  const completionItem: CompletionItem = {
+    ...createCompletionItem('Auth::check'),
+    replacementRange: { endOffset: 8, startOffset: 0 },
+  }
+
+  using mockEditorRpc = EditorWorker.registerMockRpc({
+    'Editor.getLanguageId': () => 'typescript',
+    'Editor.getLines2': () => [line],
+    'Editor.getOffsetAtCursor': () => 9,
+    'Editor.getSelections2': () => [0, 9],
+    'Editor.getUri': () => 'file:///test.ts',
+  })
+  using mockExtensionManagementRpc = ExtensionManagementWorker.registerMockRpc({
+    'Extensions.invokeForApplication': () => undefined,
+  })
+
+  await expect(getEdits(1, 'che', completionItem, 'test-application', autoClosingCompletionPairs)).resolves.toStrictEqual({
+    changes: [
+      {
+        deleted: ['Auth::che'],
+        end: { columnIndex: 9, rowIndex: 0 },
+        inserted: ['Auth::check'],
+        origin: '',
+        start: { columnIndex: 0, rowIndex: 0 },
+      },
+    ],
+    selectionChanges: undefined,
+  })
+  expect(mockEditorRpc.invocations).toHaveLength(6)
+  expect(mockExtensionManagementRpc.invocations).toHaveLength(1)
+})
+
 test('getEdits - replaces astral Unicode identifier continuations', async () => {
   const letter = '𐐀'
   const identifier = 'closeAllEditors'

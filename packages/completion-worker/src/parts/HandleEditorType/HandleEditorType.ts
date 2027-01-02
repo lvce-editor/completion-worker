@@ -2,6 +2,7 @@ import type { CompletionState } from '../CompletionState/CompletionState.ts'
 import * as FilterCompletionItems from '../FilterCompletionItems/FilterCompletionItems.ts'
 import * as GetCompletionAnchorX from '../GetCompletionAnchorX/GetCompletionAnchorX.ts'
 import * as GetCompletionContext from '../GetCompletionContext/GetCompletionContext.ts'
+import * as GetCompletionFilterContext from '../GetCompletionFilterContext/GetCompletionFilterContext.ts'
 import * as GetCompletionHorizontalBounds from '../GetCompletionHorizontalBounds/GetCompletionHorizontalBounds.ts'
 import * as GetCompletionWord from '../GetCompletionWord/GetCompletionWord.ts'
 import * as GetListHeight from '../GetListHeight/GetListHeight.ts'
@@ -31,7 +32,8 @@ export const handleEditorType = async (state: CompletionState): Promise<Completi
     () => Promise.resolve(wordBefore),
     line,
   )
-  const items = FilterCompletionItems.filterCompletionItems(unfilteredItems, wordAtOffset)
+  const filterContext = await GetCompletionFilterContext.getFilterContext(editorUid, unfilteredItems, rowIndex, columnIndex)
+  const items = FilterCompletionItems.filterCompletionItems(unfilteredItems, wordAtOffset, filterContext)
   const newMinLineY = 0
   const newMaxLineY = Math.min(items.length, 8)
   const height = GetListHeight.getListHeight(items.length, itemHeight, maxHeight)

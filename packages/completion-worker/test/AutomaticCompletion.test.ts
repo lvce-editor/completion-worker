@@ -13,11 +13,11 @@ for (const [name, update] of [
 ] as const) {
   test(`automatic ${name} requests fresh results and reports transition to empty`, async () => {
     using editorRpc = EditorWorker.registerMockRpc({
+      'Editor.getCompletionContext': () => ({ wordBefore: '' }),
       'Editor.getLines2': () => ['object.'],
       'Editor.getOffsetAtCursor': () => 7,
       'Editor.getPositionAtCursor': () => ({ columnIndex: 7, rowIndex: 0, x: 100, y: 100 }),
       'Editor.getUri': () => 'file:///test.ts',
-      'Editor.getWordAtOffset2': () => '',
     })
     let items = [{ flags: 0, kind: 1, label: 'member', matches: [], replacementRange: undefined, snippet: undefined }]
     using extensionRpc = ExtensionManagementWorker.registerMockRpc({
@@ -54,11 +54,11 @@ for (const [name, update] of [
 
 test('explicit load can replace automatic intent and retain empty feedback height', async () => {
   using editorRpc = EditorWorker.registerMockRpc({
+    'Editor.getCompletionContext': () => ({ wordBefore: '' }),
     'Editor.getLines2': () => [''],
     'Editor.getOffsetAtCursor': () => 0,
     'Editor.getPositionAtCursor': () => ({ columnIndex: 0, rowIndex: 0, x: 0, y: 0 }),
     'Editor.getUri': () => 'file:///test.ts',
-    'Editor.getWordAtOffset2': () => '',
   })
   using extensionRpc = ExtensionManagementWorker.registerMockRpc({
     'Extensions.invokeForApplication': () => [],

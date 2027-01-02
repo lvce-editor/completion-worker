@@ -3,6 +3,7 @@ import * as Completions from '../Completions/Completions.ts'
 import * as FilterCompletionItems from '../FilterCompletionItems/FilterCompletionItems.ts'
 import * as GetCompletionAnchorX from '../GetCompletionAnchorX/GetCompletionAnchorX.ts'
 import * as GetCompletionBounds from '../GetCompletionBounds/GetCompletionBounds.ts'
+import * as GetCompletionFilterContext from '../GetCompletionFilterContext/GetCompletionFilterContext.ts'
 import * as GetCompletionWord from '../GetCompletionWord/GetCompletionWord.ts'
 import * as GetPositionAtCursor from '../GetPositionAtCursor/GetPositionAtCursor.ts'
 
@@ -13,7 +14,8 @@ export const loadContent = async (state: CompletionState, automatic?: boolean): 
     Completions.getCompletions(editorUid, editorLanguageId, applicationId),
     GetCompletionWord.getCompletionWord(editorUid, editorLanguageId, rowIndex, columnIndex),
   ])
-  const items = FilterCompletionItems.filterCompletionItems(unfilteredItems, wordAtOffset)
+  const filterContext = await GetCompletionFilterContext.getFilterContext(editorUid, unfilteredItems, rowIndex, columnIndex)
+  const items = FilterCompletionItems.filterCompletionItems(unfilteredItems, wordAtOffset, filterContext)
   const maxLineY = Math.min(items.length, 8)
   const focusedIndex = items.length === 0 ? -1 : 0
   const anchorX = await GetCompletionAnchorX.getCompletionAnchorX(editorUid, rowIndex, columnIndex, wordAtOffset, cursorX)

@@ -15,9 +15,9 @@ test('handleEditorDeleteLeft returns state with updated items when focused item 
     width: 400,
   }
   using mockRpc = EditorWorker.registerMockRpc({
+    'Editor.getCompletionContext': () => ({ wordBefore: 'test' }),
     'Editor.getCursorXAtColumn': () => 100,
     'Editor.getPositionAtCursor': () => ({ columnIndex: 4, editorWidth: 180, editorX: 80, rowIndex: 0, x: 100, y: 200 }),
-    'Editor.getWordAtOffset2': () => 'test',
   })
 
   const result = await handleEditorDeleteLeft(state)
@@ -27,7 +27,7 @@ test('handleEditorDeleteLeft returns state with updated items when focused item 
 
   expect(mockRpc.invocations).toStrictEqual([
     ['Editor.getPositionAtCursor', 0],
-    ['Editor.getWordAtOffset2', 0],
+    ['Editor.getCompletionContext', 0, false],
     ['Editor.getCursorXAtColumn', 0, 0, 0],
   ])
 })
@@ -40,9 +40,9 @@ test('handleEditorDeleteLeft returns state with updated items when focused item 
     items: [item],
   }
   using mockRpc = EditorWorker.registerMockRpc({
+    'Editor.getCompletionContext': () => ({ wordBefore: 'test' }),
     'Editor.getCursorXAtColumn': () => 100,
     'Editor.getPositionAtCursor': () => ({ columnIndex: 4, rowIndex: 0, x: 100, y: 200 }),
-    'Editor.getWordAtOffset2': () => 'test',
   })
 
   const result = await handleEditorDeleteLeft(state)
@@ -50,7 +50,7 @@ test('handleEditorDeleteLeft returns state with updated items when focused item 
 
   expect(mockRpc.invocations).toStrictEqual([
     ['Editor.getPositionAtCursor', 0],
-    ['Editor.getWordAtOffset2', 0],
+    ['Editor.getCompletionContext', 0, false],
     ['Editor.getCursorXAtColumn', 0, 0, 0],
   ])
 })
@@ -63,9 +63,9 @@ test('handleEditorDeleteLeft returns state unchanged when focusedIndex is -1', a
     items: [item],
   }
   using mockRpc = EditorWorker.registerMockRpc({
+    'Editor.getCompletionContext': () => ({ wordBefore: 'test' }),
     'Editor.getCursorXAtColumn': () => 100,
     'Editor.getPositionAtCursor': () => ({ columnIndex: 4, rowIndex: 0, x: 100, y: 200 }),
-    'Editor.getWordAtOffset2': () => 'test',
   })
 
   const result = await handleEditorDeleteLeft(state)
@@ -73,7 +73,7 @@ test('handleEditorDeleteLeft returns state unchanged when focusedIndex is -1', a
 
   expect(mockRpc.invocations).toStrictEqual([
     ['Editor.getPositionAtCursor', 0],
-    ['Editor.getWordAtOffset2', 0],
+    ['Editor.getCompletionContext', 0, false],
     ['Editor.getCursorXAtColumn', 0, 0, 0],
   ])
 })

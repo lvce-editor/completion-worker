@@ -1,6 +1,7 @@
 export interface CompletionItem {
   // Set for Color completions, for example "#ff6347" for tomato.
   readonly color?: string
+  readonly filterText?: string
   readonly flags: number
   readonly kind: number
   readonly label: string
@@ -20,4 +21,6 @@ export interface CompletionItem {
   Otherwise `snippet` is inserted as it is.
   */
   readonly snippetPlaceholders?: boolean
+  // Order of equally good matches, compared as a string. Items without it keep their provider order among themselves.
+  readonly sortText?: string
 }
