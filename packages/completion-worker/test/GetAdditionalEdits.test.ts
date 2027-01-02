@@ -123,3 +123,24 @@ test('getAdditionalEdits - ignores invalid additional edits', () => {
   expect(getAdditionalEdits(lines, mainEdit, [{ endOffset: text.length + 1, inserted: 'x', startOffset: 0 }], undefined)).toBeUndefined()
   expect(getAdditionalEdits(lines, mainEdit, [null], undefined)).toBeUndefined()
 })
+
+test('getAdditionalEdits - moves tab stops behind edits in front of the completion', () => {
+  const edit = getAdditionalEdits(
+    ['', 'ad', ''],
+    { endOffset: 3, inserted: 'add(a)', startOffset: 1 },
+    [
+      { endOffset: 0, inserted: 'import\n', startOffset: 0 },
+      { endOffset: 4, inserted: '// end', startOffset: 4 },
+    ],
+    { endOffset: 5, startOffset: 4 },
+    [
+      { endOffset: 5, startOffset: 4 },
+      { endOffset: 6, startOffset: 6 },
+    ],
+  )
+  expect(edit?.selectionChanges).toStrictEqual(new Uint32Array([2, 4, 2, 5]))
+  expect(edit?.tabStops).toStrictEqual([
+    { endOffset: 13, startOffset: 12 },
+    { endOffset: 14, startOffset: 14 },
+  ])
+})

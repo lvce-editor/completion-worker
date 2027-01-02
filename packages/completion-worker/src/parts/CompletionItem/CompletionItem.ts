@@ -12,4 +12,10 @@ export interface CompletionItem {
       }
     | undefined
   readonly snippet: string | undefined
+  /**
+  When true, `snippet` contains placeholders: `$1`, `${1}`, `${1:default}` and
+  `$0` for the last position. Use a backslash to insert `$`, `}` or `\` as text.
+  Otherwise `snippet` is inserted as it is.
+  */
+  readonly snippetPlaceholders?: boolean
 }
