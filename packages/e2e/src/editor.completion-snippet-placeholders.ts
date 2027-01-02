@@ -2,9 +2,6 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'editor.completion-snippet-placeholders'
 
-// Requires a server with an editor worker that supports snippet placeholders.
-export const skip = 1
-
 export const test: Test = async ({ Editor, EditorCompletion, expect, Extension, FileSystem, KeyBoard, Locator, Main, Workspace }) => {
   // arrange
   const extensionUri = import.meta.resolve('../fixtures/editor.completion-snippet-placeholders')
